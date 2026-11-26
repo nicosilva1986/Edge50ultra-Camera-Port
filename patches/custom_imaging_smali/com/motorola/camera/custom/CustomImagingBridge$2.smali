@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1225
+    .line 1317
     iput-object p1, p0, Lcom/motorola/camera/custom/CustomImagingBridge$2;->val$bitmap:Landroid/graphics/Bitmap;
 
     iput p2, p0, Lcom/motorola/camera/custom/CustomImagingBridge$2;->val$width:I
@@ -47,7 +47,7 @@
 .method public readRows(II[II)V
     .locals 8
 
-    .line 1227
+    .line 1319
     iget-object v0, p0, Lcom/motorola/camera/custom/CustomImagingBridge$2;->val$bitmap:Landroid/graphics/Bitmap;
 
     iget v3, p0, Lcom/motorola/camera/custom/CustomImagingBridge$2;->val$width:I
@@ -66,14 +66,14 @@
 
     invoke-virtual/range {v0 .. v7}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
 
-    .line 1228
+    .line 1320
     return-void
 .end method
 
 .method public writeRows(II[II)V
     .locals 8
 
-    .line 1230
+    .line 1322
     iget-object v0, p0, Lcom/motorola/camera/custom/CustomImagingBridge$2;->val$bitmap:Landroid/graphics/Bitmap;
 
     iget v3, p0, Lcom/motorola/camera/custom/CustomImagingBridge$2;->val$width:I
@@ -92,6 +92,6 @@
 
     invoke-virtual/range {v0 .. v7}, Landroid/graphics/Bitmap;->setPixels([IIIIIII)V
 
-    .line 1231
+    .line 1323
     return-void
 .end method

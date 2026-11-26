@@ -613,11 +613,11 @@
 
     move/from16 v7, p15
 
-    if-eqz v0, :cond_36
+    if-eqz v0, :cond_37
 
-    if-lez v1, :cond_36
+    if-lez v1, :cond_37
 
-    if-lez v2, :cond_36
+    if-lez v2, :cond_37
 
     if-nez p10, :cond_0
 
@@ -720,19 +720,19 @@
 
     .line 474
     :goto_2
-    const v16, 0x3d93dd98    # 0.0722f
+    const v16, 0x3f371759    # 0.7152f
 
-    const v17, 0x3f371759    # 0.7152f
+    const v17, 0x3e59b3d0    # 0.2126f
 
-    const v18, 0x3e59b3d0    # 0.2126f
+    const/high16 v18, 0x3e800000    # 0.25f
 
     const/high16 v19, 0x41000000    # 8.0f
 
-    const/high16 v20, 0x3e800000    # 0.25f
+    const/high16 v20, 0x3f000000    # 0.5f
 
-    const/high16 v21, 0x3f000000    # 0.5f
+    const p5, 0x3d93dd98    # 0.0722f
 
-    const/4 v10, 0x0
+    const/4 v15, 0x0
 
     if-nez v12, :cond_5
 
@@ -745,56 +745,56 @@
     nop
 
     .line 476
-    const/4 v15, 0x0
+    const/4 v9, 0x0
 
     :goto_3
-    if-ge v15, v8, :cond_18
+    if-ge v9, v8, :cond_18
 
     .line 477
-    add-int v11, p3, v15
+    add-int v11, p3, v9
 
     .line 478
     if-eqz v12, :cond_6
 
     int-to-float v11, v11
 
-    add-float v11, v11, v21
+    add-float v11, v11, v20
 
     div-float v11, v11, v19
 
-    sub-float v11, v11, v21
+    sub-float v11, v11, v20
 
-    const/high16 p10, 0x3f800000    # 1.0f
+    const/high16 p14, 0x3f800000    # 1.0f
 
-    int-to-float v9, v6
+    int-to-float v10, v6
 
-    const v23, 0x3f800347    # 1.0001f
+    const v22, 0x3f800347    # 1.0001f
 
-    sub-float v9, v9, v23
+    sub-float v10, v10, v22
 
-    invoke-static {v11, v10, v9}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clamp(FFF)F
+    invoke-static {v11, v15, v10}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clamp(FFF)F
 
-    move-result v9
+    move-result v10
 
     goto :goto_4
 
     :cond_6
-    const/high16 p10, 0x3f800000    # 1.0f
+    const/high16 p14, 0x3f800000    # 1.0f
 
-    move v9, v10
+    move v10, v15
 
     .line 479
     :goto_4
-    float-to-int v11, v9
+    float-to-int v11, v10
 
     .line 480
     if-eqz v12, :cond_7
 
-    add-int/lit8 v10, v11, 0x1
+    add-int/lit8 v15, v11, 0x1
 
     add-int/lit8 v0, v6, -0x1
 
-    invoke-static {v10, v0}, Ljava/lang/Math;->min(II)I
+    invoke-static {v15, v0}, Ljava/lang/Math;->min(II)I
 
     move-result v0
 
@@ -805,12 +805,12 @@
 
     .line 481
     :goto_5
-    int-to-float v10, v11
+    int-to-float v15, v11
 
-    sub-float/2addr v9, v10
+    sub-float/2addr v10, v15
 
     .line 482
-    mul-int v10, v15, v1
+    mul-int v15, v9, v1
 
     .line 484
     move/from16 v23, v0
@@ -821,7 +821,7 @@
     if-ge v0, v1, :cond_17
 
     .line 485
-    add-int v24, v10, v0
+    add-int v24, v15, v0
 
     .line 486
     aget v3, p0, v24
@@ -882,11 +882,11 @@
 
     int-to-float v9, v0
 
-    add-float v9, v9, v21
+    add-float v9, v9, v20
 
     div-float v9, v9, v19
 
-    sub-float v9, v9, v21
+    sub-float v9, v9, v20
 
     move/from16 v27, v0
 
@@ -966,7 +966,7 @@
     .line 511
     sub-float v31, v31, v0
 
-    mul-float v31, v31, v26
+    mul-float v31, v31, v10
 
     add-float v0, v0, v31
 
@@ -1022,7 +1022,7 @@
     .line 516
     sub-float/2addr v10, v9
 
-    mul-float v10, v10, v26
+    mul-float v10, v10, v31
 
     add-float/2addr v9, v10
 
@@ -1046,38 +1046,38 @@
 
     move-result v0
 
-    sub-float v0, p10, v0
+    sub-float v10, p14, v0
 
     .line 520
-    const v5, 0x3c03126f    # 0.008f
+    const v0, 0x3c03126f    # 0.008f
 
-    const v10, 0x3d0b4396    # 0.034f
+    const v5, 0x3d0b4396    # 0.034f
 
-    invoke-static {v5, v10, v9}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
+    invoke-static {v0, v5, v9}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
 
-    move-result v5
+    move-result v0
 
     .line 521
-    const v9, 0x3e75c28f    # 0.24f
+    const v5, 0x3e75c28f    # 0.24f
 
-    mul-float v9, v9, v28
+    mul-float v5, v5, v28
 
-    mul-float/2addr v9, v0
+    mul-float/2addr v5, v10
 
-    const/high16 v0, 0x3f400000    # 0.75f
+    const/high16 v9, 0x3f400000    # 0.75f
+
+    mul-float/2addr v0, v9
+
+    add-float v0, v0, v18
 
     mul-float/2addr v5, v0
 
-    add-float v5, v5, v20
-
-    mul-float/2addr v9, v5
-
-    add-float v9, v9, p10
+    add-float v5, v5, p14
 
     .line 522
     const v0, 0x3f8020c5    # 1.001f
 
-    cmpl-float v0, v9, v0
+    cmpl-float v0, v5, v0
 
     if-lez v0, :cond_9
 
@@ -1086,21 +1086,21 @@
 
     aget v0, v0, v4
 
-    mul-float/2addr v0, v9
+    mul-float/2addr v0, v5
 
     .line 524
-    sget-object v5, Lcom/motorola/camera/custom/AppleStyleToneEngine;->SRGB_TO_LIN:[F
+    sget-object v9, Lcom/motorola/camera/custom/AppleStyleToneEngine;->SRGB_TO_LIN:[F
 
-    aget v5, v5, v6
+    aget v9, v9, v6
 
-    mul-float/2addr v5, v9
+    mul-float/2addr v9, v5
 
     .line 525
     sget-object v10, Lcom/motorola/camera/custom/AppleStyleToneEngine;->SRGB_TO_LIN:[F
 
     aget v10, v10, v3
 
-    mul-float/2addr v10, v9
+    mul-float/2addr v10, v5
 
     .line 526
     invoke-static {v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->toSrgbByte(F)I
@@ -1108,7 +1108,7 @@
     move-result v0
 
     .line 527
-    invoke-static {v5}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->toSrgbByte(F)I
+    invoke-static {v9}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->toSrgbByte(F)I
 
     move-result v5
 
@@ -1170,13 +1170,13 @@
     aget v10, v10, v3
 
     .line 536
-    mul-float v28, v0, v18
+    mul-float v28, v0, v17
 
-    mul-float v29, v5, v17
+    mul-float v29, v5, v16
 
     add-float v28, v28, v29
 
-    mul-float v29, v10, v16
+    mul-float v29, v10, p5
 
     const v30, 0x3e4ccccd    # 0.2f
 
@@ -1216,14 +1216,14 @@
 
     move-result v0
 
-    sub-float v9, p10, v0
+    sub-float v0, p14, v0
 
-    mul-float v0, v32, v9
+    mul-float v0, v0, v32
 
     .line 539
     mul-float/2addr v0, v14
 
-    add-float v0, v0, p10
+    add-float v0, v0, p14
 
     .line 540
     const v5, 0x3f80a3d7    # 1.005f
@@ -1242,18 +1242,18 @@
     mul-float/2addr v10, v0
 
     .line 545
-    mul-float v28, v5, v18
+    mul-float v28, v5, v17
 
-    mul-float v29, v9, v17
+    mul-float v29, v9, v16
 
     add-float v28, v28, v29
 
-    mul-float v29, v10, v16
+    mul-float v29, v10, p5
 
     add-float v28, v28, v29
 
     .line 546
-    sub-float v0, v0, p10
+    sub-float v0, v0, p14
 
     const/high16 v29, 0x3f400000    # 0.75f
 
@@ -1261,7 +1261,7 @@
 
     move/from16 v29, v5
 
-    move/from16 v5, p10
+    move/from16 v5, p14
 
     invoke-static {v5, v0}, Ljava/lang/Math;->min(FF)F
 
@@ -1550,11 +1550,11 @@
     move-result v5
 
     .line 575
-    const/4 v11, 0x0
+    const/16 v22, 0x0
 
-    cmpl-float v12, v5, v11
+    cmpl-float v11, v5, v22
 
-    if-lez v12, :cond_13
+    if-lez v11, :cond_13
 
     .line 576
     const/high16 v11, 0x43700000    # 240.0f
@@ -1722,17 +1722,19 @@
 
     move/from16 v12, v32
 
-    const/high16 p10, 0x3f800000    # 1.0f
+    const/high16 p14, 0x3f800000    # 1.0f
 
     goto/16 :goto_6
 
     .line 476
     :cond_17
+    move/from16 v26, v9
+
     move/from16 v32, v12
 
-    add-int/lit8 v15, v15, 0x1
+    add-int/lit8 v9, v26, 0x1
 
-    const/4 v10, 0x0
+    const/4 v15, 0x0
 
     move-object/from16 v0, p0
 
@@ -1748,49 +1750,49 @@
 
     .line 599
     :cond_18
-    if-eqz p12, :cond_35
+    if-eqz p12, :cond_36
 
-    const v12, 0x3ee66666    # 0.45f
+    const v0, 0x3ee66666    # 0.45f
 
-    cmpl-float v0, p13, v12
+    cmpl-float v3, p13, v0
 
-    if-ltz v0, :cond_35
+    if-ltz v3, :cond_36
 
-    const/high16 v0, 0x41f00000    # 30.0f
+    const/high16 v3, 0x41f00000    # 30.0f
 
-    cmpg-float v0, p13, v0
+    cmpg-float v3, p13, v3
 
-    if-gtz v0, :cond_35
+    if-gtz v3, :cond_36
 
-    const/16 v0, 0x320
+    const/16 v3, 0x320
 
-    if-ge v7, v0, :cond_35
+    if-ge v7, v3, :cond_36
 
-    const/4 v0, 0x6
+    const/4 v3, 0x6
 
-    if-lt v1, v0, :cond_35
+    if-lt v1, v3, :cond_36
 
-    if-lt v8, v0, :cond_35
+    if-lt v8, v3, :cond_36
 
     .line 600
-    const/16 v0, 0xc8
+    const/16 v3, 0xc8
 
-    if-le v7, v0, :cond_19
+    if-le v7, v3, :cond_19
 
-    move/from16 v5, v21
+    move/from16 v3, v20
 
     goto :goto_e
 
     :cond_19
-    const/high16 v5, 0x3f800000    # 1.0f
+    const/high16 v3, 0x3f800000    # 1.0f
 
     .line 601
     :goto_e
-    const v0, 0x403ccccd    # 2.95f
+    const v4, 0x403ccccd    # 2.95f
 
-    cmpg-float v0, p13, v0
+    cmpg-float v4, p13, v4
 
-    if-gez v0, :cond_1a
+    if-gez v4, :cond_1a
 
     const/4 v11, 0x1
 
@@ -1801,11 +1803,11 @@
 
     .line 605
     :goto_f
-    const v3, 0x3f733333    # 0.95f
+    const v5, 0x3f733333    # 0.95f
 
-    cmpg-float v4, p13, v3
+    cmpg-float v6, p13, v5
 
-    if-gez v4, :cond_1b
+    if-gez v6, :cond_1b
 
     .line 606
     nop
@@ -1814,23 +1816,23 @@
     nop
 
     .line 608
-    const v0, 0x3e75c28f    # 0.24f
+    const v4, 0x3e23d70a    # 0.16f
 
-    mul-float/2addr v5, v0
+    mul-float/2addr v3, v4
 
-    const v0, 0x3d30b0b1
+    const v4, 0x3d40c0c1
 
-    move/from16 v4, v20
+    const v6, 0x3e99999a    # 0.3f
 
     goto :goto_10
 
     .line 609
     :cond_1b
-    const v4, 0x3fd9999a    # 1.7f
+    const v6, 0x3fd9999a    # 1.7f
 
-    cmpg-float v4, p13, v4
+    cmpg-float v6, p13, v6
 
-    if-gez v4, :cond_1c
+    if-gez v6, :cond_1c
 
     .line 610
     nop
@@ -1839,19 +1841,19 @@
     nop
 
     .line 612
-    const v0, 0x3ec28f5c    # 0.38f
+    const v4, 0x3e3851ec    # 0.18f
 
-    mul-float/2addr v5, v0
+    mul-float/2addr v3, v4
 
-    const v0, 0x3d109091
+    const v4, 0x3d40c0c1
 
-    const v4, 0x3e6147ae    # 0.22f
+    const v6, 0x3eae147b    # 0.34f
 
     goto :goto_10
 
     .line 613
     :cond_1c
-    if-gez v0, :cond_1d
+    if-gez v4, :cond_1d
 
     .line 614
     nop
@@ -1860,23 +1862,23 @@
     nop
 
     .line 616
-    const v0, 0x3e8f5c29    # 0.28f
+    const v4, 0x3e6147ae    # 0.22f
 
-    mul-float/2addr v5, v0
+    mul-float/2addr v3, v4
 
-    const v0, 0x3d20a0a1
+    const v4, 0x3d30b0b1
 
-    const v4, 0x3eb33333    # 0.35f
+    const v6, 0x3eb851ec    # 0.36f
 
     goto :goto_10
 
     .line 617
     :cond_1d
-    const/high16 v0, 0x40b00000    # 5.5f
+    const/high16 v4, 0x40b00000    # 5.5f
 
-    cmpg-float v0, p13, v0
+    cmpg-float v4, p13, v4
 
-    if-gez v0, :cond_1e
+    if-gez v4, :cond_1e
 
     .line 618
     nop
@@ -1885,23 +1887,23 @@
     nop
 
     .line 620
-    const v0, 0x3e6147ae    # 0.22f
+    const v4, 0x3e6147ae    # 0.22f
 
-    mul-float/2addr v5, v0
+    mul-float/2addr v3, v4
 
-    const v0, 0x3d20a0a1
+    const v4, 0x3d20a0a1
 
-    move v4, v12
+    move v6, v0
 
     goto :goto_10
 
     .line 621
     :cond_1e
-    const/high16 v0, 0x41400000    # 12.0f
+    const/high16 v4, 0x41400000    # 12.0f
 
-    cmpg-float v0, p13, v0
+    cmpg-float v4, p13, v4
 
-    if-gez v0, :cond_1f
+    if-gez v4, :cond_1f
 
     .line 622
     nop
@@ -1910,13 +1912,13 @@
     nop
 
     .line 624
-    const v0, 0x3ed70a3d    # 0.42f
+    const v4, 0x3ed70a3d    # 0.42f
 
-    mul-float/2addr v5, v0
+    mul-float/2addr v3, v4
 
-    const v0, 0x3d008081
+    const v4, 0x3d008081
 
-    const v4, 0x3ef5c28f    # 0.48f
+    const v6, 0x3ef5c28f    # 0.48f
 
     goto :goto_10
 
@@ -1928,17 +1930,17 @@
     nop
 
     .line 628
-    const v0, 0x3ea3d70a    # 0.32f
+    const v4, 0x3ea3d70a    # 0.32f
 
-    mul-float/2addr v5, v0
+    mul-float/2addr v3, v4
 
-    const v0, 0x3d109091
+    const v4, 0x3d109091
 
-    const v4, 0x3f0ccccd    # 0.55f
+    const v6, 0x3f0ccccd    # 0.55f
 
     .line 630
     :goto_10
-    new-array v6, v2, [F
+    new-array v7, v2, [F
 
     .line 631
     const/4 v10, 0x0
@@ -1947,40 +1949,40 @@
     if-ge v10, v2, :cond_20
 
     .line 632
-    aget v7, p0, v10
+    aget v9, p0, v10
 
     .line 633
-    ushr-int/lit8 v9, v7, 0x10
+    ushr-int/lit8 v12, v9, 0x10
 
-    and-int/lit16 v9, v9, 0xff
+    and-int/lit16 v12, v12, 0xff
 
-    int-to-float v9, v9
+    int-to-float v12, v12
 
-    mul-float v9, v9, v18
+    mul-float v12, v12, v17
 
-    ushr-int/lit8 v13, v7, 0x8
+    ushr-int/lit8 v13, v9, 0x8
 
     and-int/lit16 v13, v13, 0xff
 
     int-to-float v13, v13
 
-    mul-float v13, v13, v17
+    mul-float v13, v13, v16
 
-    add-float/2addr v9, v13
+    add-float/2addr v12, v13
 
-    and-int/lit16 v7, v7, 0xff
+    and-int/lit16 v9, v9, 0xff
 
-    int-to-float v7, v7
+    int-to-float v9, v9
 
-    mul-float v7, v7, v16
+    mul-float v9, v9, p5
 
-    add-float/2addr v9, v7
+    add-float/2addr v12, v9
 
-    const v7, 0x3b808081
+    const v9, 0x3b808081
 
-    mul-float/2addr v9, v7
+    mul-float/2addr v12, v9
 
-    aput v9, v6, v10
+    aput v12, v7, v10
 
     .line 631
     add-int/lit8 v10, v10, 0x1
@@ -1989,7 +1991,7 @@
 
     .line 637
     :cond_20
-    mul-float/2addr v0, v0
+    mul-float/2addr v4, v4
 
     .line 638
     const v2, 0x3fd9999a    # 1.7f
@@ -2006,23 +2008,23 @@
     div-float v19, v19, v2
 
     .line 639
-    const/4 v7, 0x2
+    const/4 v9, 0x2
 
     :goto_12
-    add-int/lit8 v9, v8, -0x2
+    add-int/lit8 v10, v8, -0x2
 
-    if-ge v7, v9, :cond_35
+    if-ge v9, v10, :cond_36
 
     .line 640
-    mul-int v9, v7, v1
+    mul-int v10, v9, v1
 
     .line 641
-    const/4 v10, 0x2
+    const/4 v12, 0x2
 
     :goto_13
     add-int/lit8 v13, v1, -0x2
 
-    if-ge v10, v13, :cond_34
+    if-ge v12, v13, :cond_35
 
     .line 642
     nop
@@ -2045,210 +2047,207 @@
     .line 648
     const/4 v13, -0x1
 
-    move/from16 p3, v2
-
-    move/from16 p4, v12
-
-    move v3, v13
-
-    const/4 v2, 0x0
-
-    const/high16 v12, 0x3f800000    # 1.0f
+    move v15, v13
 
     const/4 v13, 0x0
 
-    const/4 v14, 0x0
-
-    const/4 v15, 0x0
+    const/high16 v14, 0x3f800000    # 1.0f
 
     const/16 v16, 0x0
 
+    const/16 v17, 0x0
+
+    const/16 v23, 0x0
+
+    const/16 v24, 0x0
+
     :goto_14
-    move/from16 p7, v5
+    move/from16 p3, v0
 
-    const/4 v5, 0x1
+    const/4 v0, 0x1
 
-    if-gt v3, v5, :cond_25
+    if-gt v15, v0, :cond_25
 
     .line 649
-    add-int v17, v7, v3
+    add-int v21, v9, v15
 
-    mul-int v17, v17, v1
+    mul-int v21, v21, v1
 
     .line 650
-    const/16 v18, -0x1
+    const/16 v25, -0x1
 
-    move/from16 p8, v2
+    move/from16 p4, v2
 
-    move/from16 v2, v18
+    move/from16 v2, v25
 
     :goto_15
-    if-gt v2, v5, :cond_24
+    if-gt v2, v0, :cond_24
 
     .line 651
-    add-int v18, v17, v10
+    add-int v25, v21, v12
 
-    add-int v18, v18, v2
+    add-int v25, v25, v2
 
     .line 652
-    aget v22, v6, v18
+    aget v26, v7, v25
 
     .line 653
-    add-float v16, v16, v22
+    add-float v24, v24, v26
 
     .line 654
-    cmpg-float v23, v22, v12
+    cmpg-float v27, v26, v14
 
-    if-gez v23, :cond_22
+    if-gez v27, :cond_22
 
-    move/from16 v12, v22
+    move/from16 v14, v26
 
     .line 655
     :cond_22
-    cmpl-float v23, v22, p8
+    cmpl-float v27, v26, v13
 
-    if-lez v23, :cond_23
+    if-lez v27, :cond_23
 
-    goto :goto_16
-
-    :cond_23
-    move/from16 v22, p8
+    move/from16 v13, v26
 
     .line 656
-    :goto_16
-    add-int/lit8 v23, v18, 0x1
+    :cond_23
+    add-int/lit8 v26, v25, 0x1
 
-    aget v23, v6, v23
+    aget v26, v7, v26
 
-    add-int/lit8 v24, v18, -0x1
+    add-int/lit8 v27, v25, -0x1
 
-    aget v24, v6, v24
+    aget v27, v7, v27
 
-    sub-float v23, v23, v24
+    sub-float v26, v26, v27
 
-    mul-float v23, v23, v21
+    mul-float v26, v26, v20
 
     .line 657
-    add-int v24, v18, v1
+    add-int v27, v25, v1
 
-    aget v24, v6, v24
+    aget v27, v7, v27
 
-    sub-int v18, v18, v1
+    sub-int v25, v25, v1
 
-    aget v18, v6, v18
+    aget v25, v7, v25
 
-    sub-float v24, v24, v18
+    sub-float v27, v27, v25
 
-    mul-float v24, v24, v21
+    mul-float v27, v27, v20
 
     .line 658
-    mul-float v18, v23, v23
+    mul-float v25, v26, v26
 
-    add-float v13, v13, v18
+    add-float v16, v16, v25
 
     .line 659
-    mul-float v23, v23, v24
+    mul-float v26, v26, v27
 
-    add-float v14, v14, v23
+    add-float v17, v17, v26
 
     .line 660
-    mul-float v24, v24, v24
+    mul-float v27, v27, v27
 
-    add-float v15, v15, v24
+    add-float v23, v23, v27
 
     .line 650
     add-int/lit8 v2, v2, 0x1
-
-    move/from16 p8, v22
 
     goto :goto_15
 
     .line 648
     :cond_24
-    add-int/lit8 v3, v3, 0x1
+    add-int/lit8 v15, v15, 0x1
 
-    move/from16 v5, p7
+    move/from16 v0, p3
 
-    move/from16 v2, p8
+    move/from16 v2, p4
 
     goto :goto_14
 
     .line 663
     :cond_25
-    sub-float v3, v2, v12
+    move/from16 p4, v2
 
-    cmpg-float v3, v3, v19
+    sub-float v2, v13, v14
 
-    if-gez v3, :cond_26
+    cmpg-float v15, v2, v19
+
+    if-gez v15, :cond_26
 
     .line 664
-    move/from16 p11, v0
+    move/from16 p8, v3
 
-    move-object v3, v6
+    move/from16 p9, v10
 
-    move/from16 p9, v9
+    move/from16 p7, v11
 
-    move v13, v10
+    const/high16 v10, 0x3f800000    # 1.0f
 
-    const v10, 0x3f733333    # 0.95f
+    const/16 v22, 0x0
 
-    const/4 v14, 0x0
+    move v11, v5
+
+    move v5, v6
 
     goto/16 :goto_1e
 
     .line 666
     :cond_26
-    const v3, 0x3de38e39
+    const v15, 0x3de38e39
 
-    mul-float/2addr v13, v3
+    mul-float v16, v16, v15
 
     .line 667
-    mul-float/2addr v14, v3
+    mul-float v17, v17, v15
 
     .line 668
-    mul-float/2addr v15, v3
+    mul-float v23, v23, v15
 
     .line 669
-    move/from16 p8, v3
-
-    add-float v3, v13, v15
+    add-float v0, v16, v23
 
     .line 670
-    cmpg-float v17, v3, v0
+    cmpg-float v25, v0, v4
 
-    if-gez v17, :cond_27
+    if-gez v25, :cond_27
 
     .line 671
-    move/from16 p11, v0
+    move/from16 p8, v3
 
-    move-object v3, v6
+    move/from16 p9, v10
 
-    move/from16 p9, v9
+    move/from16 p7, v11
 
-    move v13, v10
+    const/high16 v10, 0x3f800000    # 1.0f
 
-    const v10, 0x3f733333    # 0.95f
+    const/16 v22, 0x0
 
-    const/4 v14, 0x0
+    move v11, v5
+
+    move v5, v6
 
     goto/16 :goto_1e
 
     .line 673
     :cond_27
-    sub-float/2addr v13, v15
+    sub-float v16, v16, v23
 
     .line 674
-    mul-float v15, v13, v13
+    mul-float v23, v16, v16
 
-    const/high16 v17, 0x40800000    # 4.0f
+    const/high16 v25, 0x40800000    # 4.0f
 
-    mul-float v17, v17, v14
+    mul-float v25, v25, v17
 
-    mul-float v17, v17, v14
+    mul-float v25, v25, v17
 
-    add-float v15, v15, v17
+    move/from16 p5, v15
 
-    move-object/from16 v17, v6
+    add-float v15, v23, v25
+
+    move/from16 p7, v6
 
     float-to-double v5, v15
 
@@ -2259,17 +2258,17 @@
     double-to-float v5, v5
 
     .line 675
-    add-float v6, v3, v5
+    add-float v6, v0, v5
 
-    mul-float v6, v6, v21
+    mul-float v6, v6, v20
 
     .line 676
-    sub-float v15, v3, v5
+    sub-float v15, v0, v5
 
-    mul-float v15, v15, v21
+    mul-float v15, v15, v20
 
     .line 677
-    sub-float v18, v6, v15
+    sub-float v23, v6, v15
 
     add-float/2addr v6, v15
 
@@ -2277,474 +2276,522 @@
 
     add-float/2addr v6, v15
 
-    div-float v6, v18, v6
+    div-float v6, v23, v6
 
     .line 678
-    add-int v15, v9, v10
+    add-int v15, v10, v12
 
-    aget v18, v17, v15
+    aget v23, v7, v15
 
     .line 681
-    const/high16 v23, 0x40000000    # 2.0f
+    const/high16 v25, 0x40000000    # 2.0f
 
     if-eqz v11, :cond_2b
 
     .line 684
-    move/from16 v24, v5
+    move/from16 p8, v3
 
-    add-float v5, v4, p4
+    add-float v3, p7, p3
 
-    move/from16 p9, v9
+    move/from16 v26, v5
 
-    const v9, 0x3f733333    # 0.95f
+    const v5, 0x3f733333    # 0.95f
 
-    invoke-static {v9, v5}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v5, v3}, Ljava/lang/Math;->min(FF)F
 
-    move-result v5
+    move-result v3
 
-    invoke-static {v4, v5, v6}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
+    move/from16 v5, p7
 
-    move-result v5
+    invoke-static {v5, v3, v6}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
+
+    move-result v3
 
     .line 685
     const/high16 v6, 0x40c00000    # 6.0f
 
-    mul-float/2addr v6, v0
+    mul-float/2addr v6, v4
 
-    invoke-static {v0, v6, v3}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
+    invoke-static {v4, v6, v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
 
-    move-result v3
+    move-result v0
 
     .line 686
-    const/4 v6, 0x0
+    const/16 v22, 0x0
 
-    cmpl-float v9, v13, v6
+    cmpl-float v6, v16, v22
 
-    if-ltz v9, :cond_28
+    if-ltz v6, :cond_28
 
-    add-float v6, v13, v24
+    add-float v27, v16, v26
+
+    goto :goto_16
+
+    :cond_28
+    mul-float v27, v17, v25
+
+    .line 687
+    :goto_16
+    if-ltz v6, :cond_29
+
+    mul-float v17, v17, v25
 
     goto :goto_17
 
-    :cond_28
-    mul-float v6, v14, v23
-
-    .line 687
-    :goto_17
-    if-ltz v9, :cond_29
-
-    mul-float v14, v14, v23
-
-    goto :goto_18
-
     :cond_29
-    sub-float v14, v24, v13
+    sub-float v17, v26, v16
 
     .line 688
-    :goto_18
-    mul-float v9, v6, v6
+    :goto_17
+    mul-float v6, v27, v27
 
-    mul-float v13, v14, v14
+    mul-float v16, v17, v17
 
-    add-float/2addr v9, v13
+    add-float v6, v6, v16
 
-    move/from16 p11, v14
+    move/from16 p9, v10
 
-    float-to-double v13, v9
+    move/from16 p7, v11
 
-    invoke-static {v13, v14}, Ljava/lang/Math;->sqrt(D)D
+    float-to-double v10, v6
 
-    move-result-wide v13
+    invoke-static {v10, v11}, Ljava/lang/Math;->sqrt(D)D
 
-    double-to-float v9, v13
+    move-result-wide v10
+
+    double-to-float v6, v10
 
     .line 689
     nop
 
     .line 690
-    const v13, 0x358637bd    # 1.0E-6f
+    const v10, 0x358637bd    # 1.0E-6f
 
-    cmpl-float v13, v9, v13
+    cmpl-float v10, v6, v10
 
-    if-ltz v13, :cond_2a
+    if-ltz v10, :cond_2a
 
     .line 691
-    div-float/2addr v6, v9
+    div-float v27, v27, v6
 
     .line 692
-    div-float v14, p11, v9
+    div-float v17, v17, v6
 
     .line 693
-    int-to-float v9, v10
+    int-to-float v6, v12
 
-    sub-float v13, v9, v6
+    sub-float v10, v6, v27
+
+    int-to-float v11, v9
 
     move/from16 p11, v0
 
-    int-to-float v0, v7
+    sub-float v0, v11, v17
 
-    move/from16 v23, v0
-
-    sub-float v0, v23, v14
-
-    move/from16 p12, v3
-
-    move-object/from16 v3, v17
-
-    invoke-static {v3, v1, v8, v13, v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->sampleBilinearY([FIIFF)F
+    invoke-static {v7, v1, v8, v10, v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->sampleBilinearY([FIIFF)F
 
     move-result v0
 
     .line 694
-    add-float/2addr v9, v6
+    add-float v6, v6, v27
 
-    add-float v6, v23, v14
+    add-float v11, v11, v17
 
-    invoke-static {v3, v1, v8, v9, v6}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->sampleBilinearY([FIIFF)F
+    invoke-static {v7, v1, v8, v6, v11}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->sampleBilinearY([FIIFF)F
 
     move-result v6
 
     .line 695
     add-float/2addr v0, v6
 
-    mul-float v0, v0, v21
+    mul-float v0, v0, v20
 
-    sub-float v0, v18, v0
+    sub-float v0, v23, v0
 
-    goto :goto_19
+    goto :goto_18
 
     .line 690
     :cond_2a
     move/from16 p11, v0
 
-    move/from16 p12, v3
-
-    move-object/from16 v3, v17
-
     const/4 v0, 0x0
 
     .line 697
-    :goto_19
-    mul-float v16, v16, p8
+    :goto_18
+    mul-float v24, v24, p5
 
-    sub-float v6, v18, v16
+    sub-float v6, v23, v24
 
-    .line 698
-    mul-float/2addr v0, v5
+    .line 700
+    nop
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    .line 701
+    const v10, 0x3e8f5c29    # 0.28f
 
-    sub-float v13, v9, v5
+    const v11, 0x3f147ae1    # 0.58f
 
-    mul-float/2addr v6, v13
+    invoke-static {v10, v11, v2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
+
+    move-result v10
+
+    const v11, 0x3f4ccccd    # 0.8f
+
+    mul-float/2addr v10, v11
+
+    const/high16 v11, 0x3f800000    # 1.0f
+
+    sub-float v10, v11, v10
+
+    .line 702
+    mul-float/2addr v0, v3
+
+    sub-float v16, v11, v3
+
+    mul-float v6, v6, v16
+
+    mul-float/2addr v6, v10
 
     add-float/2addr v0, v6
 
-    .line 699
-    mul-float v6, p12, p4
+    .line 703
+    const v6, 0x3e99999a    # 0.3f
 
-    invoke-static {v6, v5}, Ljava/lang/Math;->max(FF)F
+    mul-float v6, v6, p11
 
-    move-result v5
+    mul-float/2addr v6, v10
 
-    mul-float v5, v5, p7
+    invoke-static {v6, v3}, Ljava/lang/Math;->max(FF)F
 
-    .line 700
-    move v6, v5
+    move-result v3
 
-    move v13, v10
+    mul-float v3, v3, p8
 
-    const v5, 0x3eb33333    # 0.35f
+    .line 704
+    move v6, v3
 
-    const v10, 0x3f733333    # 0.95f
+    const v3, 0x3eb33333    # 0.35f
 
-    goto/16 :goto_1c
+    const v11, 0x3f733333    # 0.95f
 
-    .line 701
+    goto/16 :goto_1b
+
+    .line 705
     :cond_2b
-    move/from16 p11, v0
+    move/from16 p8, v3
 
-    move/from16 v24, v5
+    move/from16 v26, v5
 
-    move/from16 p9, v9
+    move/from16 p9, v10
 
-    move-object/from16 v3, v17
+    move/from16 v5, p7
 
-    const/high16 v9, 0x3f800000    # 1.0f
+    move/from16 p7, v11
 
-    cmpg-float v0, v6, v4
+    cmpg-float v0, v6, v5
 
     if-gez v0, :cond_2c
 
-    .line 702
-    move v13, v10
+    .line 706
+    const/high16 v10, 0x3f800000    # 1.0f
 
-    const v10, 0x3f733333    # 0.95f
+    const v11, 0x3f733333    # 0.95f
 
-    const/4 v14, 0x0
+    const/16 v22, 0x0
 
     goto/16 :goto_1e
 
-    .line 704
+    .line 708
     :cond_2c
-    const/4 v0, 0x0
+    const/16 v22, 0x0
 
-    cmpl-float v5, v13, v0
+    cmpl-float v0, v16, v22
 
-    if-ltz v5, :cond_2d
+    if-ltz v0, :cond_2d
 
-    add-float v0, v13, v24
+    add-float v3, v16, v26
+
+    goto :goto_19
+
+    :cond_2d
+    mul-float v3, v17, v25
+
+    .line 709
+    :goto_19
+    if-ltz v0, :cond_2e
+
+    mul-float v17, v17, v25
 
     goto :goto_1a
 
-    :cond_2d
-    mul-float v0, v14, v23
-
-    .line 705
-    :goto_1a
-    if-ltz v5, :cond_2e
-
-    mul-float v14, v14, v23
-
-    goto :goto_1b
-
     :cond_2e
-    sub-float v14, v24, v13
+    sub-float v17, v26, v16
 
-    .line 706
-    :goto_1b
-    mul-float v5, v0, v0
+    .line 710
+    :goto_1a
+    mul-float v0, v3, v3
 
-    mul-float v13, v14, v14
+    mul-float v10, v17, v17
 
-    add-float/2addr v5, v13
+    add-float/2addr v0, v10
 
-    move v13, v10
+    float-to-double v10, v0
 
-    float-to-double v9, v5
+    invoke-static {v10, v11}, Ljava/lang/Math;->sqrt(D)D
 
-    invoke-static {v9, v10}, Ljava/lang/Math;->sqrt(D)D
+    move-result-wide v10
 
-    move-result-wide v9
+    double-to-float v0, v10
 
-    double-to-float v5, v9
+    .line 711
+    const v10, 0x358637bd    # 1.0E-6f
 
-    .line 707
-    const v9, 0x358637bd    # 1.0E-6f
+    cmpg-float v10, v0, v10
 
-    cmpg-float v9, v5, v9
+    if-gez v10, :cond_2f
 
-    if-gez v9, :cond_2f
+    .line 712
+    const/high16 v10, 0x3f800000    # 1.0f
 
-    .line 708
-    const v10, 0x3f733333    # 0.95f
+    const v11, 0x3f733333    # 0.95f
 
-    const/4 v14, 0x0
+    const/16 v22, 0x0
 
     goto/16 :goto_1e
 
-    .line 710
+    .line 714
     :cond_2f
-    div-float/2addr v0, v5
+    div-float/2addr v3, v0
 
-    .line 711
-    div-float/2addr v14, v5
+    .line 715
+    div-float v17, v17, v0
 
-    .line 712
-    int-to-float v5, v13
+    .line 716
+    int-to-float v0, v12
 
-    sub-float v9, v5, v0
+    sub-float v10, v0, v3
 
-    int-to-float v10, v7
+    int-to-float v11, v9
 
-    move/from16 p8, v0
+    move/from16 v16, v0
 
-    sub-float v0, v10, v14
+    sub-float v0, v11, v17
 
-    invoke-static {v3, v1, v8, v9, v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->sampleBilinearY([FIIFF)F
+    invoke-static {v7, v1, v8, v10, v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->sampleBilinearY([FIIFF)F
 
     move-result v0
 
-    .line 713
-    add-float v5, v5, p8
+    .line 717
+    add-float v3, v16, v3
 
-    add-float/2addr v10, v14
+    add-float v11, v11, v17
 
-    invoke-static {v3, v1, v8, v5, v10}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->sampleBilinearY([FIIFF)F
+    invoke-static {v7, v1, v8, v3, v11}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->sampleBilinearY([FIIFF)F
 
-    move-result v5
+    move-result v3
 
-    .line 714
-    add-float/2addr v0, v5
+    .line 718
+    add-float/2addr v0, v3
 
-    mul-float v0, v0, v21
+    mul-float v0, v0, v20
 
-    sub-float v0, v18, v0
+    sub-float v0, v23, v0
 
-    .line 715
-    const v5, 0x3eb33333    # 0.35f
+    .line 719
+    const v3, 0x3eb33333    # 0.35f
 
-    add-float v9, v4, v5
+    add-float v10, v5, v3
 
-    const v10, 0x3f733333    # 0.95f
+    const v11, 0x3f733333    # 0.95f
 
-    invoke-static {v10, v9}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v11, v10}, Ljava/lang/Math;->min(FF)F
 
-    move-result v9
+    move-result v10
 
-    invoke-static {v4, v9, v6}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
+    invoke-static {v5, v10, v6}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
 
     move-result v6
 
-    mul-float v6, v6, p7
+    mul-float v6, v6, p8
 
-    .line 717
-    :goto_1c
-    const v9, 0x3f666666    # 0.9f
+    .line 721
+    :goto_1b
+    nop
 
-    cmpl-float v9, v2, v9
+    .line 722
+    cmpl-float v10, v2, v3
 
-    if-lez v9, :cond_30
+    if-lez v10, :cond_30
 
-    .line 718
-    mul-float v6, v6, v20
+    .line 723
+    const v10, 0x3f333333    # 0.7f
 
-    .line 720
+    invoke-static {v3, v10, v2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
+
+    move-result v2
+
+    const v10, 0x3f3851ec    # 0.72f
+
+    mul-float/2addr v2, v10
+
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    sub-float v2, v10, v2
+
+    mul-float/2addr v6, v2
+
+    goto :goto_1c
+
+    .line 722
     :cond_30
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    .line 725
+    :goto_1c
+    const v2, 0x3f666666    # 0.9f
+
+    cmpl-float v2, v13, v2
+
+    if-lez v2, :cond_31
+
+    .line 726
+    mul-float v6, v6, v18
+
+    .line 728
+    :cond_31
     mul-float/2addr v6, v0
 
-    add-float v6, v18, v6
+    add-float v6, v23, v6
 
-    invoke-static {v6, v12, v2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clamp(FFF)F
+    invoke-static {v6, v14, v13}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clamp(FFF)F
 
     move-result v0
 
-    .line 721
-    sub-float v0, v0, v18
+    .line 729
+    sub-float v0, v0, v23
 
-    mul-float v0, v0, p3
+    mul-float v0, v0, p4
 
-    .line 722
+    .line 730
     invoke-static {v0}, Ljava/lang/Math;->abs(F)F
 
     move-result v2
 
-    cmpg-float v2, v2, v20
+    cmpg-float v2, v2, v18
 
-    if-gez v2, :cond_31
+    if-gez v2, :cond_32
 
-    .line 723
-    const/4 v14, 0x0
+    .line 731
+    const/16 v22, 0x0
 
     goto :goto_1e
 
-    .line 725
-    :cond_31
+    .line 733
+    :cond_32
     nop
 
-    .line 726
+    .line 734
     aget v2, p0, v15
 
-    .line 727
+    .line 735
     ushr-int/lit8 v6, v2, 0x10
 
     and-int/lit16 v6, v6, 0xff
 
-    .line 728
-    ushr-int/lit8 v9, v2, 0x8
+    .line 736
+    ushr-int/lit8 v13, v2, 0x8
 
-    and-int/lit16 v9, v9, 0xff
-
-    .line 729
-    and-int/lit16 v12, v2, 0xff
-
-    .line 730
-    const/4 v14, 0x0
-
-    cmpl-float v16, v0, v14
-
-    if-lez v16, :cond_32
-
-    .line 731
-    invoke-static {v9, v12}, Ljava/lang/Math;->max(II)I
-
-    move-result v5
-
-    invoke-static {v6, v5}, Ljava/lang/Math;->max(II)I
-
-    move-result v5
-
-    int-to-float v5, v5
-
-    sub-float v5, p3, v5
-
-    .line 732
-    invoke-static {v0, v5}, Ljava/lang/Math;->min(FF)F
-
-    move-result v0
-
-    .line 733
-    goto :goto_1d
-
-    .line 734
-    :cond_32
-    invoke-static {v9, v12}, Ljava/lang/Math;->min(II)I
-
-    move-result v5
-
-    invoke-static {v6, v5}, Ljava/lang/Math;->min(II)I
-
-    move-result v5
-
-    neg-int v5, v5
-
-    int-to-float v5, v5
-
-    .line 735
-    invoke-static {v0, v5}, Ljava/lang/Math;->max(FF)F
-
-    move-result v0
+    and-int/lit16 v13, v13, 0xff
 
     .line 737
+    and-int/lit16 v14, v2, 0xff
+
+    .line 738
+    const/16 v22, 0x0
+
+    cmpl-float v16, v0, v22
+
+    if-lez v16, :cond_33
+
+    .line 739
+    invoke-static {v13, v14}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    invoke-static {v6, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    sub-float v3, p4, v3
+
+    .line 740
+    invoke-static {v0, v3}, Ljava/lang/Math;->min(FF)F
+
+    move-result v0
+
+    .line 741
+    goto :goto_1d
+
+    .line 742
+    :cond_33
+    invoke-static {v13, v14}, Ljava/lang/Math;->min(II)I
+
+    move-result v3
+
+    invoke-static {v6, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v3
+
+    neg-int v3, v3
+
+    int-to-float v3, v3
+
+    .line 743
+    invoke-static {v0, v3}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    .line 745
     :goto_1d
     invoke-static {v0}, Ljava/lang/Math;->round(F)I
 
     move-result v0
 
-    .line 738
-    if-eqz v0, :cond_33
+    .line 746
+    if-eqz v0, :cond_34
 
-    .line 739
-    const/high16 v5, -0x1000000
+    .line 747
+    const/high16 v3, -0x1000000
 
-    and-int/2addr v2, v5
+    and-int/2addr v2, v3
 
     add-int/2addr v6, v0
 
-    .line 740
+    .line 748
     invoke-static {v6}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clampByte(I)I
 
-    move-result v5
+    move-result v3
 
-    shl-int/lit8 v5, v5, 0x10
+    shl-int/lit8 v3, v3, 0x10
 
-    or-int/2addr v2, v5
+    or-int/2addr v2, v3
 
-    add-int/2addr v9, v0
+    add-int/2addr v13, v0
 
-    .line 741
-    invoke-static {v9}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clampByte(I)I
+    .line 749
+    invoke-static {v13}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clampByte(I)I
 
-    move-result v5
+    move-result v3
 
-    shl-int/lit8 v5, v5, 0x8
+    shl-int/lit8 v3, v3, 0x8
 
-    or-int/2addr v2, v5
+    or-int/2addr v2, v3
 
-    add-int/2addr v12, v0
+    add-int/2addr v14, v0
 
-    .line 742
-    invoke-static {v12}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clampByte(I)I
+    .line 750
+    invoke-static {v14}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clampByte(I)I
 
     move-result v0
 
@@ -2753,56 +2800,58 @@
     aput v0, p0, v15
 
     .line 641
-    :cond_33
+    :cond_34
     :goto_1e
-    add-int/lit8 v0, v13, 0x1
+    add-int/lit8 v12, v12, 0x1
 
-    move/from16 v2, p3
+    move/from16 v0, p3
 
-    move/from16 v12, p4
+    move/from16 v2, p4
 
-    move/from16 v5, p7
+    move/from16 v3, p8
 
-    move/from16 v9, p9
+    move/from16 v10, p9
 
-    move-object v6, v3
+    move v6, v5
 
-    move v3, v10
+    move v5, v11
 
-    move v10, v0
-
-    move/from16 v0, p11
+    move/from16 v11, p7
 
     goto/16 :goto_13
 
     .line 639
-    :cond_34
-    move/from16 p11, v0
+    :cond_35
+    move/from16 p3, v0
 
-    move/from16 p3, v2
+    move/from16 p4, v2
 
-    move v10, v3
+    move/from16 p8, v3
 
-    move/from16 p7, v5
+    move/from16 p7, v11
 
-    move-object v3, v6
+    const/high16 v10, 0x3f800000    # 1.0f
 
-    move/from16 p4, v12
+    const/16 v22, 0x0
 
-    const/4 v14, 0x0
+    move v11, v5
 
-    add-int/lit8 v7, v7, 0x1
+    move v5, v6
 
-    move v3, v10
+    add-int/lit8 v9, v9, 0x1
+
+    move v5, v11
+
+    move/from16 v11, p7
 
     goto/16 :goto_12
 
-    .line 747
-    :cond_35
+    .line 755
+    :cond_36
     return-void
 
     .line 459
-    :cond_36
+    :cond_37
     :goto_1f
     return-void
 .end method
@@ -2810,7 +2859,7 @@
 .method private static applyLightnessCurve(FI)F
     .locals 4
 
-    .line 978
+    .line 986
     const/4 v0, 0x0
 
     cmpg-float v1, p0, v0
@@ -2819,7 +2868,7 @@
 
     return v0
 
-    .line 979
+    .line 987
     :cond_0
     const/high16 v0, 0x3f800000    # 1.0f
 
@@ -2829,20 +2878,20 @@
 
     return v0
 
-    .line 980
+    .line 988
     :cond_1
     const/4 v1, 0x2
 
     if-ne p1, v1, :cond_4
 
-    .line 982
+    .line 990
     const p1, 0x3e6147ae    # 0.22f
 
     cmpg-float v1, p0, p1
 
     if-gez v1, :cond_2
 
-    .line 983
+    .line 991
     float-to-double p0, p0
 
     const-wide v0, 0x3fcc28f5c28f5c29L    # 0.22
@@ -2861,7 +2910,7 @@
 
     return p0
 
-    .line 985
+    .line 993
     :cond_2
     const v1, 0x3f3851ec    # 0.72f
 
@@ -2869,14 +2918,14 @@
 
     if-gez v2, :cond_3
 
-    .line 986
+    .line 994
     sub-float p1, p0, p1
 
     const/high16 v0, 0x3f000000    # 0.5f
 
     div-float/2addr p1, v0
 
-    .line 987
+    .line 995
     const-wide v0, 0x400921fb54442d18L    # Math.PI
 
     float-to-double v2, p1
@@ -2897,7 +2946,7 @@
 
     return p0
 
-    .line 989
+    .line 997
     :cond_3
     const p1, 0x3f6b851f    # 0.92f
 
@@ -2925,13 +2974,13 @@
 
     return p0
 
-    .line 991
+    .line 999
     :cond_4
     const/4 v1, 0x3
 
     if-ne p1, v1, :cond_5
 
-    .line 993
+    .line 1001
     const p1, 0x3c9374bc    # 0.018f
 
     mul-float/2addr p1, p0
@@ -2958,7 +3007,7 @@
 
     return p0
 
-    .line 996
+    .line 1004
     :cond_5
     const p1, 0x3e3851ec    # 0.18f
 
@@ -4191,7 +4240,7 @@
 .method private static clamp(FFF)F
     .locals 1
 
-    .line 1055
+    .line 1063
     cmpg-float v0, p0, p1
 
     if-gez v0, :cond_0
@@ -4215,7 +4264,7 @@
 .method private static clamp01(F)F
     .locals 2
 
-    .line 1051
+    .line 1059
     const/4 v0, 0x0
 
     cmpg-float v1, p0, v0
@@ -4244,7 +4293,7 @@
 .method private static clampByte(I)I
     .locals 1
 
-    .line 768
+    .line 776
     if-gez p0, :cond_0
 
     const/4 p0, 0x0
@@ -4265,17 +4314,17 @@
 .method private static countWords(Ljava/lang/String;II)I
     .locals 2
 
-    .line 1224
+    .line 1232
     nop
 
-    .line 1225
+    .line 1233
     const/4 v0, 0x0
 
-    .line 1226
+    .line 1234
     :goto_0
     if-ge p1, p2, :cond_2
 
-    .line 1227
+    .line 1235
     :goto_1
     if-ge p1, p2, :cond_0
 
@@ -4289,30 +4338,30 @@
 
     if-eqz v1, :cond_0
 
-    .line 1228
+    .line 1236
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_1
 
-    .line 1230
+    .line 1238
     :cond_0
     if-lt p1, p2, :cond_1
 
-    .line 1231
+    .line 1239
     goto :goto_2
 
-    .line 1233
+    .line 1241
     :cond_1
     add-int/lit8 v0, v0, 0x1
 
-    .line 1234
+    .line 1242
     invoke-static {p0, p1, p2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->wordEnd(Ljava/lang/String;II)I
 
     move-result p1
 
     goto :goto_0
 
-    .line 1236
+    .line 1244
     :cond_2
     :goto_2
     return v0
@@ -4321,7 +4370,7 @@
 .method private static deterministicGrain6(II)F
     .locals 1
 
-    .line 1033
+    .line 1041
     const v0, -0x61c8864f
 
     mul-int/2addr p0, v0
@@ -4332,22 +4381,22 @@
 
     xor-int/2addr p0, p1
 
-    .line 1034
+    .line 1042
     ushr-int/lit8 p1, p0, 0xf
 
     xor-int/2addr p0, p1
 
-    .line 1035
+    .line 1043
     const p1, 0x2c1b3c6d
 
     mul-int/2addr p0, p1
 
-    .line 1036
+    .line 1044
     ushr-int/lit8 p1, p0, 0xc
 
     xor-int/2addr p0, p1
 
-    .line 1038
+    .line 1046
     and-int/lit16 p1, p0, 0xff
 
     ushr-int/lit8 v0, p0, 0x8
@@ -4356,7 +4405,7 @@
 
     add-int/2addr p1, v0
 
-    .line 1039
+    .line 1047
     ushr-int/lit8 v0, p0, 0x10
 
     and-int/lit16 v0, v0, 0xff
@@ -4367,7 +4416,7 @@
 
     add-int/2addr v0, p0
 
-    .line 1040
+    .line 1048
     add-int/2addr p1, v0
 
     int-to-float p0, p1
@@ -4386,7 +4435,7 @@
 .method private static eqKey(Ljava/lang/String;IILjava/lang/String;)Z
     .locals 7
 
-    .line 1248
+    .line 1256
     sub-int/2addr p2, p1
 
     invoke-virtual {p3}, Ljava/lang/String;->length()I
@@ -5151,7 +5200,7 @@
 .method private static fastCbrtPos(F)F
     .locals 5
 
-    .line 1015
+    .line 1023
     const/4 v0, 0x0
 
     cmpg-float v1, p0, v0
@@ -5160,30 +5209,30 @@
 
     return v0
 
-    .line 1016
+    .line 1024
     :cond_0
     invoke-static {p0}, Ljava/lang/Float;->floatToRawIntBits(F)I
 
     move-result v0
 
-    .line 1017
+    .line 1025
     div-int/lit8 v0, v0, 0x3
 
     const v1, 0x2a5137a0
 
     add-int/2addr v0, v1
 
-    .line 1018
+    .line 1026
     invoke-static {v0}, Ljava/lang/Float;->intBitsToFloat(I)F
 
     move-result v0
 
-    .line 1020
+    .line 1028
     mul-float v1, v0, v0
 
     mul-float/2addr v1, v0
 
-    .line 1021
+    .line 1029
     const/high16 v2, 0x40000000    # 2.0f
 
     mul-float v3, p0, v2
@@ -5198,12 +5247,12 @@
 
     div-float/2addr v0, v1
 
-    .line 1022
+    .line 1030
     mul-float v1, v0, v0
 
     mul-float/2addr v1, v0
 
-    .line 1023
+    .line 1031
     add-float/2addr v3, v1
 
     mul-float/2addr v0, v3
@@ -5220,7 +5269,7 @@
 .method private static fastExpNeg(F)F
     .locals 2
 
-    .line 1009
+    .line 1017
     const/high16 v0, 0x41200000    # 10.0f
 
     cmpl-float v0, p0, v0
@@ -5231,7 +5280,7 @@
 
     return v1
 
-    .line 1010
+    .line 1018
     :cond_0
     cmpg-float v0, p0, v1
 
@@ -5241,7 +5290,7 @@
 
     return p0
 
-    .line 1011
+    .line 1019
     :cond_1
     neg-float p0, p0
 
@@ -5291,30 +5340,30 @@
 .method private static gaussianHueWeight(FFF)F
     .locals 0
 
-    .line 1000
+    .line 1008
     sub-float/2addr p0, p1
 
     invoke-static {p0}, Ljava/lang/Math;->abs(F)F
 
     move-result p0
 
-    .line 1001
+    .line 1009
     const/high16 p1, 0x43340000    # 180.0f
 
     cmpl-float p1, p0, p1
 
     if-lez p1, :cond_0
 
-    .line 1002
+    .line 1010
     const/high16 p1, 0x43b40000    # 360.0f
 
     sub-float p0, p1, p0
 
-    .line 1004
+    .line 1012
     :cond_0
     div-float/2addr p0, p2
 
-    .line 1005
+    .line 1013
     const/high16 p1, 0x3f000000    # 0.5f
 
     mul-float/2addr p1, p0
@@ -5331,7 +5380,7 @@
 .method private static gradePixel(IFFFZFIFZII)I
     .locals 18
 
-    .line 774
+    .line 782
     move/from16 v0, p1
 
     move/from16 v1, p5
@@ -5352,10 +5401,10 @@
 
     if-gtz v4, :cond_0
 
-    .line 775
+    .line 783
     return p0
 
-    .line 777
+    .line 785
     :cond_0
     const/high16 v4, 0x3f800000    # 1.0f
 
@@ -5371,14 +5420,14 @@
 
     if-ltz v5, :cond_1
 
-    .line 778
+    .line 786
     const v0, 0xffffff
 
     or-int v0, p0, v0
 
     return v0
 
-    .line 782
+    .line 790
     :cond_1
     const v5, 0x3e59b3d0    # 0.2126f
 
@@ -5396,7 +5445,7 @@
 
     add-float/2addr v6, v9
 
-    .line 783
+    .line 791
     invoke-static/range {p2 .. p3}, Ljava/lang/Math;->max(FF)F
 
     move-result v9
@@ -5409,7 +5458,7 @@
 
     move-result v9
 
-    .line 784
+    .line 792
     const v10, 0x3f1eb852    # 0.62f
 
     cmpl-float v11, v9, v10
@@ -5420,12 +5469,12 @@
 
     if-lez v11, :cond_4
 
-    .line 785
+    .line 793
     sub-float v6, v9, v10
 
     div-float/2addr v6, v13
 
-    .line 786
+    .line 794
     const v11, 0x3f91eb85    # 1.14f
 
     mul-float/2addr v11, v6
@@ -5450,7 +5499,7 @@
 
     add-float/2addr v11, v10
 
-    .line 787
+    .line 795
     const/4 v6, 0x1
 
     if-ne v2, v6, :cond_2
@@ -5459,23 +5508,23 @@
 
     if-lez v6, :cond_2
 
-    .line 788
+    .line 796
     move v11, v9
 
-    .line 790
+    .line 798
     :cond_2
     div-float/2addr v11, v9
 
-    .line 791
+    .line 799
     mul-float/2addr v0, v11
 
-    .line 792
+    .line 800
     mul-float v6, p2, v11
 
-    .line 793
+    .line 801
     mul-float v11, v11, p3
 
-    .line 795
+    .line 803
     const v14, 0x3f5c28f6    # 0.86f
 
     cmpl-float v15, v9, v14
@@ -5484,7 +5533,7 @@
 
     if-nez p4, :cond_3
 
-    .line 796
+    .line 804
     invoke-static {v14, v4, v9}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
 
     move-result v9
@@ -5493,7 +5542,7 @@
 
     mul-float/2addr v9, v14
 
-    .line 797
+    .line 805
     mul-float v14, v0, v5
 
     mul-float v15, v6, v7
@@ -5504,28 +5553,28 @@
 
     add-float/2addr v14, v15
 
-    .line 798
+    .line 806
     sub-float v15, v14, v0
 
     mul-float/2addr v15, v9
 
     add-float/2addr v0, v15
 
-    .line 799
+    .line 807
     sub-float v15, v14, v6
 
     mul-float/2addr v15, v9
 
     add-float/2addr v6, v15
 
-    .line 800
+    .line 808
     sub-float/2addr v14, v11
 
     mul-float/2addr v14, v9
 
     add-float/2addr v11, v14
 
-    .line 802
+    .line 810
     :cond_3
     mul-float/2addr v5, v0
 
@@ -5539,7 +5588,7 @@
 
     goto :goto_0
 
-    .line 784
+    .line 792
     :cond_4
     move/from16 v11, p3
 
@@ -5547,7 +5596,7 @@
 
     move/from16 v6, p2
 
-    .line 806
+    .line 814
     :goto_0
     const/high16 v7, -0x3ef00000    # -9.0f
 
@@ -5559,7 +5608,7 @@
 
     if-nez p4, :cond_5
 
-    .line 807
+    .line 815
     float-to-double v14, v1
 
     invoke-static {v14, v15}, Ljava/lang/Math;->exp(D)D
@@ -5576,33 +5625,33 @@
 
     move-result v1
 
-    .line 808
+    .line 816
     invoke-static {v1, v5, v2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->localBaseGain(FFI)F
 
     move-result v1
 
-    .line 809
+    .line 817
     mul-float/2addr v0, v1
 
     invoke-static {v3, v0}, Ljava/lang/Math;->max(FF)F
 
     move-result v0
 
-    .line 810
+    .line 818
     mul-float/2addr v6, v1
 
     invoke-static {v3, v6}, Ljava/lang/Math;->max(FF)F
 
     move-result v6
 
-    .line 811
+    .line 819
     mul-float/2addr v11, v1
 
     invoke-static {v3, v11}, Ljava/lang/Math;->max(FF)F
 
     move-result v11
 
-    .line 815
+    .line 823
     :cond_5
     const v1, 0x3ed30eb1
 
@@ -5620,7 +5669,7 @@
 
     add-float/2addr v1, v5
 
-    .line 816
+    .line 824
     const v5, 0x3e58fd3b
 
     mul-float/2addr v5, v0
@@ -5637,7 +5686,7 @@
 
     add-float/2addr v5, v7
 
-    .line 817
+    .line 825
     const v7, 0x3db4d7ec
 
     mul-float/2addr v0, v7
@@ -5654,22 +5703,22 @@
 
     add-float/2addr v0, v11
 
-    .line 819
+    .line 827
     invoke-static {v1}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->fastCbrtPos(F)F
 
     move-result v1
 
-    .line 820
+    .line 828
     invoke-static {v5}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->fastCbrtPos(F)F
 
     move-result v5
 
-    .line 821
+    .line 829
     invoke-static {v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->fastCbrtPos(F)F
 
     move-result v0
 
-    .line 823
+    .line 831
     const v6, 0x3e578152
 
     mul-float/2addr v6, v1
@@ -5686,7 +5735,7 @@
 
     sub-float/2addr v6, v7
 
-    .line 824
+    .line 832
     const v7, 0x3ffd2f0e
 
     mul-float/2addr v7, v1
@@ -5703,7 +5752,7 @@
 
     add-float/2addr v7, v9
 
-    .line 825
+    .line 833
     const v9, 0x3cd434b4
 
     mul-float/2addr v1, v9
@@ -5720,24 +5769,24 @@
 
     sub-float/2addr v1, v0
 
-    .line 828
+    .line 836
     invoke-static {v6, v2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->applyLightnessCurve(FI)F
 
     move-result v0
 
-    .line 830
+    .line 838
     const v5, 0x3f6b851f    # 0.92f
 
     const/4 v9, 0x3
 
     if-eqz p8, :cond_7
 
-    .line 832
+    .line 840
     cmpl-float v11, p7, v3
 
     if-lez v11, :cond_6
 
-    .line 833
+    .line 841
     const v11, 0x3f147ae1    # 0.58f
 
     invoke-static {v11, v5, v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
@@ -5746,7 +5795,7 @@
 
     sub-float v11, v4, v11
 
-    .line 834
+    .line 842
     mul-float v11, v11, p7
 
     sub-float v11, v4, v11
@@ -5757,11 +5806,11 @@
 
     move-result v0
 
-    .line 837
+    .line 845
     :cond_6
     if-ne v2, v9, :cond_7
 
-    .line 838
+    .line 846
     const v11, 0x3d75c28f    # 0.06f
 
     const v14, 0x3e4ccccd    # 0.2f
@@ -5782,12 +5831,12 @@
 
     mul-float/2addr v11, v14
 
-    .line 839
+    .line 847
     cmpl-float v14, v11, v3
 
     if-lez v14, :cond_7
 
-    .line 840
+    .line 848
     invoke-static/range {p9 .. p10}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->deterministicGrain6(II)F
 
     move-result v14
@@ -5804,21 +5853,21 @@
 
     move-result v0
 
-    .line 845
+    .line 853
     :cond_7
     if-eqz p4, :cond_8
 
-    .line 846
+    .line 854
     mul-float v1, v0, v0
 
     mul-float/2addr v1, v0
 
-    .line 847
+    .line 855
     invoke-static {v1}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->toSrgbByte(F)I
 
     move-result v0
 
-    .line 848
+    .line 856
     shl-int/lit8 v1, v0, 0x10
 
     or-int v1, p0, v1
@@ -5831,7 +5880,7 @@
 
     return v0
 
-    .line 851
+    .line 859
     :cond_8
     mul-float v11, v7, v7
 
@@ -5847,13 +5896,13 @@
 
     double-to-float v11, v14
 
-    .line 852
+    .line 860
     nop
 
-    .line 853
+    .line 861
     nop
 
-    .line 855
+    .line 863
     const v14, 0x38d1b717    # 1.0E-4f
 
     cmpl-float v14, v11, v14
@@ -5862,7 +5911,7 @@
 
     if-lez v14, :cond_f
 
-    .line 856
+    .line 864
     move v14, v3
 
     move/from16 v16, v4
@@ -5883,17 +5932,17 @@
 
     double-to-float v3, v3
 
-    .line 857
+    .line 865
     cmpg-float v4, v3, v14
 
     if-gez v4, :cond_9
 
-    .line 858
+    .line 866
     const/high16 v4, 0x43b40000    # 360.0f
 
     add-float/2addr v3, v4
 
-    .line 861
+    .line 869
     :cond_9
     const v4, 0x3c449ba6    # 0.012f
 
@@ -5901,7 +5950,7 @@
 
     move-result v4
 
-    .line 864
+    .line 872
     const/high16 v8, 0x43080000    # 136.0f
 
     const/high16 v9, 0x41b00000    # 22.0f
@@ -5912,24 +5961,24 @@
 
     mul-float/2addr v8, v4
 
-    .line 865
+    .line 873
     const v9, 0x3c23d70a    # 0.01f
 
     cmpl-float v17, v8, v9
 
     if-lez v17, :cond_a
 
-    .line 866
+    .line 874
     mul-float/2addr v12, v8
 
     sub-float v12, v16, v12
 
-    .line 867
+    .line 875
     const v17, 0x3d8efa35
 
     mul-float v8, v8, v17
 
-    .line 868
+    .line 876
     neg-float v8, v8
 
     move/from16 p4, v14
@@ -5946,14 +5995,14 @@
 
     double-to-float v5, v5
 
-    .line 869
+    .line 877
     invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v14
 
     double-to-float v6, v14
 
-    .line 870
+    .line 878
     mul-float v14, v7, v5
 
     mul-float v15, v1, v6
@@ -5962,7 +6011,7 @@
 
     mul-float/2addr v14, v12
 
-    .line 871
+    .line 879
     mul-float/2addr v7, v6
 
     mul-float/2addr v1, v5
@@ -5971,15 +6020,15 @@
 
     mul-float v1, v7, v12
 
-    .line 872
+    .line 880
     nop
 
-    .line 873
+    .line 881
     move v7, v14
 
     goto :goto_1
 
-    .line 865
+    .line 873
     :cond_a
     move/from16 p5, v6
 
@@ -5987,7 +6036,7 @@
 
     move/from16 p3, v15
 
-    .line 877
+    .line 885
     :goto_1
     const/high16 v5, 0x435c0000    # 220.0f
 
@@ -6007,19 +6056,19 @@
 
     mul-float/2addr v5, v4
 
-    .line 878
+    .line 886
     cmpl-float v9, v5, v9
 
     const/4 v10, 0x2
 
     if-lez v9, :cond_c
 
-    .line 879
+    .line 887
     const v9, 0x3e17e9d8
 
     mul-float/2addr v9, v5
 
-    .line 880
+    .line 888
     float-to-double v12, v9
 
     invoke-static {v12, v13}, Ljava/lang/Math;->cos(D)D
@@ -6028,14 +6077,14 @@
 
     double-to-float v9, v14
 
-    .line 881
+    .line 889
     invoke-static {v12, v13}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v12
 
     double-to-float v12, v12
 
-    .line 882
+    .line 890
     if-ne v2, v10, :cond_b
 
     const v13, 0x3db851ec    # 0.09f
@@ -6050,7 +6099,7 @@
 
     add-float v13, v13, v16
 
-    .line 883
+    .line 891
     mul-float v5, v7, v9
 
     mul-float v14, v1, v12
@@ -6059,7 +6108,7 @@
 
     mul-float/2addr v5, v13
 
-    .line 884
+    .line 892
     mul-float/2addr v7, v12
 
     mul-float/2addr v1, v9
@@ -6068,13 +6117,13 @@
 
     mul-float v1, v7, v13
 
-    .line 885
+    .line 893
     nop
 
-    .line 886
+    .line 894
     move v7, v5
 
-    .line 890
+    .line 898
     :cond_c
     const/high16 v5, 0x42280000    # 42.0f
 
@@ -6084,7 +6133,7 @@
 
     move-result v3
 
-    .line 891
+    .line 899
     const v5, 0x3e3851ec    # 0.18f
 
     const v9, 0x3e99999a    # 0.3f
@@ -6095,7 +6144,7 @@
 
     mul-float/2addr v3, v5
 
-    .line 892
+    .line 900
     const v5, 0x3f570a3d    # 0.84f
 
     const v9, 0x3f70a3d7    # 0.94f
@@ -6108,7 +6157,7 @@
 
     mul-float/2addr v3, v5
 
-    .line 893
+    .line 901
     const v5, 0x3de147ae    # 0.11f
 
     const v9, 0x3e6147ae    # 0.22f
@@ -6121,12 +6170,12 @@
 
     mul-float/2addr v3, v5
 
-    .line 895
+    .line 903
     const v5, 0x3b83126f    # 0.004f
 
     if-ne v2, v10, :cond_d
 
-    .line 897
+    .line 905
     sub-float v2, v6, v0
 
     const v4, 0x3ef5c28f    # 0.48f
@@ -6137,25 +6186,25 @@
 
     add-float/2addr v0, v2
 
-    .line 898
+    .line 906
     mul-float v8, v3, p1
 
     add-float/2addr v7, v8
 
-    .line 899
+    .line 907
     mul-float/2addr v3, v5
 
     add-float/2addr v1, v3
 
     goto :goto_3
 
-    .line 900
+    .line 908
     :cond_d
     const/4 v9, 0x3
 
     if-ne v2, v9, :cond_e
 
-    .line 902
+    .line 910
     const v2, 0x3f0ccccd    # 0.55f
 
     const v5, 0x3f59999a    # 0.85f
@@ -6178,7 +6227,7 @@
 
     mul-float/2addr v2, v4
 
-    .line 903
+    .line 911
     const v4, 0x3c75c28f    # 0.015f
 
     const v5, 0x3d23d70a    # 0.04f
@@ -6189,7 +6238,7 @@
 
     mul-float/2addr v4, v3
 
-    .line 904
+    .line 912
     const v5, 0x3c0b4396    # 0.0085f
 
     mul-float/2addr v5, v4
@@ -6202,7 +6251,7 @@
 
     add-float/2addr v7, v5
 
-    .line 905
+    .line 913
     const v5, 0x3c978d50    # 0.0185f
 
     mul-float/2addr v4, v5
@@ -6215,7 +6264,7 @@
 
     add-float/2addr v1, v4
 
-    .line 906
+    .line 914
     mul-float/2addr v3, v5
 
     add-float/2addr v0, v3
@@ -6224,29 +6273,29 @@
 
     move-result v0
 
-    .line 907
+    .line 915
     goto :goto_3
 
-    .line 909
+    .line 917
     :cond_e
     mul-float v8, v3, p1
 
     add-float/2addr v7, v8
 
-    .line 910
+    .line 918
     mul-float/2addr v3, v5
 
     add-float/2addr v1, v3
 
     goto :goto_3
 
-    .line 855
+    .line 863
     :cond_f
     move/from16 p4, v3
 
     move/from16 p3, v15
 
-    .line 915
+    .line 923
     :goto_3
     cmpl-float v2, v0, v6
 
@@ -6262,7 +6311,7 @@
 
     if-lez v3, :cond_10
 
-    .line 916
+    .line 924
     const v3, 0x3f7ae148    # 0.98f
 
     invoke-static {v2, v3, v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
@@ -6277,13 +6326,13 @@
 
     sub-float v4, v16, v2
 
-    .line 917
+    .line 925
     mul-float/2addr v7, v4
 
-    .line 918
+    .line 926
     mul-float/2addr v1, v4
 
-    .line 922
+    .line 930
     :cond_10
     const v2, 0x3ecaecc9
 
@@ -6297,7 +6346,7 @@
 
     add-float/2addr v2, v3
 
-    .line 923
+    .line 931
     const v3, 0x3dd8308c
 
     mul-float/2addr v3, v7
@@ -6310,7 +6359,7 @@
 
     sub-float/2addr v3, v4
 
-    .line 924
+    .line 932
     const v4, 0x3db7437b
 
     mul-float/2addr v7, v4
@@ -6323,22 +6372,22 @@
 
     sub-float/2addr v4, v1
 
-    .line 926
+    .line 934
     mul-float v1, v2, v2
 
     mul-float/2addr v1, v2
 
-    .line 927
+    .line 935
     mul-float v2, v3, v3
 
     mul-float/2addr v2, v3
 
-    .line 928
+    .line 936
     mul-float v3, v4, v4
 
     mul-float/2addr v3, v4
 
-    .line 930
+    .line 938
     const v4, 0x408274ab
 
     mul-float/2addr v4, v1
@@ -6355,7 +6404,7 @@
 
     add-float/2addr v4, v5
 
-    .line 931
+    .line 939
     const v5, -0x405da3d3
 
     mul-float/2addr v5, v1
@@ -6372,7 +6421,7 @@
 
     sub-float/2addr v5, v6
 
-    .line 932
+    .line 940
     const v6, -0x447680ad
 
     mul-float/2addr v1, v6
@@ -6389,7 +6438,7 @@
 
     add-float/2addr v1, v3
 
-    .line 935
+    .line 943
     invoke-static {v5, v1}, Ljava/lang/Math;->max(FF)F
 
     move-result v2
@@ -6398,7 +6447,7 @@
 
     move-result v2
 
-    .line 936
+    .line 944
     invoke-static {v5, v1}, Ljava/lang/Math;->min(FF)F
 
     move-result v3
@@ -6407,7 +6456,7 @@
 
     move-result v3
 
-    .line 937
+    .line 945
     cmpg-float v6, v3, p4
 
     if-ltz v6, :cond_11
@@ -6418,23 +6467,23 @@
 
     if-lez v7, :cond_14
 
-    .line 938
+    .line 946
     :cond_11
     mul-float v7, v0, v0
 
     mul-float/2addr v7, v0
 
-    .line 939
+    .line 947
     nop
 
-    .line 940
+    .line 948
     if-gez v6, :cond_12
 
     cmpl-float v0, v7, v3
 
     if-lez v0, :cond_12
 
-    .line 941
+    .line 949
     sub-float v0, v7, v3
 
     div-float v0, v7, v0
@@ -6447,11 +6496,11 @@
 
     goto :goto_4
 
-    .line 940
+    .line 948
     :cond_12
     const/high16 v3, 0x3f800000    # 1.0f
 
-    .line 943
+    .line 951
     move v0, v3
 
     :goto_4
@@ -6463,7 +6512,7 @@
 
     if-lez v6, :cond_13
 
-    .line 944
+    .line 952
     sub-float/2addr v3, v7
 
     sub-float/2addr v2, v7
@@ -6474,34 +6523,34 @@
 
     move-result v0
 
-    .line 946
+    .line 954
     :cond_13
     invoke-static {v0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->clamp01(F)F
 
     move-result v0
 
-    .line 947
+    .line 955
     sub-float/2addr v4, v7
 
     mul-float/2addr v4, v0
 
     add-float/2addr v4, v7
 
-    .line 948
+    .line 956
     sub-float/2addr v5, v7
 
     mul-float/2addr v5, v0
 
     add-float/2addr v5, v7
 
-    .line 949
+    .line 957
     sub-float/2addr v1, v7
 
     mul-float/2addr v1, v0
 
     add-float/2addr v1, v7
 
-    .line 952
+    .line 960
     :cond_14
     invoke-static {v4}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->toSrgbByte(F)I
 
@@ -6531,7 +6580,7 @@
 .method private static isSpace(C)Z
     .locals 1
 
-    .line 1252
+    .line 1260
     const/16 v0, 0x20
 
     if-eq p0, v0, :cond_1
@@ -6558,7 +6607,7 @@
 .method private static localBaseGain(FFI)F
     .locals 5
 
-    .line 957
+    .line 965
     const v0, 0x38d1b717    # 1.0E-4f
 
     cmpg-float p1, p1, v0
@@ -6567,10 +6616,10 @@
 
     if-gtz p1, :cond_0
 
-    .line 958
+    .line 966
     return v1
 
-    .line 960
+    .line 968
     :cond_0
     const p1, 0x3ca3d70a    # 0.02f
 
@@ -6592,10 +6641,10 @@
 
     mul-float/2addr p1, v2
 
-    .line 961
+    .line 969
     nop
 
-    .line 962
+    .line 970
     const/4 v2, 0x2
 
     const v3, 0x3da3d70a    # 0.08f
@@ -6604,7 +6653,7 @@
 
     if-ne p2, v2, :cond_1
 
-    .line 964
+    .line 972
     const p2, 0x3ed70a3d    # 0.42f
 
     invoke-static {v3, p2, p0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
@@ -6621,7 +6670,7 @@
 
     mul-float/2addr p2, v2
 
-    .line 965
+    .line 973
     const v2, 0x3df5c28f    # 0.12f
 
     mul-float/2addr p2, v2
@@ -6630,7 +6679,7 @@
 
     mul-float/2addr p2, p0
 
-    .line 966
+    .line 974
     goto :goto_0
 
     :cond_1
@@ -6638,7 +6687,7 @@
 
     if-ne p2, v2, :cond_2
 
-    .line 967
+    .line 975
     const/high16 p2, 0x3e800000    # 0.25f
 
     invoke-static {v4, p2, p0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
@@ -6657,14 +6706,14 @@
 
     mul-float/2addr p2, v2
 
-    .line 968
+    .line 976
     mul-float/2addr p2, v4
 
     add-float/2addr p2, v1
 
     mul-float/2addr p2, p0
 
-    .line 969
+    .line 977
     goto :goto_0
 
     :cond_2
@@ -6672,7 +6721,7 @@
 
     if-ne p2, v2, :cond_3
 
-    .line 970
+    .line 978
     const p2, 0x3eb33333    # 0.35f
 
     invoke-static {v3, p2, p0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->smoothstep(FFF)F
@@ -6691,7 +6740,7 @@
 
     mul-float/2addr p2, v2
 
-    .line 971
+    .line 979
     const v2, 0x3d23d70a    # 0.04f
 
     mul-float/2addr p2, v2
@@ -6702,11 +6751,11 @@
 
     goto :goto_0
 
-    .line 969
+    .line 977
     :cond_3
     move p2, p0
 
-    .line 973
+    .line 981
     :goto_0
     invoke-static {v0, p0}, Ljava/lang/Math;->max(FF)F
 
@@ -6728,7 +6777,7 @@
 
     add-float/2addr p2, v1
 
-    .line 974
+    .line 982
     const p0, 0x3f51eb85    # 0.82f
 
     const p1, 0x3f947ae1    # 1.16f
@@ -6743,17 +6792,17 @@
 .method public static parseCubeLut(Ljava/lang/String;[I)[F
     .locals 19
 
-    .line 1064
+    .line 1072
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
 
     if-eqz v0, :cond_1d
 
-    .line 1067
+    .line 1075
     nop
 
-    .line 1068
+    .line 1076
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
@@ -6770,34 +6819,34 @@
 
     if-ne v2, v5, :cond_0
 
-    .line 1069
+    .line 1077
     const/4 v2, 0x1
 
     goto :goto_0
 
-    .line 1071
+    .line 1079
     :cond_0
     move v2, v3
 
     :goto_0
     nop
 
-    .line 1072
+    .line 1080
     nop
 
-    .line 1073
+    .line 1081
     nop
 
-    .line 1074
+    .line 1082
     nop
 
-    .line 1075
+    .line 1083
     nop
 
-    .line 1076
+    .line 1084
     nop
 
-    .line 1077
+    .line 1085
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -6812,16 +6861,16 @@
 
     move-object v9, v8
 
-    .line 1078
+    .line 1086
     :goto_1
     const/4 v11, 0x2
 
     if-gt v2, v5, :cond_18
 
-    .line 1079
+    .line 1087
     move v13, v2
 
-    .line 1080
+    .line 1088
     :goto_2
     const/16 v14, 0xd
 
@@ -6829,38 +6878,38 @@
 
     if-ge v13, v5, :cond_2
 
-    .line 1081
+    .line 1089
     const/16 v16, 0x1
 
     invoke-virtual {v0, v13}, Ljava/lang/String;->charAt(I)C
 
     move-result v4
 
-    .line 1082
+    .line 1090
     if-eq v4, v15, :cond_3
 
     if-ne v4, v14, :cond_1
 
-    .line 1083
+    .line 1091
     goto :goto_3
 
-    .line 1085
+    .line 1093
     :cond_1
     add-int/lit8 v13, v13, 0x1
 
-    .line 1086
+    .line 1094
     goto :goto_2
 
-    .line 1080
+    .line 1088
     :cond_2
     const/16 v16, 0x1
 
-    .line 1087
+    .line 1095
     :cond_3
     :goto_3
     nop
 
-    .line 1088
+    .line 1096
     :goto_4
     if-ge v2, v13, :cond_4
 
@@ -6874,16 +6923,16 @@
 
     if-eqz v4, :cond_4
 
-    .line 1089
+    .line 1097
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_4
 
-    .line 1091
+    .line 1099
     :cond_4
     move v4, v13
 
-    .line 1092
+    .line 1100
     :goto_5
     if-le v4, v2, :cond_5
 
@@ -6899,14 +6948,14 @@
 
     if-eqz v15, :cond_5
 
-    .line 1093
+    .line 1101
     add-int/lit8 v4, v4, -0x1
 
     const/16 v15, 0xa
 
     goto :goto_5
 
-    .line 1095
+    .line 1103
     :cond_5
     if-ge v2, v4, :cond_15
 
@@ -6918,17 +6967,17 @@
 
     if-eq v15, v14, :cond_15
 
-    .line 1096
+    .line 1104
     invoke-static {v0, v2, v4}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->countWords(Ljava/lang/String;II)I
 
     move-result v14
 
-    .line 1097
+    .line 1105
     invoke-static {v0, v2, v4}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->wordEnd(Ljava/lang/String;II)I
 
     move-result v15
 
-    .line 1098
+    .line 1106
     const-string v3, "TITLE"
 
     invoke-static {v0, v2, v15, v3}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->eqKey(Ljava/lang/String;IILjava/lang/String;)Z
@@ -6937,7 +6986,7 @@
 
     if-nez v3, :cond_14
 
-    .line 1099
+    .line 1107
     const-string v3, "LUT_IN_VIDEO_RANGE"
 
     invoke-static {v0, v2, v15, v3}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->eqKey(Ljava/lang/String;IILjava/lang/String;)Z
@@ -6950,7 +6999,7 @@
 
     goto/16 :goto_8
 
-    .line 1101
+    .line 1109
     :cond_6
     const-string v3, "DOMAIN_MIN"
 
@@ -6960,7 +7009,7 @@
 
     if-nez v18, :cond_11
 
-    .line 1102
+    .line 1110
     const-string v12, "DOMAIN_MAX"
 
     invoke-static {v0, v2, v15, v12}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->eqKey(Ljava/lang/String;IILjava/lang/String;)Z
@@ -6971,7 +7020,7 @@
 
     goto/16 :goto_6
 
-    .line 1112
+    .line 1120
     :cond_7
     const-string v3, "LUT_1D_SIZE"
 
@@ -6981,7 +7030,7 @@
 
     if-nez v3, :cond_10
 
-    .line 1113
+    .line 1121
     const-string v3, "LUT_1D_INPUT_RANGE"
 
     invoke-static {v0, v2, v15, v3}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->eqKey(Ljava/lang/String;IILjava/lang/String;)Z
@@ -6990,7 +7039,7 @@
 
     if-nez v3, :cond_10
 
-    .line 1115
+    .line 1123
     const-string v3, "LUT_3D_SIZE"
 
     invoke-static {v0, v2, v15, v3}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->eqKey(Ljava/lang/String;IILjava/lang/String;)Z
@@ -6999,12 +7048,12 @@
 
     if-eqz v3, :cond_a
 
-    .line 1116
+    .line 1124
     if-ne v14, v11, :cond_9
 
     if-nez v9, :cond_9
 
-    .line 1119
+    .line 1127
     invoke-static {v0, v15, v4}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->word(Ljava/lang/String;II)Ljava/lang/String;
 
     move-result-object v2
@@ -7013,7 +7062,7 @@
 
     move-result v2
 
-    .line 1120
+    .line 1128
     int-to-long v3, v2
 
     mul-long v14, v3, v3
@@ -7024,19 +7073,19 @@
 
     mul-long/2addr v14, v3
 
-    .line 1121
+    .line 1129
     const-wide/32 v3, 0x7fffffff
 
     cmp-long v3, v14, v3
 
     if-gtz v3, :cond_8
 
-    .line 1124
+    .line 1132
     long-to-int v3, v14
 
     new-array v3, v3, [F
 
-    .line 1125
+    .line 1133
     move v6, v2
 
     move-object v9, v3
@@ -7045,7 +7094,7 @@
 
     goto/16 :goto_8
 
-    .line 1122
+    .line 1130
     :cond_8
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7055,7 +7104,7 @@
 
     throw v0
 
-    .line 1117
+    .line 1125
     :cond_9
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7065,7 +7114,7 @@
 
     throw v0
 
-    .line 1125
+    .line 1133
     :cond_a
     const-string v3, "LUT_3D_INPUT_RANGE"
 
@@ -7075,7 +7124,7 @@
 
     if-eqz v3, :cond_c
 
-    .line 1126
+    .line 1134
     const/4 v3, 0x3
 
     if-ne v14, v3, :cond_b
@@ -7084,7 +7133,7 @@
 
     goto/16 :goto_8
 
-    .line 1127
+    .line 1135
     :cond_b
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7094,44 +7143,44 @@
 
     throw v0
 
-    .line 1130
+    .line 1138
     :cond_c
     const/4 v3, 0x3
 
     if-eqz v9, :cond_f
 
-    .line 1133
+    .line 1141
     if-ne v14, v3, :cond_e
 
-    .line 1136
+    .line 1144
     add-int/lit8 v3, v10, 0x3
 
     array-length v12, v9
 
     if-gt v3, v12, :cond_d
 
-    .line 1139
+    .line 1147
     const/4 v3, 0x0
 
     invoke-static {v0, v2, v4, v3}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->readTriple(Ljava/lang/String;IIZ)[F
 
     move-result-object v2
 
-    .line 1140
+    .line 1148
     add-int/lit8 v4, v10, 0x1
 
     aget v12, v2, v3
 
     aput v12, v9, v10
 
-    .line 1141
+    .line 1149
     add-int/lit8 v3, v4, 0x1
 
     aget v10, v2, v16
 
     aput v10, v9, v4
 
-    .line 1142
+    .line 1150
     add-int/lit8 v4, v3, 0x1
 
     aget v2, v2, v11
@@ -7144,7 +7193,7 @@
 
     goto :goto_8
 
-    .line 1137
+    .line 1145
     :cond_d
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7154,7 +7203,7 @@
 
     throw v0
 
-    .line 1134
+    .line 1142
     :cond_e
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7164,7 +7213,7 @@
 
     throw v0
 
-    .line 1131
+    .line 1139
     :cond_f
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7174,7 +7223,7 @@
 
     throw v0
 
-    .line 1114
+    .line 1122
     :cond_10
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7184,41 +7233,41 @@
 
     throw v0
 
-    .line 1103
+    .line 1111
     :cond_11
     :goto_6
     const/4 v12, 0x4
 
     if-ne v14, v12, :cond_13
 
-    .line 1106
+    .line 1114
     move/from16 v12, v16
 
     invoke-static {v0, v2, v4, v12}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->readTriple(Ljava/lang/String;IIZ)[F
 
     move-result-object v4
 
-    .line 1107
+    .line 1115
     invoke-static {v0, v2, v15, v3}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->eqKey(Ljava/lang/String;IILjava/lang/String;)Z
 
     move-result v2
 
     if-eqz v2, :cond_12
 
-    .line 1108
+    .line 1116
     move-object v7, v4
 
     goto :goto_7
 
-    .line 1110
+    .line 1118
     :cond_12
     move-object v8, v4
 
-    .line 1112
+    .line 1120
     :goto_7
     goto :goto_8
 
-    .line 1104
+    .line 1112
     :cond_13
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7228,28 +7277,28 @@
 
     throw v0
 
-    .line 1098
+    .line 1106
     :cond_14
     move/from16 v12, v16
 
     goto :goto_8
 
-    .line 1095
+    .line 1103
     :cond_15
     move/from16 v12, v16
 
-    .line 1145
+    .line 1153
     :goto_8
     if-lt v13, v5, :cond_16
 
-    .line 1146
+    .line 1154
     goto :goto_9
 
-    .line 1148
+    .line 1156
     :cond_16
     add-int/lit8 v2, v13, 0x1
 
-    .line 1149
+    .line 1157
     if-ge v13, v5, :cond_17
 
     invoke-virtual {v0, v13}, Ljava/lang/String;->charAt(I)C
@@ -7262,7 +7311,7 @@
 
     if-ge v2, v5, :cond_17
 
-    .line 1150
+    .line 1158
     invoke-virtual {v0, v2}, Ljava/lang/String;->charAt(I)C
 
     move-result v3
@@ -7271,16 +7320,16 @@
 
     if-ne v3, v4, :cond_17
 
-    .line 1151
+    .line 1159
     add-int/lit8 v2, v2, 0x1
 
-    .line 1153
+    .line 1161
     :cond_17
     const/4 v3, 0x0
 
     goto/16 :goto_1
 
-    .line 1154
+    .line 1162
     :cond_18
     :goto_9
     if-lt v6, v11, :cond_1c
@@ -7291,12 +7340,12 @@
 
     if-ne v10, v0, :cond_1c
 
-    .line 1157
+    .line 1165
     if-eqz v7, :cond_1a
 
     if-eqz v8, :cond_1a
 
-    .line 1158
+    .line 1166
     const/4 v3, 0x0
 
     :goto_a
@@ -7304,7 +7353,7 @@
 
     if-ge v3, v0, :cond_1a
 
-    .line 1159
+    .line 1167
     aget v2, v7, v3
 
     aget v4, v8, v3
@@ -7313,12 +7362,12 @@
 
     if-gez v2, :cond_19
 
-    .line 1158
+    .line 1166
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_a
 
-    .line 1160
+    .line 1168
     :cond_19
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7328,7 +7377,7 @@
 
     throw v0
 
-    .line 1164
+    .line 1172
     :cond_1a
     if-eqz v1, :cond_1b
 
@@ -7336,16 +7385,16 @@
 
     if-lez v0, :cond_1b
 
-    .line 1165
+    .line 1173
     const/16 v17, 0x0
 
     aput v6, v1, v17
 
-    .line 1167
+    .line 1175
     :cond_1b
     return-object v9
 
-    .line 1155
+    .line 1163
     :cond_1c
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7355,7 +7404,7 @@
 
     throw v0
 
-    .line 1065
+    .line 1073
     :cond_1d
     new-instance v0, Ljava/lang/IllegalArgumentException;
 
@@ -7369,7 +7418,7 @@
 .method private static parseFinite(Ljava/lang/String;)F
     .locals 1
 
-    .line 1206
+    .line 1214
     :try_start_0
     invoke-static {p0}, Ljava/lang/Float;->parseFloat(Ljava/lang/String;)F
 
@@ -7377,20 +7426,20 @@
     :try_end_0
     .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 1209
+    .line 1217
     nop
 
-    .line 1210
+    .line 1218
     invoke-static {p0}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    .line 1213
+    .line 1221
     return p0
 
-    .line 1211
+    .line 1219
     :cond_0
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
@@ -7400,11 +7449,11 @@
 
     throw p0
 
-    .line 1207
+    .line 1215
     :catch_0
     move-exception p0
 
-    .line 1208
+    .line 1216
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
     const-string v0, "cube sample is not a number"
@@ -7417,7 +7466,7 @@
 .method private static parseSize(Ljava/lang/String;)I
     .locals 4
 
-    .line 1171
+    .line 1179
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
@@ -7444,7 +7493,7 @@
 
     if-eq v0, v2, :cond_1
 
-    .line 1176
+    .line 1184
     :try_start_0
     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
@@ -7452,10 +7501,10 @@
     :try_end_0
     .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 1179
+    .line 1187
     nop
 
-    .line 1180
+    .line 1188
     const/4 v0, 0x2
 
     if-lt p0, v0, :cond_0
@@ -7464,10 +7513,10 @@
 
     if-gt p0, v0, :cond_0
 
-    .line 1183
+    .line 1191
     return p0
 
-    .line 1181
+    .line 1189
     :cond_0
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
@@ -7475,18 +7524,18 @@
 
     throw p0
 
-    .line 1177
+    .line 1185
     :catch_0
     move-exception p0
 
-    .line 1178
+    .line 1186
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
     invoke-direct {p0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw p0
 
-    .line 1172
+    .line 1180
     :cond_1
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
@@ -7498,30 +7547,30 @@
 .method private static readTriple(Ljava/lang/String;IIZ)[F
     .locals 3
 
-    .line 1187
+    .line 1195
     nop
 
-    .line 1188
+    .line 1196
     if-eqz p3, :cond_0
 
-    .line 1189
+    .line 1197
     invoke-static {p0, p1, p2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->wordEnd(Ljava/lang/String;II)I
 
     move-result p1
 
-    .line 1191
+    .line 1199
     :cond_0
     const/4 p3, 0x3
 
     new-array v0, p3, [F
 
-    .line 1192
+    .line 1200
     const/4 v1, 0x0
 
     :goto_0
     if-ge v1, p3, :cond_2
 
-    .line 1193
+    .line 1201
     :goto_1
     if-ge p1, p2, :cond_1
 
@@ -7535,18 +7584,18 @@
 
     if-eqz v2, :cond_1
 
-    .line 1194
+    .line 1202
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_1
 
-    .line 1196
+    .line 1204
     :cond_1
     invoke-static {p0, p1, p2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->wordEnd(Ljava/lang/String;II)I
 
     move-result v2
 
-    .line 1197
+    .line 1205
     invoke-virtual {p0, p1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object p1
@@ -7557,17 +7606,17 @@
 
     aput p1, v0, v1
 
-    .line 1198
+    .line 1206
     nop
 
-    .line 1192
+    .line 1200
     add-int/lit8 v1, v1, 0x1
 
     move p1, v2
 
     goto :goto_0
 
-    .line 1200
+    .line 1208
     :cond_2
     return-object v0
 .end method
@@ -7575,7 +7624,7 @@
 .method private static sampleBilinearY([FIIFF)F
     .locals 4
 
-    .line 750
+    .line 758
     int-to-float v0, p1
 
     const v1, 0x3f800347    # 1.0001f
@@ -7588,7 +7637,7 @@
 
     move-result p3
 
-    .line 751
+    .line 759
     int-to-float v0, p2
 
     sub-float/2addr v0, v1
@@ -7597,13 +7646,13 @@
 
     move-result p4
 
-    .line 752
+    .line 760
     float-to-int v0, p3
 
-    .line 753
+    .line 761
     float-to-int v1, p4
 
-    .line 754
+    .line 762
     add-int/lit8 v2, v0, 0x1
 
     add-int/lit8 v3, p1, -0x1
@@ -7612,7 +7661,7 @@
 
     move-result v2
 
-    .line 755
+    .line 763
     add-int/lit8 v3, v1, 0x1
 
     add-int/lit8 p2, p2, -0x1
@@ -7621,55 +7670,55 @@
 
     move-result p2
 
-    .line 756
+    .line 764
     int-to-float v3, v0
 
     sub-float/2addr p3, v3
 
-    .line 757
+    .line 765
     int-to-float v3, v1
 
     sub-float/2addr p4, v3
 
-    .line 758
+    .line 766
     mul-int/2addr v1, p1
 
     add-int v3, v1, v0
 
     aget v3, p0, v3
 
-    .line 759
+    .line 767
     add-int/2addr v1, v2
 
     aget v1, p0, v1
 
-    .line 760
+    .line 768
     mul-int/2addr p2, p1
 
     add-int/2addr v0, p2
 
     aget p1, p0, v0
 
-    .line 761
+    .line 769
     add-int/2addr p2, v2
 
     aget p0, p0, p2
 
-    .line 762
+    .line 770
     sub-float/2addr v1, v3
 
     mul-float/2addr v1, p3
 
     add-float/2addr v3, v1
 
-    .line 763
+    .line 771
     sub-float/2addr p0, p1
 
     mul-float/2addr p0, p3
 
     add-float/2addr p1, p0
 
-    .line 764
+    .line 772
     sub-float/2addr p1, v3
 
     mul-float/2addr p1, p4
@@ -7682,7 +7731,7 @@
 .method private static smoothstep(FFF)F
     .locals 0
 
-    .line 1027
+    .line 1035
     sub-float/2addr p2, p0
 
     sub-float/2addr p1, p0
@@ -7693,7 +7742,7 @@
 
     move-result p0
 
-    .line 1028
+    .line 1036
     mul-float p1, p0, p0
 
     const/high16 p2, 0x40000000    # 2.0f
@@ -7712,7 +7761,7 @@
 .method private static toSrgbByte(F)I
     .locals 2
 
-    .line 1044
+    .line 1052
     const/4 v0, 0x0
 
     cmpg-float v0, p0, v0
@@ -7723,7 +7772,7 @@
 
     return p0
 
-    .line 1045
+    .line 1053
     :cond_0
     const/high16 v0, 0x3f800000    # 1.0f
 
@@ -7735,7 +7784,7 @@
 
     return p0
 
-    .line 1046
+    .line 1054
     :cond_1
     const/high16 v0, 0x45800000    # 4096.0f
 
@@ -7747,7 +7796,7 @@
 
     float-to-int p0, p0
 
-    .line 1047
+    .line 1055
     sget-object v0, Lcom/motorola/camera/custom/AppleStyleToneEngine;->LIN_TO_SRGB_BYTE:[I
 
     const/16 v1, 0x1000
@@ -7765,7 +7814,7 @@
 .method private static word(Ljava/lang/String;II)Ljava/lang/String;
     .locals 1
 
-    .line 1217
+    .line 1225
     nop
 
     :goto_0
@@ -7781,12 +7830,12 @@
 
     if-eqz v0, :cond_0
 
-    .line 1218
+    .line 1226
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_0
 
-    .line 1220
+    .line 1228
     :cond_0
     invoke-static {p0, p1, p2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->wordEnd(Ljava/lang/String;II)I
 
@@ -7802,10 +7851,10 @@
 .method private static wordEnd(Ljava/lang/String;II)I
     .locals 1
 
-    .line 1240
+    .line 1248
     nop
 
-    .line 1241
+    .line 1249
     :goto_0
     if-ge p1, p2, :cond_0
 
@@ -7819,12 +7868,12 @@
 
     if-nez v0, :cond_0
 
-    .line 1242
+    .line 1250
     add-int/lit8 p1, p1, 0x1
 
     goto :goto_0
 
-    .line 1244
+    .line 1252
     :cond_0
     return p1
 .end method

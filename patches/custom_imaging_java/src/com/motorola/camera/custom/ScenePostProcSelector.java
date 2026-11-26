@@ -316,14 +316,14 @@ public final class ScenePostProcSelector {
         if (zoomRatio >= EXTREME_ZOOM) {
             return pack(SCENE_HAL_FRAME_STACK, NR_MINIMAL, EDGE_FAST, 1, 0, 0, 0);
         }
-        // S5KJN1 ultrawide needs still HQ NR + gentle Fast Edge in bright/dusk bands to preserve
-        // fine detail without chroma noise; drop Edge at >= 280 lux to avoid dark-frame halos.
+        // S5KJN1 ultrawide keeps gentle Fast Edge only in bright daylight (<= 180 lux);
+        // drop Edge indoors/dusk (> 180 lux) to prevent waxy NR halos on faces and dark walls.
         if (zoomRatio < UW_ZOOM_MAX) {
-            int uwEdge = luxIdx < LOW_LIGHT_LUX ? EDGE_FAST : EDGE_OFF;
+            int uwEdge = luxIdx <= UW_LOW_LIGHT_LUX ? EDGE_FAST : EDGE_OFF;
             return pack(SCENE_HAL_FRAME_STACK, NR_HIGH_QUALITY, uwEdge, 1, 0, 0, 0);
         }
-        // Keep tele (3x–11.9x) on EDGE_OFF + NR_HIGH_QUALITY (software 3x3-clamped acutance handles crispness);
-        // enable EDGE_FAST on bright daylight 1x/2x (<=145 lux) to recover foliage/stone texture parity with 0.5x.
+        // Keep tele (3x–11.9x) and 1x/2x wide on EDGE_OFF + NR_HIGH_QUALITY: live ctwo daylight
+        // photos proved stacking HAL EDGE_FAST with software zsharp causes 38-85% edge ringing halos.
         if (zoomRatio >= TELE_ZOOM && luxIdx < LOW_LIGHT_LUX) {
             return pack(SCENE_HAL_FRAME_STACK, NR_HIGH_QUALITY, EDGE_OFF, 1, 0, 0, 0);
         }
@@ -331,11 +331,10 @@ public final class ScenePostProcSelector {
             int scene = isHdrScene ? SCENE_KEEP : SCENE_HAL_FRAME_STACK;
             return pack(scene, NR_HIGH_QUALITY, EDGE_OFF, 1, 0, 0, 0);
         }
-        int wideEdge = luxIdx <= BRIGHT_DAYLIGHT_LUX ? EDGE_FAST : EDGE_OFF;
         if (isHdrScene) {
-            return pack(SCENE_RAW_HDR, NR_HIGH_QUALITY, wideEdge, 1, 0, 0, 0);
+            return pack(SCENE_RAW_HDR, NR_HIGH_QUALITY, EDGE_OFF, 1, 0, 0, 0);
         }
-        return pack(SCENE_HAL_FRAME_STACK, NR_HIGH_QUALITY, wideEdge, 1, 0, 0, 0);
+        return pack(SCENE_HAL_FRAME_STACK, NR_HIGH_QUALITY, EDGE_OFF, 1, 0, 0, 0);
     }
 
     private static int[] hold() {

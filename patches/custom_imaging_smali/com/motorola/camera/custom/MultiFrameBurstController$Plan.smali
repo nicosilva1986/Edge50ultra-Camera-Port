@@ -34,30 +34,30 @@
 .method constructor <init>(II[F[FJLjava/lang/String;Z)V
     .locals 0
 
-    .line 61
+    .line 65
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 62
+    .line 66
     iput p1, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$Plan;->captureMode:I
 
-    .line 63
+    .line 67
     iput p2, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$Plan;->frameCount:I
 
-    .line 64
+    .line 68
     iput-object p3, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$Plan;->evOffsets:[F
 
-    .line 65
+    .line 69
     iput-object p4, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$Plan;->focusDistances:[F
 
-    .line 66
+    .line 70
     iput-wide p5, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$Plan;->anchorSeqId:J
 
-    .line 67
+    .line 71
     iput-object p7, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$Plan;->fallbackReason:Ljava/lang/String;
 
-    .line 68
+    .line 72
     iput-boolean p8, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$Plan;->singleRaw:Z
 
-    .line 69
+    .line 73
     return-void
 .end method

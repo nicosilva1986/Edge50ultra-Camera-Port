@@ -603,17 +603,17 @@ public final class AppleStyleToneEngine {
             final float cohMin;
             final float maxAmount;
             if (zoomRatio < 0.95f) {
-                threshPx = 11.0f / 255.0f;
-                cohMin = 0.25f;
-                maxAmount = 0.24f * isoDamp;
+                threshPx = 12.0f / 255.0f;
+                cohMin = 0.30f;
+                maxAmount = 0.16f * isoDamp;
             } else if (zoomRatio < 1.70f) {
-                threshPx = 9.0f / 255.0f;
-                cohMin = 0.22f;
-                maxAmount = 0.38f * isoDamp;
+                threshPx = 12.0f / 255.0f;
+                cohMin = 0.34f;
+                maxAmount = 0.18f * isoDamp;
             } else if (zoomRatio < 2.95f) {
-                threshPx = 10.0f / 255.0f;
-                cohMin = 0.35f;
-                maxAmount = 0.28f * isoDamp;
+                threshPx = 11.0f / 255.0f;
+                cohMin = 0.36f;
+                maxAmount = 0.22f * isoDamp;
             } else if (zoomRatio < 5.50f) {
                 threshPx = 10.0f / 255.0f;
                 cohMin = 0.45f;
@@ -695,8 +695,12 @@ public final class AppleStyleToneEngine {
                             dirDetail = yc - 0.5f * (ym + yp);
                         }
                         float isoDetail = yc - (sum3 * (1f / 9f));
-                        detail = dirDetail * dirWeight + isoDetail * (1f - dirWeight);
-                        amount = maxAmount * Math.max(0.45f * texWeight, dirWeight);
+                        // Attenuate isotropic detail on strong high-contrast edges (e.g. cables/branches vs sky)
+                        // so 1x/0.5x daylight sharpening never creates crunchy gravel or white edge halos.
+                        float edgeSpan = localMax - localMin;
+                        float isoDampEdge = 1f - 0.80f * smoothstep(0.28f, 0.58f, edgeSpan);
+                        detail = dirDetail * dirWeight + isoDetail * (1f - dirWeight) * isoDampEdge;
+                        amount = maxAmount * Math.max(0.30f * texWeight * isoDampEdge, dirWeight);
                     } else {
                         if (coh < cohMin) {
                             continue;
@@ -713,6 +717,10 @@ public final class AppleStyleToneEngine {
                         float yp = sampleBilinearY(yBuf, width, effHeight, x + vx, y + vy);
                         detail = yc - 0.5f * (ym + yp);
                         amount = maxAmount * smoothstep(cohMin, Math.min(0.95f, cohMin + 0.35f), coh);
+                    }
+                    float highContrastSpan = localMax - localMin;
+                    if (highContrastSpan > 0.35f) {
+                        amount *= (1f - 0.72f * smoothstep(0.35f, 0.70f, highContrastSpan));
                     }
                     if (localMax > 0.90f) {
                         amount *= 0.25f;

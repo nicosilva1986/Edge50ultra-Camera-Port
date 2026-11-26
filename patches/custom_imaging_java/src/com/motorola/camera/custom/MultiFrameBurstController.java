@@ -23,6 +23,10 @@ public final class MultiFrameBurstController {
 
     public static final int OV50H_BINNED_WIDTH = 4088;
     public static final int OV50H_BINNED_HEIGHT = 3068;
+    public static final int OV64B_BINNED_WIDTH = 4624;
+    public static final int OV64B_BINNED_HEIGHT = 3468;
+    public static final float PROFILE0_THERMAL_STEPDOWN_C = 58.0f;
+    public static final float PROFILE0_THERMAL_CUTOFF_C = 64.0f;
     public static final int MAX_FRAMES_STANDARD = 6;
     public static final int MAX_FRAMES_SR = 8;
     public static final long BYTE_CAP_STANDARD = 320L * 1024L * 1024L;
@@ -132,10 +136,40 @@ public final class MultiFrameBurstController {
 
     /** RAW16 is 2 bytes per pixel. RAW10 is packed 5 bytes per 4 pixels. */
     public static int estimateRawBytes(boolean raw16) {
-        long pixels = (long) OV50H_BINNED_WIDTH * (long) OV50H_BINNED_HEIGHT;
+        return estimateRawBytesForGeometry(OV50H_BINNED_WIDTH, OV50H_BINNED_HEIGHT, raw16);
+    }
+
+    /** Estimates packed RAW10 or RAW16 byte length for any sensor geometry (e.g. OV50H 4088x3068 or OV64B 4624x3468). */
+    public static int estimateRawBytesForGeometry(int width, int height, boolean raw16) {
+        if (width <= 0 || height <= 0) return 0;
+        long pixels = (long) width * (long) height;
         long bytes = raw16 ? pixels * 2L : (pixels * 5L) / 4L;
         if (bytes > Integer.MAX_VALUE) return Integer.MAX_VALUE;
         return (int) bytes;
+    }
+
+    /**
+     * Thermal-guarded policy for Profile 0 ZSL RAW10 multi-frame GPU merge.
+     * Steps down at {@code camera-0 >= 58C} and bypasses completely at {@code >= 64C}
+     * (matching live {@code ctwo} thermal telemetry where {@code camera-0} reaches 63-64.6C).
+     *
+     * @return frame budget ({@code 2..6}) when ZSL RAW merge should run, or {@code 0} to keep clean HAL JPEG
+     */
+    public static int resolveProfile0ZslRawFrameBudget(int profile, float zoom, float luxIdx,
+                                                       boolean backlit, boolean highDr,
+                                                       float camera0TempC, int availableRingFrames) {
+        if (profile != 0 || availableRingFrames < 2) return 0;
+        if (Float.isFinite(camera0TempC) && camera0TempC >= PROFILE0_THERMAL_CUTOFF_C) {
+            return 0;
+        }
+        boolean midZoomBenefit = Float.isFinite(zoom) && zoom >= 1.85f && zoom <= 8.0f
+                && (!Float.isFinite(luxIdx) || luxIdx < 240.0f);
+        boolean lowLightBenefit = Float.isFinite(luxIdx) && luxIdx >= 320.0f;
+        if (!backlit && !highDr && !midZoomBenefit && !lowLightBenefit) {
+            return 0;
+        }
+        int cap = (Float.isFinite(camera0TempC) && camera0TempC >= PROFILE0_THERMAL_STEPDOWN_C) ? 4 : 6;
+        return Math.min(cap, availableRingFrames);
     }
 
     public static synchronized void reset() {
@@ -642,7 +676,7 @@ public final class MultiFrameBurstController {
     }
 
     private static boolean isBoundedZslCamera(String cameraId) {
-        return "0".equals(cameraId) || "3".equals(cameraId);
+        return "0".equals(cameraId) || "3".equals(cameraId) || "5".equals(cameraId);
     }
 
     private static void releaseRaw(Slot slot) {

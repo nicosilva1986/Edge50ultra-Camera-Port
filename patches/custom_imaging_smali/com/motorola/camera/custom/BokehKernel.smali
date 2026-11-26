@@ -15,21 +15,21 @@
 .method static constructor <clinit>()V
     .locals 14
 
-    .line 7
+    .line 12
     const/16 v0, 0x100
 
     new-array v0, v0, [F
 
     sput-object v0, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
 
-    .line 8
+    .line 13
     const/16 v0, 0x1001
 
     new-array v0, v0, [I
 
     sput-object v0, Lcom/motorola/camera/custom/BokehKernel;->SRGB:[I
 
-    .line 11
+    .line 16
     const/4 v0, 0x0
 
     move v1, v0
@@ -49,12 +49,12 @@
 
     if-ge v1, v2, :cond_1
 
-    .line 12
+    .line 17
     int-to-double v11, v1
 
     div-double/2addr v11, v9
 
-    .line 13
+    .line 18
     sget-object v2, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
 
     const-wide v9, 0x3fa4b5dcc63f1412L    # 0.04045
@@ -83,12 +83,12 @@
 
     aput v3, v2, v1
 
-    .line 11
+    .line 16
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 15
+    .line 20
     :cond_1
     nop
 
@@ -99,14 +99,14 @@
 
     if-ge v0, v1, :cond_3
 
-    .line 16
+    .line 21
     int-to-double v1, v0
 
     const-wide/high16 v11, 0x40b0000000000000L    # 4096.0
 
     div-double/2addr v1, v11
 
-    .line 17
+    .line 22
     sget-object v11, Lcom/motorola/camera/custom/BokehKernel;->SRGB:[I
 
     const-wide v12, 0x3f69a5c37387b719L    # 0.0031308
@@ -141,12 +141,12 @@
 
     aput v1, v11, v0
 
-    .line 15
+    .line 20
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2
 
-    .line 19
+    .line 24
     :cond_3
     return-void
 .end method
@@ -154,7 +154,7 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 21
+    .line 26
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -163,14 +163,14 @@
 .method static aperture(I)[F
     .locals 18
 
-    .line 24
+    .line 37
     move/from16 v0, p0
 
     const/16 v1, 0x60
 
     new-array v1, v1, [F
 
-    .line 25
+    .line 38
     const/4 v2, 0x5
 
     const/4 v3, 0x0
@@ -195,7 +195,7 @@
     :cond_1
     move v2, v3
 
-    .line 26
+    .line 39
     :goto_0
     nop
 
@@ -204,7 +204,7 @@
 
     if-ge v3, v6, :cond_6
 
-    .line 27
+    .line 40
     int-to-double v6, v3
 
     const-wide v8, 0x400921fb54442d18L    # Math.PI
@@ -223,7 +223,7 @@
 
     mul-double/2addr v8, v12
 
-    .line 28
+    .line 41
     const-wide/high16 v10, 0x3fe0000000000000L    # 0.5
 
     add-double/2addr v6, v10
@@ -236,17 +236,17 @@
 
     move-result-wide v6
 
-    .line 29
+    .line 42
     if-lez v2, :cond_2
 
-    .line 30
+    .line 43
     const-wide v12, 0x401921fb54442d18L    # 6.283185307179586
 
     int-to-double v14, v2
 
     div-double/2addr v12, v14
 
-    .line 31
+    .line 44
     const-wide/high16 v14, 0x4000000000000000L    # 2.0
 
     div-double v14, v12, v14
@@ -267,7 +267,7 @@
 
     mul-double v6, v6, v16
 
-    .line 33
+    .line 46
     :cond_2
     mul-int/lit8 v12, v3, 0x3
 
@@ -293,7 +293,7 @@
 
     aput v10, v1, v12
 
-    .line 34
+    .line 47
     add-int/lit8 v10, v12, 0x1
 
     invoke-static {v8, v9}, Ljava/lang/Math;->sin(D)D
@@ -306,7 +306,7 @@
 
     aput v8, v1, v10
 
-    .line 35
+    .line 48
     add-int/2addr v12, v4
 
     const/4 v8, 0x1
@@ -325,7 +325,7 @@
 
     goto :goto_3
 
-    .line 36
+    .line 49
     :cond_4
     if-ne v0, v5, :cond_5
 
@@ -349,12 +349,12 @@
     :goto_3
     aput v6, v1, v12
 
-    .line 26
+    .line 39
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1
 
-    .line 38
+    .line 51
     :cond_6
     return-object v1
 .end method
@@ -362,7 +362,7 @@
 .method private static clamp(II)I
     .locals 1
 
-    .line 159
+    .line 205
     const/4 v0, 0x0
 
     invoke-static {v0, p0}, Ljava/lang/Math;->max(II)I
@@ -379,7 +379,7 @@
 .method static coc(II)F
     .locals 2
 
-    .line 42
+    .line 55
     sub-int/2addr p0, p1
 
     invoke-static {p0}, Ljava/lang/Math;->abs(I)I
@@ -408,7 +408,7 @@
 
     move-result p0
 
-    .line 43
+    .line 56
     mul-float v0, p0, p0
 
     const/high16 v1, 0x40000000    # 2.0f
@@ -425,7 +425,7 @@
 .method private static depthWeight(IIIF)F
     .locals 1
 
-    .line 47
+    .line 66
     invoke-static {p1, p2}, Lcom/motorola/camera/custom/BokehKernel;->coc(II)F
 
     move-result p2
@@ -440,10 +440,10 @@
 
     if-gez p2, :cond_0
 
-    .line 48
+    .line 67
     return p3
 
-    .line 50
+    .line 69
     :cond_0
     sub-int/2addr p0, p1
 
@@ -453,7 +453,7 @@
 
     int-to-float p0, p0
 
-    .line 51
+    .line 70
     const/high16 p1, 0x41900000    # 18.0f
 
     cmpg-float p2, p0, p1
@@ -464,7 +464,7 @@
 
     return v0
 
-    .line 52
+    .line 71
     :cond_1
     const/high16 p2, 0x42380000    # 46.0f
 
@@ -474,7 +474,7 @@
 
     return p3
 
-    .line 53
+    .line 72
     :cond_2
     sub-float/2addr p0, p1
 
@@ -482,7 +482,7 @@
 
     div-float/2addr p0, p1
 
-    .line 54
+    .line 73
     mul-float p1, p0, p0
 
     const/high16 p2, 0x40000000    # 2.0f
@@ -500,10 +500,10 @@
     return v0
 .end method
 
-.method private static encodeLinear(F)I
+.method static encodeLinear(F)I
     .locals 2
 
-    .line 155
+    .line 33
     sget-object v0, Lcom/motorola/camera/custom/BokehKernel;->SRGB:[I
 
     const/high16 v1, 0x45800000    # 4096.0f
@@ -528,7 +528,7 @@
 .method static gather([I[BIIII)[I
     .locals 7
 
-    .line 58
+    .line 77
     const/high16 v6, 0x3f800000    # 1.0f
 
     move-object v0, p0
@@ -551,9 +551,9 @@
 .end method
 
 .method static gather([I[BIIIIF)[I
-    .locals 33
+    .locals 39
 
-    .line 62
+    .line 81
     move-object/from16 v0, p0
 
     move/from16 v1, p2
@@ -568,132 +568,251 @@
 
     move-result-object v5
 
-    .line 63
-    array-length v6, v0
+    .line 82
+    mul-int v6, v1, v2
 
-    new-array v6, v6, [I
+    .line 83
+    array-length v7, v0
 
-    .line 64
+    new-array v7, v7, [I
+
+    .line 84
     invoke-static/range {p6 .. p6}, Ljava/lang/Float;->isFinite(F)Z
 
-    move-result v7
+    move-result v8
 
-    if-eqz v7, :cond_0
+    if-eqz v8, :cond_0
 
-    move/from16 v7, p6
+    move/from16 v8, p6
 
     goto :goto_0
 
     :cond_0
-    const/high16 v7, 0x3f800000    # 1.0f
+    const/high16 v8, 0x3f800000    # 1.0f
 
     :goto_0
-    const v9, 0x3fb9999a    # 1.45f
+    const v10, 0x3fb9999a    # 1.45f
 
-    invoke-static {v9, v7}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v10, v8}, Ljava/lang/Math;->min(FF)F
 
-    move-result v7
+    move-result v8
 
-    const v9, 0x3f333333    # 0.7f
+    const v10, 0x3f333333    # 0.7f
 
-    invoke-static {v9, v7}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v10, v8}, Ljava/lang/Math;->max(FF)F
 
-    move-result v7
+    move-result v8
 
-    .line 65
+    .line 85
     invoke-static/range {p2 .. p3}, Ljava/lang/Math;->min(II)I
+
+    move-result v10
+
+    int-to-float v10, v10
+
+    const v11, 0x3cdd2f1b    # 0.027f
+
+    mul-float/2addr v10, v11
+
+    mul-float/2addr v10, v8
+
+    const/high16 v8, 0x40000000    # 2.0f
+
+    invoke-static {v8, v10}, Ljava/lang/Math;->max(FF)F
+
+    move-result v8
+
+    .line 89
+    new-array v10, v6, [F
+
+    .line 90
+    new-array v11, v6, [F
+
+    .line 91
+    new-array v12, v6, [F
+
+    .line 92
+    new-array v13, v6, [F
+
+    .line 93
+    const/4 v15, 0x0
+
+    :goto_1
+    if-ge v15, v6, :cond_2
+
+    .line 94
+    const/16 v16, 0x0
+
+    aget v14, v0, v15
+
+    .line 95
+    const/high16 v17, 0x3f800000    # 1.0f
+
+    aget-byte v9, p1, v15
+
+    and-int/lit16 v9, v9, 0xff
+
+    invoke-static {v9, v3}, Lcom/motorola/camera/custom/BokehKernel;->subjectMask(II)F
 
     move-result v9
 
-    int-to-float v9, v9
+    .line 96
+    sub-float v9, v17, v9
 
-    const v10, 0x3cdd2f1b    # 0.027f
+    .line 97
+    aput v9, v13, v15
 
-    mul-float/2addr v9, v10
+    .line 98
+    cmpl-float v16, v9, v16
 
-    mul-float/2addr v9, v7
+    if-lez v16, :cond_1
 
-    const/high16 v7, 0x40000000    # 2.0f
+    .line 99
+    sget-object v16, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
 
-    invoke-static {v7, v9}, Ljava/lang/Math;->max(FF)F
+    ushr-int/lit8 v0, v14, 0x10
 
-    move-result v7
+    and-int/lit16 v0, v0, 0xff
 
-    .line 66
-    const/4 v10, 0x0
+    aget v0, v16, v0
 
-    :goto_1
-    if-ge v10, v2, :cond_12
+    mul-float/2addr v0, v9
 
-    .line 67
-    const/4 v11, 0x0
+    aput v0, v10, v15
 
-    :goto_2
-    if-ge v11, v1, :cond_11
+    .line 100
+    sget-object v0, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
 
-    .line 68
-    mul-int v12, v10, v1
+    move-object/from16 v16, v0
 
-    add-int v13, v12, v11
+    ushr-int/lit8 v0, v14, 0x8
 
-    .line 69
-    aget-byte v14, p1, v13
+    and-int/lit16 v0, v0, 0xff
+
+    aget v0, v16, v0
+
+    mul-float/2addr v0, v9
+
+    aput v0, v11, v15
+
+    .line 101
+    sget-object v0, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
 
     and-int/lit16 v14, v14, 0xff
 
-    .line 70
-    invoke-static {v14, v3}, Lcom/motorola/camera/custom/BokehKernel;->coc(II)F
+    aget v0, v0, v14
 
-    move-result v15
+    mul-float/2addr v0, v9
 
-    .line 71
-    const v16, 0x3ca3d70a    # 0.02f
+    aput v0, v12, v15
 
-    cmpg-float v16, v15, v16
-
-    if-gez v16, :cond_1
-
-    .line 72
-    aget v12, v0, v13
-
-    aput v12, v6, v13
-
-    .line 73
-    const/high16 v18, 0x3f800000    # 1.0f
-
-    goto/16 :goto_12
-
-    .line 75
+    .line 93
     :cond_1
-    int-to-float v9, v11
+    add-int/lit8 v15, v15, 0x1
 
-    const/high16 v16, 0x3f000000    # 0.5f
+    move-object/from16 v0, p0
 
-    add-float v17, v9, v16
+    goto :goto_1
 
-    int-to-float v8, v1
+    .line 106
+    :cond_2
+    const/16 v16, 0x0
 
-    div-float v17, v17, v8
+    const/high16 v17, 0x3f800000    # 1.0f
 
-    sub-float v17, v17, v16
+    const/4 v0, 0x0
 
-    .line 76
-    int-to-float v8, v10
+    :goto_2
+    if-ge v0, v2, :cond_17
 
-    add-float v19, v8, v16
+    .line 107
+    const/4 v6, 0x0
+
+    :goto_3
+    if-ge v6, v1, :cond_16
+
+    .line 108
+    mul-int v9, v0, v1
+
+    add-int v14, v9, v6
+
+    .line 109
+    aget-byte v15, p1, v14
+
+    and-int/lit16 v15, v15, 0xff
+
+    .line 110
+    move-object/from16 v18, v7
+
+    invoke-static {v15, v3}, Lcom/motorola/camera/custom/BokehKernel;->coc(II)F
+
+    move-result v7
+
+    .line 111
+    aget v19, v13, v14
+
+    sub-float v19, v17, v19
+
+    .line 112
+    const v20, 0x3ca3d70a    # 0.02f
+
+    cmpg-float v20, v7, v20
+
+    if-ltz v20, :cond_15
+
+    const v20, 0x3f7eb852    # 0.995f
+
+    cmpl-float v20, v19, v20
+
+    if-ltz v20, :cond_3
+
+    move/from16 v25, v0
+
+    move/from16 v23, v6
+
+    move/from16 v20, v8
+
+    move/from16 v6, v16
+
+    goto/16 :goto_13
+
+    .line 116
+    :cond_3
+    move/from16 v20, v8
+
+    int-to-float v8, v6
+
+    const/high16 v21, 0x3f000000    # 0.5f
+
+    add-float v22, v8, v21
+
+    move/from16 v23, v6
+
+    int-to-float v6, v1
+
+    div-float v22, v22, v6
+
+    sub-float v22, v22, v21
+
+    .line 117
+    int-to-float v6, v0
+
+    add-float v24, v6, v21
+
+    move/from16 v25, v0
 
     int-to-float v0, v2
 
-    div-float v19, v19, v0
+    div-float v24, v24, v0
 
-    sub-float v19, v19, v16
+    sub-float v24, v24, v21
 
-    .line 77
-    mul-float v0, v17, v17
+    .line 118
+    mul-float v0, v22, v22
 
-    mul-float v16, v19, v19
+    mul-float v21, v24, v24
 
-    add-float v0, v0, v16
+    add-float v0, v0, v21
 
     float-to-double v0, v0
 
@@ -703,46 +822,42 @@
 
     double-to-float v0, v0
 
-    .line 78
-    const/4 v1, 0x0
+    .line 119
+    cmpl-float v1, v0, v16
 
-    cmpl-float v16, v0, v1
+    if-lez v1, :cond_4
 
-    if-lez v16, :cond_2
-
-    div-float v17, v17, v0
-
-    goto :goto_3
-
-    :cond_2
-    move/from16 v17, v1
-
-    .line 79
-    :goto_3
-    if-lez v16, :cond_3
-
-    div-float v19, v19, v0
+    div-float v22, v22, v0
 
     goto :goto_4
 
-    :cond_3
-    move/from16 v19, v1
+    :cond_4
+    move/from16 v22, v16
 
-    .line 80
+    .line 120
     :goto_4
-    const v16, 0x3fd9999a    # 1.7f
+    if-lez v1, :cond_5
 
-    move/from16 v20, v1
+    div-float v24, v24, v0
+
+    goto :goto_5
+
+    :cond_5
+    move/from16 v24, v16
+
+    .line 121
+    :goto_5
+    const v21, 0x3fd9999a    # 1.7f
 
     const/4 v1, 0x1
 
-    if-ne v4, v1, :cond_4
+    if-ne v4, v1, :cond_6
 
-    mul-float v21, v0, v16
+    mul-float v26, v0, v21
 
-    mul-float v1, v21, v15
+    mul-float v1, v26, v7
 
-    move/from16 v21, v0
+    move/from16 v26, v0
 
     float-to-double v0, v1
 
@@ -752,24 +867,24 @@
 
     double-to-float v0, v0
 
-    goto :goto_5
+    goto :goto_6
 
-    :cond_4
-    move/from16 v21, v0
+    :cond_6
+    move/from16 v26, v0
 
-    const/high16 v0, 0x3f800000    # 1.0f
+    move/from16 v0, v17
 
-    .line 81
-    :goto_5
+    .line 122
+    :goto_6
     const/4 v1, 0x1
 
-    if-ne v4, v1, :cond_5
+    if-ne v4, v1, :cond_7
 
-    mul-float v1, v21, v16
+    mul-float v1, v26, v21
 
-    mul-float/2addr v1, v15
+    mul-float/2addr v1, v7
 
-    move/from16 v16, v0
+    move/from16 v21, v0
 
     float-to-double v0, v1
 
@@ -779,134 +894,136 @@
 
     double-to-float v0, v0
 
-    goto :goto_6
+    goto :goto_7
 
-    :cond_5
-    move/from16 v16, v0
+    :cond_7
+    move/from16 v21, v0
 
-    move/from16 v0, v20
+    move/from16 v0, v16
 
-    .line 82
-    :goto_6
+    .line 123
+    :goto_7
     nop
 
-    .line 83
-    move/from16 v23, v20
+    .line 124
+    move/from16 v28, v16
 
-    move/from16 v24, v23
+    move/from16 v29, v28
 
-    move/from16 v25, v24
+    move/from16 v30, v29
 
-    move/from16 v26, v25
+    move/from16 v31, v30
 
     const/4 v1, 0x0
 
-    :goto_7
-    move/from16 v27, v0
+    :goto_8
+    move/from16 v32, v0
 
     array-length v0, v5
 
-    if-ge v1, v0, :cond_9
+    const v33, 0x38d1b717    # 1.0E-4f
 
-    .line 84
+    if-ge v1, v0, :cond_c
+
+    .line 125
     aget v0, v5, v1
 
-    mul-float v0, v0, v16
+    mul-float v0, v0, v21
 
-    add-int/lit8 v28, v1, 0x1
+    add-int/lit8 v34, v1, 0x1
 
-    aget v29, v5, v28
+    aget v35, v5, v34
 
-    mul-float v29, v29, v27
+    mul-float v35, v35, v32
 
-    sub-float v0, v0, v29
+    sub-float v0, v0, v35
 
-    .line 85
-    aget v29, v5, v1
+    .line 126
+    aget v35, v5, v1
 
-    mul-float v29, v29, v27
+    mul-float v35, v35, v32
 
-    aget v28, v5, v28
+    aget v34, v5, v34
 
-    mul-float v28, v28, v16
+    mul-float v34, v34, v21
 
-    add-float v29, v29, v28
+    add-float v35, v35, v34
 
-    .line 86
+    .line 127
     const/4 v2, 0x1
 
-    if-ne v4, v2, :cond_6
+    if-ne v4, v2, :cond_8
 
-    .line 87
-    mul-float v2, v17, v0
+    .line 128
+    mul-float v2, v22, v0
 
-    mul-float v28, v19, v29
+    mul-float v34, v24, v35
 
-    add-float v2, v2, v28
+    add-float v2, v2, v34
 
-    mul-float v2, v2, v21
+    mul-float v2, v2, v26
 
-    const v28, 0x3f4ccccd    # 0.8f
+    const v34, 0x3f4ccccd    # 0.8f
 
-    mul-float v2, v2, v28
+    mul-float v2, v2, v34
 
-    .line 88
-    mul-float v28, v2, v17
+    .line 129
+    mul-float v34, v2, v22
 
-    sub-float v0, v0, v28
+    sub-float v0, v0, v34
 
-    .line 89
-    mul-float v2, v2, v19
+    .line 130
+    mul-float v2, v2, v24
 
-    sub-float v29, v29, v2
-
-    goto :goto_8
-
-    .line 90
-    :cond_6
-    const/4 v2, 0x4
-
-    if-eq v4, v2, :cond_7
-
-    .line 91
-    mul-float v2, v17, v0
-
-    mul-float v28, v19, v29
-
-    add-float v2, v2, v28
-
-    mul-float v2, v2, v21
-
-    mul-float v2, v2, v21
-
-    const v28, 0x3e6147ae    # 0.22f
-
-    mul-float v2, v2, v28
-
-    .line 92
-    mul-float v28, v2, v17
-
-    sub-float v0, v0, v28
-
-    .line 93
-    mul-float v2, v2, v19
-
-    sub-float v29, v29, v2
+    sub-float v35, v35, v2
 
     goto :goto_9
 
-    .line 90
-    :cond_7
-    :goto_8
+    .line 131
+    :cond_8
+    const/4 v2, 0x4
+
+    if-eq v4, v2, :cond_9
+
+    .line 132
+    mul-float v2, v22, v0
+
+    mul-float v34, v24, v35
+
+    add-float v2, v2, v34
+
+    mul-float v2, v2, v26
+
+    mul-float v2, v2, v26
+
+    const v34, 0x3e6147ae    # 0.22f
+
+    mul-float v2, v2, v34
+
+    .line 133
+    mul-float v34, v2, v22
+
+    sub-float v0, v0, v34
+
+    .line 134
+    mul-float v2, v2, v24
+
+    sub-float v35, v35, v2
+
+    goto :goto_a
+
+    .line 131
+    :cond_9
+    :goto_9
     nop
 
-    .line 95
-    :goto_9
+    .line 136
+    :goto_a
+    mul-float v0, v0, v20
+
     mul-float/2addr v0, v7
 
-    mul-float/2addr v0, v15
-
-    add-float/2addr v0, v9
+    add-float/2addr v0, v8
 
     invoke-static {v0}, Ljava/lang/Math;->round(F)I
 
@@ -918,18 +1035,18 @@
 
     move-result v0
 
-    .line 96
-    mul-float v29, v29, v7
+    .line 137
+    mul-float v35, v35, v20
 
-    mul-float v29, v29, v15
+    mul-float v35, v35, v7
 
-    add-float v29, v8, v29
+    add-float v35, v6, v35
 
-    invoke-static/range {v29 .. v29}, Ljava/lang/Math;->round(F)I
+    invoke-static/range {v35 .. v35}, Ljava/lang/Math;->round(F)I
 
     move-result v2
 
-    move/from16 v28, v0
+    move/from16 v34, v0
 
     add-int/lit8 v0, p3, -0x1
 
@@ -937,90 +1054,87 @@
 
     move-result v0
 
-    .line 97
+    .line 138
     mul-int v0, v0, p2
 
-    add-int v0, v0, v28
+    add-int v0, v0, v34
 
-    .line 98
-    aget-byte v2, p1, v0
+    .line 139
+    aget v2, v13, v0
 
-    and-int/lit16 v2, v2, 0xff
+    .line 140
+    cmpg-float v33, v2, v33
 
-    .line 99
-    invoke-static {v14, v2, v3, v15}, Lcom/motorola/camera/custom/BokehKernel;->depthWeight(IIIF)F
+    if-gtz v33, :cond_a
 
-    move-result v2
+    goto :goto_b
 
-    .line 100
-    cmpg-float v28, v2, v20
+    .line 141
+    :cond_a
+    move/from16 v34, v0
 
-    if-gtz v28, :cond_8
-
-    move/from16 v29, v1
-
-    goto :goto_a
-
-    .line 101
-    :cond_8
-    aget v0, p0, v0
-
-    .line 102
-    sget-object v28, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
-
-    move/from16 v29, v1
-
-    ushr-int/lit8 v1, v0, 0x10
-
-    and-int/lit16 v1, v1, 0xff
-
-    aget v1, v28, v1
-
-    .line 103
-    sget-object v28, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
-
-    move/from16 v30, v1
-
-    ushr-int/lit8 v1, v0, 0x8
-
-    and-int/lit16 v1, v1, 0xff
-
-    aget v1, v28, v1
-
-    .line 104
-    sget-object v28, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
+    aget-byte v0, p1, v34
 
     and-int/lit16 v0, v0, 0xff
 
-    aget v0, v28, v0
+    .line 142
+    invoke-static {v15, v0, v3, v7}, Lcom/motorola/camera/custom/BokehKernel;->depthWeight(IIIF)F
 
-    .line 105
-    const v28, 0x3e59b3d0    # 0.2126f
+    move-result v0
 
-    mul-float v28, v28, v30
+    .line 143
+    cmpg-float v33, v0, v16
 
-    const v31, 0x3f371759    # 0.7152f
+    if-gtz v33, :cond_b
 
-    mul-float v31, v31, v1
+    .line 124
+    :goto_b
+    move/from16 v36, v1
 
-    add-float v28, v28, v31
+    goto :goto_c
 
-    const v31, 0x3d93dd98    # 0.0722f
+    .line 144
+    :cond_b
+    aget v33, v10, v34
 
-    mul-float v31, v31, v0
+    .line 145
+    aget v35, v11, v34
 
-    move/from16 v32, v0
+    .line 146
+    aget v34, v12, v34
 
-    add-float v0, v28, v31
+    .line 147
+    div-float v36, v17, v2
 
-    .line 106
-    move/from16 v28, v1
+    .line 148
+    const v37, 0x3e59b3d0    # 0.2126f
+
+    mul-float v37, v37, v33
+
+    const v38, 0x3f371759    # 0.7152f
+
+    mul-float v38, v38, v35
+
+    add-float v37, v37, v38
+
+    const v38, 0x3d93dd98    # 0.0722f
+
+    mul-float v38, v38, v34
+
+    add-float v37, v37, v38
+
+    move/from16 v38, v0
+
+    mul-float v0, v37, v36
+
+    .line 149
+    move/from16 v36, v1
 
     const v1, 0x3f3851ec    # 0.72f
 
-    move/from16 v31, v2
+    move/from16 v37, v2
 
-    const/high16 v2, 0x3f800000    # 1.0f
+    move/from16 v2, v17
 
     invoke-static {v1, v2, v0}, Lcom/motorola/camera/custom/BokehKernel;->smoothstep(FFF)F
 
@@ -1030,352 +1144,419 @@
 
     mul-float/2addr v0, v1
 
-    mul-float/2addr v0, v15
+    mul-float/2addr v0, v7
 
     add-float/2addr v0, v2
 
-    .line 107
-    add-int/lit8 v1, v29, 0x2
+    .line 150
+    add-int/lit8 v1, v36, 0x2
 
     aget v1, v5, v1
 
-    mul-float v1, v1, v31
+    mul-float v1, v1, v38
 
-    .line 108
-    mul-float v2, v30, v0
+    .line 151
+    mul-float v33, v33, v0
 
-    mul-float/2addr v2, v1
+    mul-float v33, v33, v1
 
-    add-float v24, v24, v2
+    add-float v29, v29, v33
 
-    .line 109
-    mul-float v2, v28, v0
+    .line 152
+    mul-float v35, v35, v0
 
-    mul-float/2addr v2, v1
+    mul-float v35, v35, v1
 
-    add-float v25, v25, v2
+    add-float v30, v30, v35
 
-    .line 110
-    mul-float v0, v0, v32
+    .line 153
+    mul-float v34, v34, v0
 
-    mul-float/2addr v0, v1
+    mul-float v34, v34, v1
 
-    add-float v26, v26, v0
+    add-float v31, v31, v34
 
-    .line 111
-    add-float v23, v23, v1
+    .line 154
+    mul-float v2, v37, v1
 
-    .line 83
-    :goto_a
-    add-int/lit8 v1, v29, 0x3
+    add-float v28, v28, v2
+
+    .line 124
+    :goto_c
+    add-int/lit8 v1, v36, 0x3
 
     move/from16 v2, p3
 
-    move/from16 v0, v27
+    move/from16 v0, v32
 
-    goto/16 :goto_7
+    const/high16 v17, 0x3f800000    # 1.0f
 
-    .line 113
-    :cond_9
-    aget v0, p0, v13
+    goto/16 :goto_8
 
-    .line 114
-    cmpg-float v1, v23, v20
+    .line 156
+    :cond_c
+    aget v0, p0, v14
 
-    if-gtz v1, :cond_a
+    .line 157
+    sget-object v1, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
 
+    ushr-int/lit8 v2, v0, 0x10
+
+    and-int/lit16 v2, v2, 0xff
+
+    aget v1, v1, v2
+
+    .line 158
     sget-object v2, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
 
-    ushr-int/lit8 v8, v0, 0x10
+    ushr-int/lit8 v6, v0, 0x8
 
-    and-int/lit16 v8, v8, 0xff
+    and-int/lit16 v6, v6, 0xff
 
-    aget v2, v2, v8
+    aget v2, v2, v6
 
-    goto :goto_b
-
-    :cond_a
-    div-float v2, v24, v23
-
-    .line 115
-    :goto_b
-    if-gtz v1, :cond_b
-
-    sget-object v8, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
-
-    ushr-int/lit8 v9, v0, 0x8
-
-    and-int/lit16 v9, v9, 0xff
-
-    aget v8, v8, v9
-
-    goto :goto_c
-
-    :cond_b
-    div-float v8, v25, v23
-
-    .line 116
-    :goto_c
-    if-gtz v1, :cond_c
-
-    sget-object v1, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
+    .line 159
+    sget-object v6, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
 
     and-int/lit16 v0, v0, 0xff
 
-    aget v0, v1, v0
+    aget v0, v6, v0
+
+    .line 160
+    cmpl-float v6, v28, v33
+
+    if-lez v6, :cond_d
+
+    div-float v29, v29, v28
 
     goto :goto_d
 
-    :cond_c
-    div-float v0, v26, v23
-
-    .line 117
-    :goto_d
-    const/4 v1, 0x4
-
-    if-ne v4, v1, :cond_10
-
-    .line 118
-    mul-float v1, v7, v15
-
-    invoke-static {v1}, Ljava/lang/Math;->round(F)I
-
-    move-result v1
-
-    const/4 v9, 0x1
-
-    invoke-static {v9, v1}, Ljava/lang/Math;->max(II)I
-
-    move-result v1
-
-    .line 119
-    nop
-
-    .line 120
-    nop
-
-    .line 121
-    const/16 v16, -0x1
-
-    move/from16 v17, v0
-
-    move/from16 v0, v16
-
-    move/from16 v16, v20
-
-    move/from16 v19, v16
-
-    move/from16 v21, v19
-
-    move/from16 v22, v21
-
-    :goto_e
-    if-gt v0, v9, :cond_e
-
-    .line 122
-    mul-int v23, v0, v1
-
-    add-int v9, v11, v23
-
-    move/from16 v23, v0
-
-    add-int/lit8 v0, p2, -0x1
-
-    invoke-static {v9, v0}, Lcom/motorola/camera/custom/BokehKernel;->clamp(II)I
-
-    move-result v0
-
-    .line 123
-    add-int/2addr v0, v12
-
-    .line 124
-    aget-byte v9, p1, v0
-
-    and-int/lit16 v9, v9, 0xff
-
-    .line 125
-    invoke-static {v14, v9, v3, v15}, Lcom/motorola/camera/custom/BokehKernel;->depthWeight(IIIF)F
-
-    move-result v9
-
-    .line 126
-    cmpl-float v25, v9, v20
-
-    if-lez v25, :cond_d
-
-    .line 127
-    aget v0, p0, v0
-
-    .line 128
-    sget-object v25, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
-
-    move/from16 v26, v1
-
-    ushr-int/lit8 v1, v0, 0x10
-
-    and-int/lit16 v1, v1, 0xff
-
-    aget v1, v25, v1
-
-    mul-float/2addr v1, v9
-
-    add-float v19, v19, v1
-
-    .line 129
-    sget-object v1, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
-
-    move-object/from16 v25, v1
-
-    ushr-int/lit8 v1, v0, 0x8
-
-    and-int/lit16 v1, v1, 0xff
-
-    aget v1, v25, v1
-
-    mul-float/2addr v1, v9
-
-    add-float v21, v21, v1
-
-    .line 130
-    sget-object v1, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
-
-    and-int/lit16 v0, v0, 0xff
-
-    aget v0, v1, v0
-
-    mul-float/2addr v0, v9
-
-    add-float v22, v22, v0
-
-    .line 131
-    add-float v16, v16, v9
-
-    goto :goto_f
-
-    .line 126
     :cond_d
-    move/from16 v26, v1
+    move/from16 v29, v1
 
-    .line 121
-    :goto_f
-    add-int/lit8 v0, v23, 0x2
+    .line 161
+    :goto_d
+    if-lez v6, :cond_e
 
-    move/from16 v1, v26
-
-    const/4 v9, 0x1
+    div-float v30, v30, v28
 
     goto :goto_e
 
-    .line 134
     :cond_e
-    cmpl-float v0, v16, v20
+    move/from16 v30, v2
 
-    if-lez v0, :cond_f
+    .line 162
+    :goto_e
+    if-lez v6, :cond_f
 
-    .line 135
-    div-float v0, v19, v16
+    div-float v31, v31, v28
 
-    div-float v1, v21, v16
+    goto :goto_f
 
-    div-float v9, v22, v16
+    :cond_f
+    move/from16 v31, v0
 
-    invoke-static {v1, v9}, Ljava/lang/Math;->max(FF)F
+    .line 163
+    :goto_f
+    const/4 v6, 0x4
 
-    move-result v1
+    if-ne v4, v6, :cond_14
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->max(FF)F
+    .line 164
+    mul-float v8, v20, v7
+
+    invoke-static {v8}, Ljava/lang/Math;->round(F)I
+
+    move-result v6
+
+    const/4 v8, 0x1
+
+    invoke-static {v8, v6}, Ljava/lang/Math;->max(II)I
+
+    move-result v6
+
+    .line 165
+    nop
+
+    .line 166
+    nop
+
+    .line 167
+    const/16 v21, -0x1
+
+    move/from16 v22, v0
+
+    move/from16 v24, v16
+
+    move/from16 v26, v24
+
+    move/from16 v27, v26
+
+    move/from16 v0, v21
+
+    move/from16 v21, v27
+
+    :goto_10
+    if-gt v0, v8, :cond_12
+
+    .line 168
+    mul-int v28, v0, v6
+
+    add-int v8, v23, v28
+
+    move/from16 v28, v0
+
+    add-int/lit8 v0, p2, -0x1
+
+    invoke-static {v8, v0}, Lcom/motorola/camera/custom/BokehKernel;->clamp(II)I
 
     move-result v0
 
-    .line 136
-    const v1, 0x3e3851ec    # 0.18f
+    .line 169
+    add-int/2addr v0, v9
 
-    mul-float/2addr v15, v1
+    .line 170
+    aget v8, v13, v0
 
-    const v1, 0x3f2e147b    # 0.68f
+    .line 171
+    cmpg-float v34, v8, v33
 
-    sub-float/2addr v0, v1
-
-    move/from16 v1, v20
-
-    invoke-static {v1, v0}, Ljava/lang/Math;->max(FF)F
-
-    move-result v0
-
-    mul-float/2addr v15, v0
-
-    .line 137
-    const v0, 0x3ee66666    # 0.45f
-
-    mul-float/2addr v0, v15
-
-    add-float/2addr v2, v0
-
-    .line 138
-    const v0, 0x3f59999a    # 0.85f
-
-    mul-float/2addr v0, v15
-
-    add-float/2addr v8, v0
-
-    .line 139
-    const/high16 v18, 0x3f800000    # 1.0f
-
-    mul-float v15, v15, v18
-
-    add-float v0, v17, v15
+    if-gtz v34, :cond_10
 
     goto :goto_11
 
-    .line 134
-    :cond_f
-    const/high16 v18, 0x3f800000    # 1.0f
-
-    goto :goto_10
-
-    .line 117
+    .line 172
     :cond_10
-    move/from16 v17, v0
+    move/from16 v34, v0
 
-    const/high16 v18, 0x3f800000    # 1.0f
+    aget-byte v0, p1, v34
 
-    .line 142
-    :goto_10
-    move/from16 v0, v17
+    and-int/lit16 v0, v0, 0xff
 
-    :goto_11
-    invoke-static {v2}, Lcom/motorola/camera/custom/BokehKernel;->encodeLinear(F)I
-
-    move-result v1
-
-    shl-int/lit8 v1, v1, 0x10
-
-    const/high16 v2, -0x1000000
-
-    or-int/2addr v1, v2
-
-    .line 143
-    invoke-static {v8}, Lcom/motorola/camera/custom/BokehKernel;->encodeLinear(F)I
-
-    move-result v2
-
-    shl-int/lit8 v2, v2, 0x8
-
-    or-int/2addr v1, v2
-
-    invoke-static {v0}, Lcom/motorola/camera/custom/BokehKernel;->encodeLinear(F)I
+    .line 173
+    invoke-static {v15, v0, v3, v7}, Lcom/motorola/camera/custom/BokehKernel;->depthWeight(IIIF)F
 
     move-result v0
 
+    .line 174
+    cmpl-float v35, v0, v16
+
+    if-lez v35, :cond_11
+
+    .line 175
+    aget v35, v10, v34
+
+    mul-float v35, v35, v0
+
+    add-float v24, v24, v35
+
+    .line 176
+    aget v35, v11, v34
+
+    mul-float v35, v35, v0
+
+    add-float v26, v26, v35
+
+    .line 177
+    aget v34, v12, v34
+
+    mul-float v34, v34, v0
+
+    add-float v27, v27, v34
+
+    .line 178
+    mul-float/2addr v8, v0
+
+    add-float v21, v21, v8
+
+    .line 167
+    :cond_11
+    :goto_11
+    add-int/lit8 v0, v28, 0x2
+
+    const/4 v8, 0x1
+
+    goto :goto_10
+
+    .line 181
+    :cond_12
+    cmpl-float v0, v21, v33
+
+    if-lez v0, :cond_13
+
+    .line 182
+    div-float v0, v24, v21
+
+    div-float v6, v26, v21
+
+    div-float v8, v27, v21
+
+    invoke-static {v6, v8}, Ljava/lang/Math;->max(FF)F
+
+    move-result v6
+
+    invoke-static {v0, v6}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    .line 183
+    const v6, 0x3e3851ec    # 0.18f
+
+    mul-float/2addr v7, v6
+
+    const v6, 0x3f2e147b    # 0.68f
+
+    sub-float/2addr v0, v6
+
+    move/from16 v6, v16
+
+    invoke-static {v6, v0}, Ljava/lang/Math;->max(FF)F
+
+    move-result v0
+
+    mul-float/2addr v7, v0
+
+    .line 184
+    const v0, 0x3ee66666    # 0.45f
+
+    mul-float/2addr v0, v7
+
+    add-float v29, v29, v0
+
+    .line 185
+    const v0, 0x3f59999a    # 0.85f
+
+    mul-float/2addr v0, v7
+
+    add-float v30, v30, v0
+
+    .line 186
+    const/high16 v17, 0x3f800000    # 1.0f
+
+    mul-float v7, v7, v17
+
+    add-float v31, v31, v7
+
+    goto :goto_12
+
+    .line 181
+    :cond_13
+    move/from16 v6, v16
+
+    const/high16 v17, 0x3f800000    # 1.0f
+
+    goto :goto_12
+
+    .line 163
+    :cond_14
+    move/from16 v22, v0
+
+    move/from16 v6, v16
+
+    const/high16 v17, 0x3f800000    # 1.0f
+
+    .line 189
+    :goto_12
+    sub-float v1, v1, v29
+
+    mul-float v1, v1, v19
+
+    add-float v29, v29, v1
+
+    .line 190
+    sub-float v2, v2, v30
+
+    mul-float v2, v2, v19
+
+    add-float v30, v30, v2
+
+    .line 191
+    sub-float v0, v22, v31
+
+    mul-float v0, v0, v19
+
+    add-float v31, v31, v0
+
+    .line 192
+    invoke-static/range {v29 .. v29}, Lcom/motorola/camera/custom/BokehKernel;->encodeLinear(F)I
+
+    move-result v0
+
+    shl-int/lit8 v0, v0, 0x10
+
+    const/high16 v1, -0x1000000
+
     or-int/2addr v0, v1
 
-    aput v0, v6, v13
+    .line 193
+    invoke-static/range {v30 .. v30}, Lcom/motorola/camera/custom/BokehKernel;->encodeLinear(F)I
 
-    .line 67
-    :goto_12
-    add-int/lit8 v11, v11, 0x1
+    move-result v1
 
-    move-object/from16 v0, p0
+    shl-int/lit8 v1, v1, 0x8
+
+    or-int/2addr v0, v1
+
+    invoke-static/range {v31 .. v31}, Lcom/motorola/camera/custom/BokehKernel;->encodeLinear(F)I
+
+    move-result v1
+
+    or-int/2addr v0, v1
+
+    aput v0, v18, v14
+
+    goto :goto_14
+
+    .line 112
+    :cond_15
+    move/from16 v25, v0
+
+    move/from16 v23, v6
+
+    move/from16 v20, v8
+
+    move/from16 v6, v16
+
+    .line 113
+    :goto_13
+    aget v0, p0, v14
+
+    aput v0, v18, v14
+
+    .line 114
+    nop
+
+    .line 107
+    :goto_14
+    add-int/lit8 v0, v23, 0x1
+
+    move/from16 v1, p2
+
+    move/from16 v2, p3
+
+    move/from16 v16, v6
+
+    move-object/from16 v7, v18
+
+    move/from16 v8, v20
+
+    move v6, v0
+
+    move/from16 v0, v25
+
+    goto/16 :goto_3
+
+    .line 106
+    :cond_16
+    move/from16 v25, v0
+
+    move-object/from16 v18, v7
+
+    move/from16 v20, v8
+
+    move/from16 v6, v16
+
+    add-int/lit8 v0, v25, 0x1
 
     move/from16 v1, p2
 
@@ -1383,29 +1564,17 @@
 
     goto/16 :goto_2
 
-    .line 66
-    :cond_11
-    const/high16 v18, 0x3f800000    # 1.0f
+    .line 196
+    :cond_17
+    move-object/from16 v18, v7
 
-    add-int/lit8 v10, v10, 0x1
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, p2
-
-    move/from16 v2, p3
-
-    goto/16 :goto_1
-
-    .line 146
-    :cond_12
-    return-object v6
+    return-object v18
 .end method
 
 .method private static smoothstep(FFF)F
     .locals 0
 
-    .line 150
+    .line 200
     sub-float/2addr p2, p0
 
     sub-float/2addr p1, p0
@@ -1424,7 +1593,7 @@
 
     move-result p0
 
-    .line 151
+    .line 201
     mul-float p1, p0, p0
 
     const/high16 p2, 0x40000000    # 2.0f
@@ -1438,4 +1607,41 @@
     mul-float/2addr p1, p2
 
     return p1
+.end method
+
+.method static subjectMask(II)F
+    .locals 1
+
+    .line 61
+    invoke-static {p0, p1}, Lcom/motorola/camera/custom/BokehKernel;->coc(II)F
+
+    move-result p0
+
+    .line 62
+    const p1, 0x3ca3d70a    # 0.02f
+
+    const v0, 0x3e8f5c29    # 0.28f
+
+    invoke-static {p1, v0, p0}, Lcom/motorola/camera/custom/BokehKernel;->smoothstep(FFF)F
+
+    move-result p0
+
+    const/high16 p1, 0x3f800000    # 1.0f
+
+    sub-float/2addr p1, p0
+
+    return p1
+.end method
+
+.method static toLinear(I)F
+    .locals 1
+
+    .line 29
+    sget-object v0, Lcom/motorola/camera/custom/BokehKernel;->LINEAR:[F
+
+    and-int/lit16 p0, p0, 0xff
+
+    aget p0, v0, p0
+
+    return p0
 .end method

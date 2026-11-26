@@ -27,7 +27,7 @@
 .method constructor <init>(IFZ)V
     .locals 0
 
-    .line 208
+    .line 210
     invoke-direct {p0, p1, p2, p3}, Ljava/util/LinkedHashMap;-><init>(IFZ)V
 
     return-void
@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 211
+    .line 213
     invoke-virtual {p0}, Lcom/motorola/camera/custom/CustomImagingBridge$1;->size()I
 
     move-result p1

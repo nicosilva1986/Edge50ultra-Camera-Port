@@ -30,6 +30,8 @@ public final class CaptureRequest {
     public static final Key<Integer> EDGE_MODE = new Key<>("android.edge.mode", Integer.class);
     public static final Key<Integer> FLASH_MODE = new Key<>("android.flash.mode", Integer.class);
     public static final Key<Integer> CONTROL_AE_MODE = new Key<>("android.control.aeMode", Integer.class);
+    public static final Key<Integer> CONTROL_AE_ANTIBANDING_MODE =
+            new Key<>("android.control.aeAntibandingMode", Integer.class);
     public static final Key<Boolean> CONTROL_AWB_LOCK = new Key<>("android.control.awbLock", Boolean.class);
     public static final Key<Integer> LENS_OPTICAL_STABILIZATION_MODE =
             new Key<>("android.lens.opticalStabilizationMode", Integer.class);

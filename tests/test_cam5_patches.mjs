@@ -27,9 +27,10 @@ test('smali_patches_cam5.json loads cleanly and defines valid unique patch entri
   const customClasses = [
     'AppleStyleToneEngine', 'BokehKernel', 'CleanBayerRawProcessor', 'CompassHudController',
     'CompassSolarHelper', 'CustomImagingBridge', 'EffectsUiController', 'FrontAfHelper',
-    'GainmapJpeg', 'LiveLookPreview', 'LookFilterEngine', 'LookOptics',
-    'MultiFrameBurstController', 'MultiFrameRawEngine', 'OffscreenBokeh',
-    'PortraitBokeh', 'ScenePostProcSelector', 'TelemetryCollector', 'VideoConfigHelper',
+    'GainmapJpeg', 'GpuComputeContext', 'GpuRawPipeline', 'LiveLookPreview',
+    'LookFilterEngine', 'LookOptics', 'MultiFrameBurstController', 'MultiFrameRawEngine',
+    'OffscreenBokeh', 'PortraitBokeh', 'ScenePostProcSelector', 'SubjectMaskSegmenter',
+    'TelemetryCollector', 'UltraHdrSynthesizer', 'VideoConfigHelper',
   ];
   for (const name of customClasses) {
     const sp = path.join(REPO_ROOT, 'patches', 'custom_imaging_smali', 'com', 'motorola', 'camera', 'custom', `${name}.smali`);

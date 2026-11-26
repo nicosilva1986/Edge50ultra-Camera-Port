@@ -61,4 +61,50 @@ public final class FrontAfHelper {
     public static int frameCount() {
         return captureFrames;
     }
+
+    /**
+     * Resolves a bounded AE target FPS range for front still/portrait captures ({@code S5KJNS},
+     * no OIS). Prevents the HAL from getting stuck at {@code [30, 60]} / {@code [60, 60]} in dim
+     * indoor scenes where 1/60s floor forces extreme ISO gain ({@code ISO > 12000}) or severe
+     * post-RAW digital boost.
+     *
+     * @return {@code {low, high}} chosen from {@code availableRanges}, or {@code null} to keep stock
+     */
+    public static int[] resolveFrontPhotoAeFpsRange(int[][] availableRanges,
+                                                    int currentLow, int currentHigh,
+                                                    float luxIdx) {
+        if (availableRanges == null || availableRanges.length == 0) return null;
+        boolean dimScene = Float.isFinite(luxIdx) && luxIdx >= 240.0f;
+        boolean excessiveUpper = currentHigh > 30;
+        boolean excessiveLower = dimScene && currentLow > 15;
+        if (!excessiveUpper && !excessiveLower) {
+            return null;
+        }
+        int bestLow = -1;
+        int bestHigh = -1;
+        int bestScore = Integer.MIN_VALUE;
+        for (int i = 0; i < availableRanges.length; i++) {
+            int[] r = availableRanges[i];
+            if (r == null || r.length < 2) continue;
+            int lo = r[0];
+            int hi = r[1];
+            if (lo <= 0 || hi < lo || hi > 30 || hi < 24) continue;
+            // Prefer [<=15, 30] in dim light so AE can extend exposure down to ~1/15s-1/20s cleanly,
+            // while avoiding ultra-low floors (< 7 fps) that cause preview stutter.
+            int score = 0;
+            if (hi == 30) score += 100;
+            else score += 50;
+            if (lo >= 7 && lo <= 15) score += 80 - Math.abs(lo - 10);
+            else if (lo < 7) score += 30 + lo;
+            else score += 20 - (lo - 15);
+            if (score > bestScore) {
+                bestScore = score;
+                bestLow = lo;
+                bestHigh = hi;
+            }
+        }
+        if (bestLow <= 0 || bestHigh <= 0) return null;
+        if (bestLow == currentLow && bestHigh == currentHigh) return null;
+        return new int[] { bestLow, bestHigh };
+    }
 }

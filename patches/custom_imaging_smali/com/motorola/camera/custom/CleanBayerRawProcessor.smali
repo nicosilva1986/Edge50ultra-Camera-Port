@@ -20,9 +20,19 @@
 
 .field private static final GREEN:I = 0x1
 
+.field private static final OUTPUT_P3_TO_PROPHOTO_D65:[D
+
+.field private static final OUTPUT_SRGB_TO_PROPHOTO_D65:[D
+
+.field private static final PROPHOTO_TO_DISPLAY_P3_D65:[D
+
+.field private static final PROPHOTO_TO_SRGB_D65:[D
+
 .field private static final RED:I
 
 .field private static final SRGB:[F
+
+.field private static final XYZ_TO_PROPHOTO_D65:[D
 
 
 # direct methods
@@ -121,9 +131,112 @@
 
     goto :goto_0
 
-    .line 27
+    .line 737
     :cond_1
+    const/16 v0, 0x9
+
+    new-array v1, v0, [D
+
+    fill-array-data v1, :array_0
+
+    sput-object v1, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->XYZ_TO_PROPHOTO_D65:[D
+
+    .line 742
+    new-array v1, v0, [D
+
+    fill-array-data v1, :array_1
+
+    sput-object v1, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->PROPHOTO_TO_DISPLAY_P3_D65:[D
+
+    .line 747
+    new-array v1, v0, [D
+
+    fill-array-data v1, :array_2
+
+    sput-object v1, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->PROPHOTO_TO_SRGB_D65:[D
+
+    .line 752
+    new-array v1, v0, [D
+
+    fill-array-data v1, :array_3
+
+    sput-object v1, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->OUTPUT_P3_TO_PROPHOTO_D65:[D
+
+    .line 757
+    new-array v0, v0, [D
+
+    fill-array-data v0, :array_4
+
+    sput-object v0, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->OUTPUT_SRGB_TO_PROPHOTO_D65:[D
+
     return-void
+
+    nop
+
+    :array_0
+    .array-data 8
+        0x3ff588fbd77c5338L    # 1.3459433
+        -0x402fa42070b8cfc0L    # -0.2556075
+        -0x4055d4ac951ee096L    # -0.0511118
+        -0x401e92a553e1ff64L    # -0.5445989
+        0x3ff8217408e6588fL    # 1.5081673
+        0x3f9507273bae2bf8L    # 0.0205351
+        0x0
+        0x0
+        0x3ff36395d18dfcadL    # 1.2118128
+    .end array-data
+
+    :array_1
+    .array-data 8
+        0x3ffa99be82872e5dL    # 1.6625352
+        -0x401d40b242070b8dL    # -0.5858525
+        -0x404c5e85c754bdc7L    # -0.0766827
+        -0x4036bef9a572ebb0L    # -0.1972969
+        0x3ff376ffdbedd200L    # 1.2165526
+        -0x406c483bd8f4227cL    # -0.0192557
+        -0x406e53f1ef9c04aeL    # -0.0172579
+        -0x404942d99963e9b4L    # -0.0888237
+        0x3ff1b2829eab5152L    # 1.1060816
+    .end array-data
+
+    :array_2
+    .array-data 8
+        0x40004606fac6045cL    # 2.034193
+        -0x4018b8f9b13165d4L    # -0.72742
+        -0x402c5df2239e6abaL    # -0.306766
+        -0x4032b5cbff47735cL    # -0.228827
+        0x3ff3b52977c88e7aL    # 1.231729
+        -0x4098101f31f46ed2L    # -0.002922
+        -0x407e757928e0c9daL    # -0.008565
+        -0x403c618ce2d1f1d0L    # -0.153273
+        0x3ff296e47dc37a3eL    # 1.161839
+    .end array-data
+
+    :array_3
+    .array-data 8
+        0x3fe46a8fc0d2c387L    # 0.638008
+        0x3fd3a83f4eca686eL    # 0.307144
+        0x3fac15097c80841fL    # 0.054848
+        0x3fba6e115592d98cL    # 0.103242
+        0x3fec2e09fe86833cL    # 0.88062
+        0x3f90867ad8e43244L    # 0.016138
+        0x3f92aed1394317adL    # 0.018245
+        0x3fb353d640e9d51bL    # 0.075498
+        0x3fed000eae18ac9fL    # 0.906257
+    .end array-data
+
+    :array_4
+    .array-data 8
+        0x3fe0f02a3486f04aL    # 0.529317
+        0x3fd5203a322af577L    # 0.330092
+        0x3fc1fec99f1ae2daL    # 0.140588
+        0x3fb92ea52ef911cfL    # 0.098368
+        0x3febf36cdf266ba5L    # 0.873465
+        0x3f9cd855970b49e0L    # 0.028169
+        0x3f9148ba83f4eca7L    # 0.016879
+        0x3fbe1f2990f301ebL    # 0.117663
+        0x3febb1d2e0e30447L    # 0.865457
+    .end array-data
 .end method
 
 .method private constructor <init>()V
@@ -1990,6 +2103,46 @@
     invoke-direct {p0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw p0
+.end method
+
+.method public static proPhotoToOutputMatrix(Z)[F
+    .locals 5
+
+    .line 765
+    if-eqz p0, :cond_0
+
+    sget-object p0, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->PROPHOTO_TO_DISPLAY_P3_D65:[D
+
+    goto :goto_0
+
+    :cond_0
+    sget-object p0, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->PROPHOTO_TO_SRGB_D65:[D
+
+    .line 766
+    :goto_0
+    const/16 v0, 0x9
+
+    new-array v1, v0, [F
+
+    .line 767
+    const/4 v2, 0x0
+
+    :goto_1
+    if-ge v2, v0, :cond_1
+
+    aget-wide v3, p0, v2
+
+    double-to-float v3, v3
+
+    aput v3, v1, v2
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_1
+
+    .line 768
+    :cond_1
+    return-object v1
 .end method
 
 .method public static processRawToArgb([IIII[FF[F[FF)[I
@@ -4062,6 +4215,1293 @@
     invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
     throw v0
+.end method
+
+.method public static processRawToWideGamutArgb([IIII[FF[F[FZF[FIII[F)[I
+    .locals 36
+
+    .line 800
+    move-object/from16 v0, p0
+
+    move/from16 v1, p1
+
+    move/from16 v2, p2
+
+    move/from16 v3, p3
+
+    move-object/from16 v4, p4
+
+    move-object/from16 v5, p6
+
+    move-object/from16 v6, p10
+
+    move/from16 v7, p11
+
+    move/from16 v8, p12
+
+    move-object/from16 v9, p14
+
+    invoke-static/range {p1 .. p2}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->pixelCount(II)I
+
+    move-result v10
+
+    .line 801
+    const/4 v11, 0x2
+
+    if-lt v1, v11, :cond_22
+
+    if-lt v2, v11, :cond_22
+
+    if-eqz v0, :cond_22
+
+    array-length v12, v0
+
+    if-lt v12, v10, :cond_22
+
+    if-ltz v3, :cond_22
+
+    const/4 v12, 0x3
+
+    if-gt v3, v12, :cond_22
+
+    if-eqz v4, :cond_22
+
+    array-length v13, v4
+
+    const/4 v14, 0x4
+
+    if-ne v13, v14, :cond_22
+
+    if-eqz v5, :cond_22
+
+    array-length v13, v5
+
+    if-ne v13, v12, :cond_22
+
+    .line 805
+    invoke-static/range {p5 .. p5}, Ljava/lang/Float;->isFinite(F)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_22
+
+    invoke-static/range {p9 .. p9}, Ljava/lang/Float;->isFinite(F)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_22
+
+    .line 808
+    sget-object v13, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->CFA:[[I
+
+    aget-object v13, v13, v3
+
+    .line 809
+    new-array v15, v14, [D
+
+    .line 810
+    const/16 v16, 0x0
+
+    move/from16 v17, v12
+
+    move/from16 v12, v16
+
+    :goto_0
+    const-wide/high16 v18, 0x3ff0000000000000L    # 1.0
+
+    if-ge v12, v14, :cond_1
+
+    .line 811
+    move/from16 v20, v14
+
+    const-wide/16 v21, 0x0
+
+    move/from16 v14, p5
+
+    float-to-double v3, v14
+
+    aget v11, p4, v12
+
+    move-wide/from16 v24, v3
+
+    float-to-double v3, v11
+
+    sub-double v3, v24, v3
+
+    .line 812
+    cmpg-double v11, v3, v21
+
+    if-lez v11, :cond_0
+
+    invoke-static {v3, v4}, Ljava/lang/Double;->isFinite(D)Z
+
+    move-result v11
+
+    if-eqz v11, :cond_0
+
+    .line 815
+    div-double v3, v18, v3
+
+    aput-wide v3, v15, v12
+
+    .line 810
+    add-int/lit8 v12, v12, 0x1
+
+    move/from16 v3, p3
+
+    move-object/from16 v4, p4
+
+    move/from16 v14, v20
+
+    const/4 v11, 0x2
+
+    goto :goto_0
+
+    .line 813
+    :cond_0
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "White level must exceed each finite black level"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 817
+    :cond_1
+    move/from16 v20, v14
+
+    const-wide/16 v21, 0x0
+
+    array-length v3, v5
+
+    move/from16 v4, v16
+
+    :goto_1
+    const/4 v11, 0x0
+
+    if-ge v4, v3, :cond_3
+
+    aget v12, v5, v4
+
+    .line 818
+    invoke-static {v12}, Ljava/lang/Float;->isFinite(F)Z
+
+    move-result v14
+
+    if-eqz v14, :cond_2
+
+    cmpg-float v11, v12, v11
+
+    if-ltz v11, :cond_2
+
+    .line 817
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_1
+
+    .line 819
+    :cond_2
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "White balance gains must be finite and nonnegative"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    .line 823
+    :cond_3
+    const/4 v12, 0x1
+
+    if-eqz v6, :cond_4
+
+    const/4 v3, 0x2
+
+    if-lt v7, v3, :cond_4
+
+    if-lt v8, v3, :cond_4
+
+    array-length v3, v6
+
+    mul-int v4, v7, v8
+
+    mul-int/lit8 v4, v4, 0x4
+
+    if-lt v3, v4, :cond_4
+
+    move v3, v12
+
+    goto :goto_2
+
+    :cond_4
+    move/from16 v3, v16
+
+    .line 825
+    :goto_2
+    new-array v0, v10, [F
+
+    .line 826
+    move/from16 v4, v16
+
+    :goto_3
+    if-ge v4, v2, :cond_10
+
+    .line 827
+    and-int/lit8 v14, v4, 0x1
+
+    shl-int/lit8 v24, v14, 0x1
+
+    .line 828
+    if-eqz v3, :cond_5
+
+    add-int/lit8 v25, v8, -0x1
+
+    move/from16 v26, v11
+
+    mul-int v11, v4, v25
+
+    int-to-float v11, v11
+
+    move/from16 p5, v3
+
+    add-int/lit8 v3, v2, -0x1
+
+    invoke-static {v12, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    int-to-float v3, v3
+
+    div-float/2addr v11, v3
+
+    goto :goto_4
+
+    :cond_5
+    move/from16 p5, v3
+
+    move/from16 v26, v11
+
+    .line 829
+    :goto_4
+    if-eqz p5, :cond_6
+
+    add-int/lit8 v3, v8, -0x2
+
+    float-to-int v12, v11
+
+    invoke-static {v3, v12}, Ljava/lang/Math;->min(II)I
+
+    move-result v3
+
+    goto :goto_5
+
+    :cond_6
+    move/from16 v3, v16
+
+    .line 830
+    :goto_5
+    if-eqz p5, :cond_7
+
+    int-to-float v12, v3
+
+    sub-float/2addr v11, v12
+
+    goto :goto_6
+
+    :cond_7
+    move/from16 v11, v26
+
+    .line 831
+    :goto_6
+    mul-int v12, v4, v1
+
+    move/from16 v27, v3
+
+    move/from16 v3, v16
+
+    :goto_7
+    if-ge v3, v1, :cond_f
+
+    .line 832
+    and-int/lit8 v28, v3, 0x1
+
+    or-int v28, v24, v28
+
+    .line 833
+    move/from16 v29, v3
+
+    aget v3, p0, v12
+
+    move/from16 v30, v4
+
+    int-to-double v3, v3
+
+    move-wide/from16 v31, v3
+
+    aget v3, p4, v28
+
+    float-to-double v3, v3
+
+    sub-double v3, v31, v3
+
+    aget-wide v31, v15, v28
+
+    mul-double v3, v3, v31
+
+    .line 834
+    move-wide/from16 v5, v18
+
+    invoke-static {v5, v6, v3, v4}, Ljava/lang/Math;->min(DD)D
+
+    move-result-wide v3
+
+    move-wide/from16 v5, v21
+
+    invoke-static {v5, v6, v3, v4}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v3
+
+    aget v21, v13, v28
+
+    aget v5, p6, v21
+
+    float-to-double v5, v5
+
+    mul-double/2addr v3, v5
+
+    .line 835
+    if-eqz p5, :cond_d
+
+    .line 836
+    aget v5, v13, v28
+
+    .line 837
+    if-nez v14, :cond_8
+
+    const/4 v6, 0x1
+
+    goto :goto_8
+
+    :cond_8
+    move/from16 v6, v16
+
+    :goto_8
+    move-wide/from16 v21, v3
+
+    const/4 v4, 0x2
+
+    move/from16 v3, p3
+
+    if-lt v3, v4, :cond_9
+
+    const/4 v4, 0x1
+
+    goto :goto_9
+
+    :cond_9
+    move/from16 v4, v16
+
+    :goto_9
+    xor-int/2addr v4, v6
+
+    .line 838
+    if-nez v5, :cond_a
+
+    move/from16 v4, v16
+
+    goto :goto_a
+
+    :cond_a
+    const/4 v6, 0x2
+
+    if-ne v5, v6, :cond_b
+
+    move/from16 v4, v17
+
+    goto :goto_a
+
+    :cond_b
+    if-eqz v4, :cond_c
+
+    const/4 v4, 0x1
+
+    goto :goto_a
+
+    :cond_c
+    const/4 v4, 0x2
+
+    .line 839
+    :goto_a
+    add-int/lit8 v5, v7, -0x1
+
+    mul-int v5, v5, v29
+
+    int-to-float v5, v5
+
+    add-int/lit8 v6, v1, -0x1
+
+    const/4 v3, 0x1
+
+    invoke-static {v3, v6}, Ljava/lang/Math;->max(II)I
+
+    move-result v6
+
+    int-to-float v3, v6
+
+    div-float/2addr v5, v3
+
+    .line 840
+    add-int/lit8 v3, v7, -0x2
+
+    float-to-int v6, v5
+
+    invoke-static {v3, v6}, Ljava/lang/Math;->min(II)I
+
+    move-result v3
+
+    .line 841
+    int-to-float v6, v3
+
+    sub-float/2addr v5, v6
+
+    .line 842
+    mul-int v6, v27, v7
+
+    add-int/2addr v6, v3
+
+    const/16 v23, 0x2
+
+    shl-int/lit8 v3, v6, 0x2
+
+    add-int/2addr v3, v4
+
+    .line 843
+    add-int/lit8 v4, v3, 0x4
+
+    .line 844
+    shl-int/lit8 v6, v7, 0x2
+
+    add-int/2addr v6, v3
+
+    .line 845
+    add-int/lit8 v28, v6, 0x4
+
+    .line 846
+    aget v33, p10, v3
+
+    aget v4, p10, v4
+
+    aget v3, p10, v3
+
+    sub-float/2addr v4, v3
+
+    mul-float/2addr v4, v5
+
+    add-float v33, v33, v4
+
+    .line 847
+    aget v3, p10, v6
+
+    aget v4, p10, v28
+
+    aget v6, p10, v6
+
+    sub-float/2addr v4, v6
+
+    mul-float/2addr v4, v5
+
+    add-float/2addr v3, v4
+
+    .line 848
+    sub-float v3, v3, v33
+
+    mul-float/2addr v3, v11
+
+    add-float v3, v33, v3
+
+    .line 849
+    invoke-static {v3}, Ljava/lang/Float;->isFinite(F)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_e
+
+    cmpl-float v4, v3, v26
+
+    if-lez v4, :cond_e
+
+    .line 850
+    const/high16 v4, 0x41000000    # 8.0f
+
+    invoke-static {v4, v3}, Ljava/lang/Math;->min(FF)F
+
+    move-result v3
+
+    const v4, 0x3f4ccccd    # 0.8f
+
+    invoke-static {v4, v3}, Ljava/lang/Math;->max(FF)F
+
+    move-result v3
+
+    float-to-double v3, v3
+
+    mul-double v3, v3, v21
+
+    goto :goto_b
+
+    .line 835
+    :cond_d
+    move-wide/from16 v21, v3
+
+    .line 853
+    :cond_e
+    move-wide/from16 v3, v21
+
+    :goto_b
+    double-to-float v3, v3
+
+    aput v3, v0, v12
+
+    .line 831
+    add-int/lit8 v3, v29, 0x1
+
+    add-int/lit8 v12, v12, 0x1
+
+    move-object/from16 v5, p6
+
+    move-object/from16 v6, p10
+
+    move/from16 v4, v30
+
+    const-wide/high16 v18, 0x3ff0000000000000L    # 1.0
+
+    const-wide/16 v21, 0x0
+
+    goto/16 :goto_7
+
+    .line 826
+    :cond_f
+    move/from16 v30, v4
+
+    add-int/lit8 v4, v30, 0x1
+
+    move/from16 v3, p5
+
+    move-object/from16 v5, p6
+
+    move-object/from16 v6, p10
+
+    move/from16 v11, v26
+
+    const/4 v12, 0x1
+
+    const-wide/high16 v18, 0x3ff0000000000000L    # 1.0
+
+    const-wide/16 v21, 0x0
+
+    goto/16 :goto_3
+
+    .line 856
+    :cond_10
+    move/from16 v26, v11
+
+    const/4 v8, 0x6
+
+    if-lt v1, v8, :cond_11
+
+    if-lt v2, v8, :cond_11
+
+    .line 857
+    invoke-static {v0, v1, v2}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->clampBayerHotPixels([FII)V
+
+    .line 860
+    :cond_11
+    invoke-static/range {p7 .. p8}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->sensorCcmToProPhoto([FZ)[F
+
+    move-result-object v3
+
+    .line 861
+    const/16 v4, 0x9
+
+    new-array v5, v4, [D
+
+    .line 862
+    move/from16 v6, v16
+
+    :goto_c
+    if-ge v6, v4, :cond_12
+
+    aget v7, v3, v6
+
+    float-to-double v11, v7
+
+    aput-wide v11, v5, v6
+
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_c
+
+    .line 863
+    :cond_12
+    if-eqz p8, :cond_13
+
+    sget-object v3, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->PROPHOTO_TO_DISPLAY_P3_D65:[D
+
+    goto :goto_d
+
+    :cond_13
+    sget-object v3, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->PROPHOTO_TO_SRGB_D65:[D
+
+    :goto_d
+    move-object v11, v3
+
+    .line 865
+    move-object v4, v5
+
+    new-array v5, v10, [F
+
+    .line 866
+    new-array v6, v10, [F
+
+    .line 867
+    new-array v7, v10, [F
+
+    .line 868
+    move-object v3, v13
+
+    const-wide/high16 v12, 0x3ff0000000000000L    # 1.0
+
+    const-wide/16 v14, 0x0
+
+    invoke-static/range {v0 .. v7}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->demosaicMalvar([FII[I[D[F[F[F)V
+
+    .line 870
+    const/16 v0, 0x96
+
+    move/from16 v3, p13
+
+    if-le v3, v0, :cond_14
+
+    move/from16 v0, v20
+
+    if-lt v1, v0, :cond_14
+
+    if-lt v2, v0, :cond_14
+
+    .line 871
+    move/from16 p6, v1
+
+    move/from16 p7, v2
+
+    move/from16 p8, v3
+
+    move-object/from16 p3, v5
+
+    move-object/from16 p4, v6
+
+    move-object/from16 p5, v7
+
+    invoke-static/range {p3 .. p8}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->smoothChromaByIso([F[F[FIII)V
+
+    .line 873
+    :cond_14
+    if-lt v1, v8, :cond_15
+
+    if-lt v2, v8, :cond_15
+
+    .line 874
+    invoke-static {v5, v6, v7, v1, v2}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->suppressDemosaicFringes([F[F[FII)V
+
+    .line 877
+    :cond_15
+    new-array v0, v10, [I
+
+    .line 878
+    cmpl-float v3, p9, v26
+
+    if-lez v3, :cond_16
+
+    new-array v4, v10, [F
+
+    goto :goto_e
+
+    :cond_16
+    const/4 v4, 0x0
+
+    .line 879
+    :goto_e
+    if-lez v3, :cond_17
+
+    move/from16 p3, v8
+
+    new-array v8, v10, [F
+
+    goto :goto_f
+
+    :cond_17
+    move/from16 p3, v8
+
+    const/4 v8, 0x0
+
+    .line 880
+    :goto_f
+    if-lez v3, :cond_18
+
+    new-array v12, v10, [F
+
+    goto :goto_10
+
+    :cond_18
+    const/4 v12, 0x0
+
+    .line 881
+    :goto_10
+    if-lez v3, :cond_19
+
+    new-array v3, v10, [F
+
+    goto :goto_11
+
+    :cond_19
+    const/4 v3, 0x0
+
+    .line 882
+    :goto_11
+    if-eqz v9, :cond_1a
+
+    array-length v13, v9
+
+    if-lt v13, v10, :cond_1a
+
+    const/4 v13, 0x1
+
+    goto :goto_12
+
+    :cond_1a
+    move/from16 v13, v16
+
+    .line 884
+    :goto_12
+    move/from16 v14, v16
+
+    :goto_13
+    if-ge v14, v10, :cond_20
+
+    .line 885
+    aget v15, v5, v14
+
+    move-object/from16 v24, v0
+
+    float-to-double v0, v15
+
+    move-object/from16 p0, v3
+
+    const-wide/16 v2, 0x0
+
+    invoke-static {v2, v3, v0, v1}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v0
+
+    .line 886
+    aget v15, v6, v14
+
+    move-object/from16 p4, v4
+
+    move-object/from16 v26, v5
+
+    float-to-double v4, v15
+
+    invoke-static {v2, v3, v4, v5}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v4
+
+    .line 887
+    aget v15, v7, v14
+
+    move-object/from16 v27, v6
+
+    move-object/from16 p5, v7
+
+    float-to-double v6, v15
+
+    invoke-static {v2, v3, v6, v7}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v6
+
+    .line 888
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v2
+
+    invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v2
+
+    .line 889
+    if-eqz v13, :cond_1b
+
+    .line 890
+    double-to-float v15, v2
+
+    aput v15, v9, v14
+
+    .line 892
+    :cond_1b
+    const-wide v28, 0x3feae147ae147ae1L    # 0.84
+
+    cmpl-double v15, v2, v28
+
+    if-lez v15, :cond_1c
+
+    .line 893
+    sub-double v30, v2, v28
+
+    .line 894
+    const-wide v32, 0x3fc47ae147ae147bL    # 0.16
+
+    add-double v34, v30, v32
+
+    div-double v30, v30, v34
+
+    mul-double v30, v30, v32
+
+    add-double v30, v30, v28
+
+    div-double v30, v30, v2
+
+    .line 895
+    mul-double v0, v0, v30
+
+    .line 896
+    mul-double v4, v4, v30
+
+    .line 897
+    mul-double v6, v6, v30
+
+    .line 899
+    :cond_1c
+    aget-wide v2, v11, v16
+
+    mul-double/2addr v2, v0
+
+    const/16 v25, 0x1
+
+    aget-wide v28, v11, v25
+
+    mul-double v28, v28, v4
+
+    add-double v2, v2, v28
+
+    const/16 v23, 0x2
+
+    aget-wide v28, v11, v23
+
+    mul-double v28, v28, v6
+
+    add-double v2, v2, v28
+
+    .line 900
+    aget-wide v28, v11, v17
+
+    mul-double v28, v28, v0
+
+    const/16 v20, 0x4
+
+    aget-wide v30, v11, v20
+
+    mul-double v30, v30, v4
+
+    add-double v28, v28, v30
+
+    const/4 v15, 0x5
+
+    aget-wide v30, v11, v15
+
+    mul-double v30, v30, v6
+
+    move-wide/from16 p6, v0
+
+    add-double v0, v28, v30
+
+    .line 901
+    aget-wide v28, v11, p3
+
+    mul-double v28, v28, p6
+
+    const/4 v15, 0x7
+
+    aget-wide v30, v11, v15
+
+    mul-double v30, v30, v4
+
+    add-double v28, v28, v30
+
+    const/16 v4, 0x8
+
+    aget-wide v4, v11, v4
+
+    mul-double/2addr v4, v6
+
+    add-double v4, v28, v4
+
+    .line 902
+    const-wide v6, 0x3fcd4ee392e1ef74L    # 0.22897
+
+    mul-double/2addr v6, v2
+
+    const-wide v28, 0x3fe622bbecaab8a6L    # 0.69174
+
+    mul-double v28, v28, v0
+
+    add-double v6, v6, v28
+
+    const-wide v28, 0x3fb44c5974e65beaL    # 0.07929
+
+    mul-double v28, v28, v4
+
+    add-double v6, v6, v28
+
+    move-object/from16 p6, v8
+
+    const-wide/16 v8, 0x0
+
+    invoke-static {v8, v9, v6, v7}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v6
+
+    .line 903
+    move-wide/from16 v21, v8
+
+    invoke-static {v0, v1, v4, v5}, Ljava/lang/Math;->min(DD)D
+
+    move-result-wide v8
+
+    invoke-static {v2, v3, v8, v9}, Ljava/lang/Math;->min(DD)D
+
+    move-result-wide v8
+
+    .line 904
+    cmpg-double v15, v8, v21
+
+    if-gez v15, :cond_1d
+
+    const-wide v28, 0x3ee4f8b588e368f1L    # 1.0E-5
+
+    cmpl-double v15, v6, v28
+
+    if-lez v15, :cond_1d
+
+    .line 905
+    sub-double v8, v6, v8
+
+    div-double v8, v6, v8
+
+    move-wide/from16 p7, v0
+
+    const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
+
+    invoke-static {v0, v1, v8, v9}, Ljava/lang/Math;->min(DD)D
+
+    move-result-wide v8
+
+    move-wide/from16 v0, v21
+
+    invoke-static {v0, v1, v8, v9}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v8
+
+    .line 906
+    sub-double/2addr v2, v6
+
+    mul-double/2addr v2, v8
+
+    add-double/2addr v2, v6
+
+    .line 907
+    sub-double v21, p7, v6
+
+    mul-double v21, v21, v8
+
+    add-double v21, v6, v21
+
+    .line 908
+    sub-double/2addr v4, v6
+
+    mul-double/2addr v4, v8
+
+    add-double/2addr v4, v6
+
+    move-wide v6, v4
+
+    move-wide v4, v2
+
+    move-wide/from16 v2, v21
+
+    goto :goto_14
+
+    .line 904
+    :cond_1d
+    move-wide/from16 p7, v0
+
+    move-wide/from16 v0, v21
+
+    .line 910
+    move-wide v6, v4
+
+    move-wide v4, v2
+
+    move-wide/from16 v2, p7
+
+    :goto_14
+    invoke-static {v2, v3, v6, v7}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v8
+
+    invoke-static {v4, v5, v8, v9}, Ljava/lang/Math;->max(DD)D
+
+    move-result-wide v8
+
+    .line 911
+    const-wide/high16 v18, 0x3ff0000000000000L    # 1.0
+
+    cmpl-double v15, v8, v18
+
+    if-lez v15, :cond_1e
+
+    .line 912
+    div-double/2addr v4, v8
+
+    .line 913
+    div-double/2addr v2, v8
+
+    .line 914
+    div-double/2addr v6, v8
+
+    .line 916
+    :cond_1e
+    invoke-static {v4, v5}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->encode(D)F
+
+    move-result v4
+
+    .line 917
+    invoke-static {v2, v3}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->encode(D)F
+
+    move-result v2
+
+    .line 918
+    invoke-static {v6, v7}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->encode(D)F
+
+    move-result v3
+
+    .line 919
+    if-nez p0, :cond_1f
+
+    .line 920
+    invoke-static {v4, v2, v3}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->pack(FFF)I
+
+    move-result v2
+
+    aput v2, v24, v14
+
+    goto :goto_15
+
+    .line 922
+    :cond_1f
+    aput v4, p4, v14
+
+    .line 923
+    aput v2, p6, v14
+
+    .line 924
+    aput v3, v12, v14
+
+    .line 925
+    const v5, 0x3e59b3d0    # 0.2126f
+
+    mul-float/2addr v4, v5
+
+    const v5, 0x3f371759    # 0.7152f
+
+    mul-float/2addr v2, v5
+
+    add-float/2addr v4, v2
+
+    const v2, 0x3d93dd98    # 0.0722f
+
+    mul-float/2addr v3, v2
+
+    add-float/2addr v4, v3
+
+    aput v4, p0, v14
+
+    .line 884
+    :goto_15
+    add-int/lit8 v14, v14, 0x1
+
+    move-object/from16 v3, p0
+
+    move/from16 v1, p1
+
+    move/from16 v2, p2
+
+    move-object/from16 v4, p4
+
+    move-object/from16 v7, p5
+
+    move-object/from16 v8, p6
+
+    move-object/from16 v9, p14
+
+    move-object/from16 v0, v24
+
+    move-object/from16 v5, v26
+
+    move-object/from16 v6, v27
+
+    goto/16 :goto_13
+
+    .line 928
+    :cond_20
+    move-object/from16 v24, v0
+
+    move-object/from16 p0, v3
+
+    move-object/from16 p4, v4
+
+    move-object/from16 p6, v8
+
+    if-eqz p0, :cond_21
+
+    .line 929
+    move-object/from16 v6, p0
+
+    move/from16 v1, p1
+
+    move/from16 v2, p2
+
+    move-object/from16 v3, p4
+
+    move-object/from16 v4, p6
+
+    move/from16 v7, p9
+
+    move/from16 v8, p13
+
+    move-object v5, v12
+
+    move-object/from16 v0, v24
+
+    invoke-static/range {v0 .. v8}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->sharpenHeadroomDamped([III[F[F[F[FFI)V
+
+    .line 931
+    :cond_21
+    return-object v24
+
+    .line 806
+    :cond_22
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    const-string v1, "Invalid Bayer image or calibration"
+
+    invoke-direct {v0, v1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public static sensorCcmToProPhoto([FZ)[F
+    .locals 13
+
+    .line 776
+    invoke-static {p0}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->normalizedMatrix([F)[D
+
+    move-result-object p0
+
+    .line 777
+    if-eqz p1, :cond_0
+
+    sget-object p1, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->OUTPUT_P3_TO_PROPHOTO_D65:[D
+
+    goto :goto_0
+
+    :cond_0
+    sget-object p1, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->OUTPUT_SRGB_TO_PROPHOTO_D65:[D
+
+    .line 778
+    :goto_0
+    const/16 v0, 0x9
+
+    new-array v0, v0, [F
+
+    .line 779
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_1
+    const/4 v3, 0x3
+
+    if-ge v2, v3, :cond_2
+
+    .line 780
+    move v4, v1
+
+    :goto_2
+    if-ge v4, v3, :cond_1
+
+    .line 781
+    mul-int/lit8 v5, v2, 0x3
+
+    add-int v6, v5, v4
+
+    aget-wide v7, p1, v5
+
+    aget-wide v9, p0, v4
+
+    mul-double/2addr v7, v9
+
+    add-int/lit8 v9, v5, 0x1
+
+    aget-wide v9, p1, v9
+
+    add-int/lit8 v11, v4, 0x3
+
+    aget-wide v11, p0, v11
+
+    mul-double/2addr v9, v11
+
+    add-double/2addr v7, v9
+
+    add-int/lit8 v5, v5, 0x2
+
+    aget-wide v9, p1, v5
+
+    add-int/lit8 v5, v4, 0x6
+
+    aget-wide v11, p0, v5
+
+    mul-double/2addr v9, v11
+
+    add-double/2addr v7, v9
+
+    double-to-float v5, v7
+
+    aput v5, v0, v6
+
+    .line 780
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_2
+
+    .line 779
+    :cond_1
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_1
+
+    .line 786
+    :cond_2
+    return-object v0
 .end method
 
 .method private static sharpen([III[F[F[F[FF)V

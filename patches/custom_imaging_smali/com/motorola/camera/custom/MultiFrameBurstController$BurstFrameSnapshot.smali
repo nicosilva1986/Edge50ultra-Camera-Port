@@ -42,42 +42,42 @@
 .method constructor <init>(JJIFFFIIILjava/lang/String;[B)V
     .locals 0
 
-    .line 310
+    .line 344
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 311
+    .line 345
     iput-wide p1, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->timestampNs:J
 
-    .line 312
+    .line 346
     iput-wide p3, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->exposureNs:J
 
-    .line 313
+    .line 347
     iput p5, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->iso:I
 
-    .line 314
+    .line 348
     iput p6, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->focalLengthPx:F
 
-    .line 315
+    .line 349
     iput p7, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->gyroExcursionRad:F
 
-    .line 316
+    .line 350
     iput p8, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->focusDistance:F
 
-    .line 317
+    .line 351
     iput p9, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->afState:I
 
-    .line 318
+    .line 352
     iput p10, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->lensState:I
 
-    .line 319
+    .line 353
     iput p11, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->sessionGeneration:I
 
-    .line 320
+    .line 354
     iput-object p12, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->cameraId:Ljava/lang/String;
 
-    .line 321
+    .line 355
     iput-object p13, p0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->raw:[B
 
-    .line 322
+    .line 356
     return-void
 .end method

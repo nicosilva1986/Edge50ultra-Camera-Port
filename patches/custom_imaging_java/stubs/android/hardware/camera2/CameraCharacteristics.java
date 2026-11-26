@@ -19,6 +19,7 @@ public class CameraCharacteristics {
     public static final Key<Integer> SENSOR_REFERENCE_ILLUMINANT1 = new Key<>();
     public static final Key<Byte> SENSOR_REFERENCE_ILLUMINANT2 = new Key<>();
     public static final Key<android.util.Range<Integer>[]> CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES = new Key<>();
+    public static final Key<int[]> CONTROL_AE_AVAILABLE_ANTIBANDING_MODES = new Key<>();
     public static final Key<int[]> LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION = new Key<>();
     public static final Key<float[]> LENS_INFO_AVAILABLE_FOCAL_LENGTHS = new Key<>();
     public static final Key<android.util.SizeF> SENSOR_INFO_PHYSICAL_SIZE = new Key<>();

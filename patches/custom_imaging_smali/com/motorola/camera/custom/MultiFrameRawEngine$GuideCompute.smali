@@ -51,17 +51,17 @@
 .method private constructor <init>()V
     .locals 2
 
-    .line 706
+    .line 740
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 717
+    .line 751
     const/4 v0, 0x2
 
     new-array v0, v0, [I
 
     iput-object v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->buffers:[I
 
-    .line 718
+    .line 752
     const/high16 v0, 0x10000
 
     invoke-static {v0}, Ljava/nio/ByteBuffer;->allocateDirect(I)Ljava/nio/ByteBuffer;
@@ -84,10 +84,10 @@
 .method static open()Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;
     .locals 3
 
-    .line 723
+    .line 757
     nop
 
-    .line 725
+    .line 759
     const/4 v0, 0x0
 
     :try_start_0
@@ -111,7 +111,7 @@
 
     goto :goto_0
 
-    .line 727
+    .line 761
     :cond_0
     new-instance v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;
 
@@ -120,7 +120,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_1
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_0} :catch_1
 
-    .line 728
+    .line 762
     :try_start_1
     invoke-virtual {v1}, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->init()Z
 
@@ -133,34 +133,34 @@
 
     return-object v1
 
-    .line 731
+    .line 765
     :cond_1
     goto :goto_1
 
-    .line 729
+    .line 763
     :catch_0
     move-exception v2
 
     goto :goto_1
 
-    .line 726
+    .line 760
     :cond_2
     :goto_0
     return-object v0
 
-    .line 729
+    .line 763
     :catch_1
     move-exception v1
 
     move-object v1, v0
 
-    .line 732
+    .line 766
     :goto_1
     if-eqz v1, :cond_3
 
     invoke-virtual {v1}, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->close()V
 
-    .line 733
+    .line 767
     :cond_3
     return-object v0
 .end method
@@ -170,7 +170,7 @@
 .method public close()V
     .locals 3
 
-    .line 802
+    .line 836
     :try_start_0
     iget v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->program:I
 
@@ -184,7 +184,7 @@
 
     invoke-static {v0}, Landroid/opengl/GLES31;->glDeleteProgram(I)V
 
-    .line 803
+    .line 837
     :cond_0
     iget v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->shader:I
 
@@ -194,7 +194,7 @@
 
     invoke-static {v0}, Landroid/opengl/GLES31;->glDeleteShader(I)V
 
-    .line 804
+    .line 838
     :cond_1
     iget-object v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->buffers:[I
 
@@ -222,7 +222,7 @@
 
     goto :goto_0
 
-    .line 805
+    .line 839
     :catch_0
     move-exception v0
 
@@ -230,14 +230,14 @@
     :goto_0
     nop
 
-    .line 806
+    .line 840
     return-void
 .end method
 
 .method fill(Lcom/motorola/camera/custom/MultiFrameRawEngine$Frame;[F)Z
     .locals 11
 
-    .line 763
+    .line 797
     iget-boolean v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->available:Z
 
     const/4 v1, 0x0
@@ -246,11 +246,11 @@
 
     return v1
 
-    .line 764
+    .line 798
     :cond_0
     iput-boolean v1, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->available:Z
 
-    .line 766
+    .line 800
     :try_start_0
     iget v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->black:I
 
@@ -260,14 +260,14 @@
 
     invoke-static {v0, v3, v2, v1}, Landroid/opengl/GLES31;->glUniform4fv(II[FI)V
 
-    .line 767
+    .line 801
     iget v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->inverse:I
 
     iget-object v2, p1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Frame;->inv:[F
 
     invoke-static {v0, v3, v2, v1}, Landroid/opengl/GLES31;->glUniform4fv(II[FI)V
 
-    .line 768
+    .line 802
     move v0, v1
 
     :goto_0
@@ -275,7 +275,7 @@
 
     if-ge v0, v2, :cond_6
 
-    .line 769
+    .line 803
     array-length v2, p2
 
     sub-int/2addr v2, v0
@@ -286,12 +286,12 @@
 
     move-result v2
 
-    .line 770
+    .line 804
     iget-object v4, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->staging:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->clear()Ljava/nio/ByteBuffer;
 
-    .line 771
+    .line 805
     move v4, v0
 
     :goto_1
@@ -299,7 +299,7 @@
 
     if-ge v4, v5, :cond_1
 
-    .line 772
+    .line 806
     iget v5, p1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Frame;->w:I
 
     div-int/lit8 v5, v5, 0x2
@@ -322,7 +322,7 @@
 
     add-int/2addr v5, v6
 
-    .line 773
+    .line 807
     iget-object v6, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->staging:Ljava/nio/ByteBuffer;
 
     iget-object v7, p1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Frame;->data:[S
@@ -345,7 +345,7 @@
 
     invoke-virtual {v6, v7}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
 
-    .line 774
+    .line 808
     iget-object v6, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->staging:Ljava/nio/ByteBuffer;
 
     iget-object v7, p1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Frame;->data:[S
@@ -374,18 +374,18 @@
 
     invoke-virtual {v6, v5}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
 
-    .line 771
+    .line 805
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_1
 
-    .line 776
+    .line 810
     :cond_1
     iget-object v4, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->staging:Ljava/nio/ByteBuffer;
 
     invoke-virtual {v4}, Ljava/nio/ByteBuffer;->flip()Ljava/nio/ByteBuffer;
 
-    .line 777
+    .line 811
     iget-object v4, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->buffers:[I
 
     aget v4, v4, v1
@@ -394,7 +394,7 @@
 
     invoke-static {v5, v4}, Landroid/opengl/GLES31;->glBindBuffer(II)V
 
-    .line 778
+    .line 812
     mul-int/lit8 v4, v2, 0x8
 
     iget-object v6, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->staging:Ljava/nio/ByteBuffer;
@@ -403,21 +403,21 @@
 
     invoke-static {v5, v4, v6, v7}, Landroid/opengl/GLES31;->glBufferData(IILjava/nio/Buffer;I)V
 
-    .line 779
+    .line 813
     iget-object v4, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->buffers:[I
 
     aget v4, v4, v1
 
     invoke-static {v5, v1, v4}, Landroid/opengl/GLES31;->glBindBufferBase(III)V
 
-    .line 780
+    .line 814
     iget-object v4, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->buffers:[I
 
     aget v4, v4, v3
 
     invoke-static {v5, v4}, Landroid/opengl/GLES31;->glBindBuffer(II)V
 
-    .line 781
+    .line 815
     mul-int/lit8 v4, v2, 0x4
 
     const/4 v6, 0x0
@@ -426,31 +426,31 @@
 
     invoke-static {v5, v4, v6, v7}, Landroid/opengl/GLES31;->glBufferData(IILjava/nio/Buffer;I)V
 
-    .line 782
+    .line 816
     iget-object v6, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->buffers:[I
 
     aget v6, v6, v3
 
     invoke-static {v5, v3, v6}, Landroid/opengl/GLES31;->glBindBufferBase(III)V
 
-    .line 783
+    .line 817
     iget v6, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->count:I
 
     invoke-static {v6, v2}, Landroid/opengl/GLES31;->glUniform1i(II)V
 
-    .line 784
+    .line 818
     add-int/lit8 v6, v2, 0x3f
 
     div-int/lit8 v6, v6, 0x40
 
     invoke-static {v6, v3, v3}, Landroid/opengl/GLES31;->glDispatchCompute(III)V
 
-    .line 785
+    .line 819
     const/16 v6, 0x200
 
     invoke-static {v6}, Landroid/opengl/GLES31;->glMemoryBarrier(I)V
 
-    .line 786
+    .line 820
     invoke-static {}, Landroid/opengl/GLES31;->glGetError()I
 
     move-result v6
@@ -459,7 +459,7 @@
 
     return v1
 
-    .line 787
+    .line 821
     :cond_2
     invoke-static {v5, v1, v4, v3}, Landroid/opengl/GLES31;->glMapBufferRange(IIII)Ljava/nio/Buffer;
 
@@ -468,12 +468,12 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
     .catch Ljava/lang/LinkageError; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 788
+    .line 822
     if-nez v4, :cond_3
 
     return v1
 
-    .line 791
+    .line 825
     :cond_3
     :try_start_1
     check-cast v4, Ljava/nio/ByteBuffer;
@@ -494,13 +494,13 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 792
+    .line 826
     :try_start_2
     invoke-static {v5}, Landroid/opengl/GLES31;->glUnmapBuffer(I)Z
 
     move-result v2
 
-    .line 793
+    .line 827
     if-eqz v2, :cond_5
 
     invoke-static {}, Landroid/opengl/GLES31;->glGetError()I
@@ -511,18 +511,18 @@
 
     goto :goto_2
 
-    .line 768
+    .line 802
     :cond_4
     add-int/lit16 v0, v0, 0x2000
 
     goto/16 :goto_0
 
-    .line 793
+    .line 827
     :cond_5
     :goto_2
     return v1
 
-    .line 792
+    .line 826
     :catchall_0
     move-exception p1
 
@@ -530,17 +530,17 @@
 
     throw p1
 
-    .line 795
+    .line 829
     :cond_6
     iput-boolean v3, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->available:Z
     :try_end_2
     .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_2} :catch_0
     .catch Ljava/lang/LinkageError; {:try_start_2 .. :try_end_2} :catch_0
 
-    .line 796
+    .line 830
     return v3
 
-    .line 797
+    .line 831
     :catch_0
     move-exception p1
 
@@ -550,14 +550,14 @@
 .method init()Z
     .locals 5
 
-    .line 737
+    .line 771
     const/16 v0, 0x1f02
 
     invoke-static {v0}, Landroid/opengl/GLES31;->glGetString(I)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 738
+    .line 772
     const/4 v1, 0x0
 
     if-eqz v0, :cond_5
@@ -580,7 +580,7 @@
 
     goto/16 :goto_1
 
-    .line 740
+    .line 774
     :cond_0
     const v0, 0x91b9
 
@@ -590,14 +590,14 @@
 
     iput v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->shader:I
 
-    .line 741
+    .line 775
     iget v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->shader:I
 
     if-nez v0, :cond_1
 
     return v1
 
-    .line 742
+    .line 776
     :cond_1
     iget v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->shader:I
 
@@ -605,31 +605,31 @@
 
     invoke-static {v0, v2}, Landroid/opengl/GLES31;->glShaderSource(ILjava/lang/String;)V
 
-    .line 743
+    .line 777
     iget v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->shader:I
 
     invoke-static {v0}, Landroid/opengl/GLES31;->glCompileShader(I)V
 
-    .line 744
+    .line 778
     const/4 v0, 0x1
 
     new-array v2, v0, [I
 
-    .line 745
+    .line 779
     iget v3, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->shader:I
 
     const v4, 0x8b81
 
     invoke-static {v3, v4, v2, v1}, Landroid/opengl/GLES31;->glGetShaderiv(II[II)V
 
-    .line 746
+    .line 780
     aget v3, v2, v1
 
     if-nez v3, :cond_2
 
     return v1
 
-    .line 747
+    .line 781
     :cond_2
     invoke-static {}, Landroid/opengl/GLES31;->glCreateProgram()I
 
@@ -637,33 +637,33 @@
 
     iput v3, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->program:I
 
-    .line 748
+    .line 782
     iget v3, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->program:I
 
     iget v4, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->shader:I
 
     invoke-static {v3, v4}, Landroid/opengl/GLES31;->glAttachShader(II)V
 
-    .line 749
+    .line 783
     iget v3, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->program:I
 
     invoke-static {v3}, Landroid/opengl/GLES31;->glLinkProgram(I)V
 
-    .line 750
+    .line 784
     iget v3, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->program:I
 
     const v4, 0x8b82
 
     invoke-static {v3, v4, v2, v1}, Landroid/opengl/GLES31;->glGetProgramiv(II[II)V
 
-    .line 751
+    .line 785
     aget v2, v2, v1
 
     if-nez v2, :cond_3
 
     return v1
 
-    .line 752
+    .line 786
     :cond_3
     iget v2, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->program:I
 
@@ -675,7 +675,7 @@
 
     iput v2, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->black:I
 
-    .line 753
+    .line 787
     iget v2, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->program:I
 
     const-string v3, "invRange"
@@ -686,7 +686,7 @@
 
     iput v2, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->inverse:I
 
-    .line 754
+    .line 788
     iget v2, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->program:I
 
     const-string v3, "count"
@@ -697,19 +697,19 @@
 
     iput v2, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->count:I
 
-    .line 755
+    .line 789
     const/4 v2, 0x2
 
     iget-object v3, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->buffers:[I
 
     invoke-static {v2, v3, v1}, Landroid/opengl/GLES31;->glGenBuffers(I[II)V
 
-    .line 756
+    .line 790
     iget v2, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->program:I
 
     invoke-static {v2}, Landroid/opengl/GLES31;->glUseProgram(I)V
 
-    .line 757
+    .line 791
     iget v2, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->black:I
 
     if-ltz v2, :cond_4
@@ -734,7 +734,7 @@
 
     if-eqz v2, :cond_4
 
-    .line 758
+    .line 792
     invoke-static {}, Landroid/opengl/GLES31;->glGetError()I
 
     move-result v2
@@ -751,12 +751,12 @@
     :goto_0
     iput-boolean v1, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->available:Z
 
-    .line 759
+    .line 793
     iget-boolean v0, p0, Lcom/motorola/camera/custom/MultiFrameRawEngine$GuideCompute;->available:Z
 
     return v0
 
-    .line 739
+    .line 773
     :cond_5
     :goto_1
     return v1

@@ -269,13 +269,14 @@ public final class MultiFrameRawEngine {
         boolean gpu = false;
         if (used > 1) {
             float[] ref = new float[(base.w/2)*(base.h/2)], other = new float[ref.length];
-            try (GuideCompute gl = allowGl ? GuideCompute.open() : null) {
-                gpu = guide(base,ref,gl);
+            boolean fullFrameGpu = allowGl && GpuRawPipeline.isCurrentContextComputeCapable();
+            try (GuideCompute gl = (allowGl && !fullFrameGpu) ? GuideCompute.open() : null) {
+                gpu = guide(base,ref,gl,fullFrameGpu);
                 if (sr || focus) registrationBand(ref,base.w/2);
                 if (focus) sharpness(frames[0],cols);
                 for (int i = 1; i < used; i++) {
                     Aligned f = frames[i];
-                    gpu |= guide(f.f,other,gl);
+                    gpu |= guide(f.f,other,gl,fullFrameGpu);
                     if (sr || focus) registrationBand(other,base.w/2);
                     register(ref,other,f,cols,mode);
                     if (focus) sharpness(f,cols);
@@ -290,6 +291,36 @@ public final class MultiFrameRawEngine {
         double headroom = 1;
         if (mode == MODE_RAW_AEB) for (int i = 1; i < used; i++) headroom = Math.max(headroom,frames[i].scale);
         float white = (float)Math.min(16_777_215, base.white*headroom);
+        if (allowGl && used > 1 && (mode == MODE_HDR_PLUS || mode == MODE_RAW_AEB)
+                && GpuRawPipeline.isCurrentContextComputeCapable()) {
+            short[][] fData = new short[used][];
+            float[][] fBlacks = new float[used][];
+            float[][] fInvs = new float[used][];
+            float[][] fNoiseA = new float[used][];
+            float[][] fNoiseB = new float[used][];
+            float[] fScales = new float[used];
+            float[] fVars = new float[used];
+            float[][] fDx = new float[used][];
+            float[][] fDy = new float[used][];
+            for (int i = 0; i < used; i++) {
+                Aligned a = frames[i];
+                fData[i] = a.f.data;
+                fBlacks[i] = a.f.black;
+                fInvs[i] = a.f.inv;
+                fNoiseA[i] = a.f.noiseScale;
+                fNoiseB[i] = a.f.noiseOffset;
+                fScales[i] = (float) a.scale;
+                fVars[i] = (float) a.noiseVariance;
+                fDx[i] = a.dx;
+                fDy[i] = a.dy;
+            }
+            int[] gpuFused = GpuRawPipeline.fuseFramesGpu(
+                    fData, used, base.w, base.h, cols, mode,
+                    fBlacks, fInvs, fNoiseA, fNoiseB, fScales, fVars, fDx, fDy, headroom, white);
+            if (gpuFused != null) {
+                return new Result(gpuFused, w, h, base, used, headroom, white, false, true);
+            }
+        }
         int[] out = new int[w*h], minimumDn = new int[4];
         for (int p = 0; p < 4; p++) minimumDn[p] = (int)Math.ceil(base.black[p]);
         int maximumDn = (int)Math.floor(white);
@@ -321,7 +352,10 @@ public final class MultiFrameRawEngine {
     }
 
     private static int edge(int n, int out, int in) { return (int)(((long)n*out + in/2)/in); }
-    private static boolean guide(Frame f, float[] dst, GuideCompute gl) {
+    private static boolean guide(Frame f, float[] dst, GuideCompute gl, boolean fullFrameGpu) {
+        if (fullFrameGpu && GpuRawPipeline.buildGuideFullFrame(f.data, f.w, f.h, f.black, f.inv, dst)) {
+            return true;
+        }
         if (gl != null && gl.fill(f,dst)) return true;
         int i = 0;
         for (int y = 0; y < f.h; y += 2) for (int x = 0; x+1 < f.w; x += 2)

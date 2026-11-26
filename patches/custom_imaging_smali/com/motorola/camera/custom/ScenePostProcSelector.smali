@@ -90,7 +90,7 @@
 .method private static hold()[I
     .locals 7
 
-    .line 342
+    .line 341
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -115,7 +115,7 @@
 .method private static holdExtended()[I
     .locals 13
 
-    .line 346
+    .line 345
     const/4 v11, -0x1
 
     const/4 v12, -0x1
@@ -529,7 +529,7 @@
 .method private static pack(IIIIIII)[I
     .locals 0
 
-    .line 351
+    .line 350
     filled-new-array/range {p0 .. p6}, [I
 
     move-result-object p0
@@ -540,7 +540,7 @@
 .method private static packExtended(IIIIIIIIIIIII)[I
     .locals 0
 
-    .line 358
+    .line 357
     filled-new-array/range {p0 .. p12}, [I
 
     move-result-object p0
@@ -902,7 +902,7 @@
 .end method
 
 .method private static resolveAuto(FFZ)[I
-    .locals 11
+    .locals 9
 
     .line 311
     invoke-static {p0}, Lcom/motorola/camera/custom/ScenePostProcSelector;->sanitizeZoom(F)F
@@ -977,41 +977,39 @@
 
     cmpg-float v0, p0, v0
 
-    const/4 v1, 0x0
-
-    const/4 v2, 0x1
-
-    const/high16 v3, 0x438c0000    # 280.0f
+    const/4 v1, 0x1
 
     if-gez v0, :cond_3
 
     .line 322
-    cmpg-float p0, p1, v3
+    const/high16 p0, 0x43340000    # 180.0f
 
-    if-gez p0, :cond_2
+    cmpg-float p0, p1, p0
 
-    move v5, v2
+    if-gtz p0, :cond_2
 
     goto :goto_0
 
     :cond_2
-    move v5, v1
+    const/4 v1, 0x0
+
+    :goto_0
+    move v4, v1
 
     .line 323
-    :goto_0
-    const/4 v8, 0x0
-
-    const/4 v9, 0x0
-
-    const/4 v3, 0x1
-
-    const/4 v4, 0x2
-
-    const/4 v6, 0x1
-
     const/4 v7, 0x0
 
-    invoke-static/range {v3 .. v9}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
+    const/4 v8, 0x0
+
+    const/4 v2, 0x1
+
+    const/4 v3, 0x2
+
+    const/4 v5, 0x1
+
+    const/4 v6, 0x0
+
+    invoke-static/range {v2 .. v8}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
 
     move-result-object p0
 
@@ -1023,28 +1021,30 @@
 
     cmpl-float p0, p0, v0
 
+    const/high16 v0, 0x438c0000    # 280.0f
+
     if-ltz p0, :cond_4
 
-    cmpg-float p0, p1, v3
+    cmpg-float p0, p1, v0
 
     if-gez p0, :cond_4
 
     .line 328
-    const/4 v9, 0x0
-
-    const/4 v10, 0x0
-
-    const/4 v4, 0x1
-
-    const/4 v5, 0x2
-
-    const/4 v6, 0x0
-
-    const/4 v7, 0x1
+    const/4 v7, 0x0
 
     const/4 v8, 0x0
 
-    invoke-static/range {v4 .. v10}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
+    const/4 v2, 0x1
+
+    const/4 v3, 0x2
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x1
+
+    const/4 v6, 0x0
+
+    invoke-static/range {v2 .. v8}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
 
     move-result-object p0
 
@@ -1052,7 +1052,7 @@
 
     .line 330
     :cond_4
-    cmpl-float p0, p1, v3
+    cmpl-float p0, p1, v0
 
     if-ltz p0, :cond_5
 
@@ -1060,21 +1060,21 @@
     nop
 
     .line 332
-    xor-int/lit8 v3, p2, 0x1
-
-    const/4 v8, 0x0
-
-    const/4 v9, 0x0
-
-    const/4 v4, 0x2
-
-    const/4 v5, 0x0
-
-    const/4 v6, 0x1
+    xor-int/lit8 v2, p2, 0x1
 
     const/4 v7, 0x0
 
-    invoke-static/range {v3 .. v9}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
+    const/4 v8, 0x0
+
+    const/4 v3, 0x2
+
+    const/4 v4, 0x0
+
+    const/4 v5, 0x1
+
+    const/4 v6, 0x0
+
+    invoke-static/range {v2 .. v8}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
 
     move-result-object p0
 
@@ -1082,57 +1082,46 @@
 
     .line 334
     :cond_5
-    const/high16 p0, 0x43110000    # 145.0f
-
-    cmpg-float p0, p1, p0
-
-    if-gtz p0, :cond_6
-
-    move v5, v2
-
-    goto :goto_1
-
-    :cond_6
-    move v5, v1
+    if-eqz p2, :cond_6
 
     .line 335
-    :goto_1
-    if-eqz p2, :cond_7
+    const/4 v5, 0x0
 
-    .line 336
-    const/4 v8, 0x0
+    const/4 v6, 0x0
 
-    const/4 v9, 0x0
+    const/4 v0, 0x2
 
-    const/4 v3, 0x2
+    const/4 v1, 0x2
 
-    const/4 v4, 0x2
+    const/4 v2, 0x0
 
-    const/4 v6, 0x1
+    const/4 v3, 0x1
 
-    const/4 v7, 0x0
+    const/4 v4, 0x0
 
-    invoke-static/range {v3 .. v9}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
+    invoke-static/range {v0 .. v6}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
 
     move-result-object p0
 
     return-object p0
 
-    .line 338
-    :cond_7
-    const/4 v8, 0x0
+    .line 337
+    :cond_6
+    const/4 v5, 0x0
 
-    const/4 v9, 0x0
+    const/4 v6, 0x0
+
+    const/4 v0, 0x1
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x0
 
     const/4 v3, 0x1
 
-    const/4 v4, 0x2
+    const/4 v4, 0x0
 
-    const/4 v6, 0x1
-
-    const/4 v7, 0x0
-
-    invoke-static/range {v3 .. v9}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
+    invoke-static/range {v0 .. v6}, Lcom/motorola/camera/custom/ScenePostProcSelector;->pack(IIIIIII)[I
 
     move-result-object p0
 

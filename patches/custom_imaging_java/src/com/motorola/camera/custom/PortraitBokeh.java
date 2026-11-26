@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package com.motorola.camera.custom;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
@@ -45,16 +46,26 @@ final class PortraitBokeh {
         int sw = Math.max(2, (int) (width * scale)), sh = Math.max(2, (int) (height * scale));
         byte[] depth = readDepth(frame, sw, sh);
         if (depth == null) return false;
-        return renderWithDepth(source, depth, sw, sh, focus(depth, sw, sh), style, 1.0f);
+        int[] smallPixels = extractScaledPixels(source, sw, sh);
+        if (smallPixels == null) return false;
+        int radius = Math.max(3, Math.min(8, Math.min(sw, sh) / 96));
+        depth = refineDepthWithFastGuidedFilter(smallPixels, depth, sw, sh, radius, 0.004f);
+        return renderWithDepth(source, smallPixels, depth, sw, sh, focus(depth, sw, sh), style, 1.0f);
+    }
+
+    static String renderSingleCam(Bitmap source, ImageCaptureRecord record,
+                                  TotalCaptureResult result, CameraCharacteristics chars,
+                                  boolean isFrontCamera, int style) {
+        return renderSingleCam(null, source, record, result, chars, isFrontCamera, style);
     }
 
     /**
      * Renders optical bokeh styles for single-camera Portrait mode (FRONT_MAIN and SINGLE_REAR_BOKEH).
-     * Prefers hardware/ArcSoft DEPTHMAP when present, falls back to STATISTICS_FACES head+torso mask,
-     * and finally a centered radial subject-focus depth map so every optical bokeh lens operates reliably.
-     * Returns the depth source tag ("hw", "face", or "radial") or null if rendering cannot run.
+     * Depth priority: hardware/ArcSoft DEPTHMAP -> optional TFLite GPU subject segmentation ->
+     * Guided-Filter-refined STATISTICS_FACES head+torso mask -> Guided-Filter radial focus map.
+     * Integrates rear ToF laser subject distance into physical blur radius scaling.
      */
-    static String renderSingleCam(Bitmap source, ImageCaptureRecord record,
+    static String renderSingleCam(Context context, Bitmap source, ImageCaptureRecord record,
                                   TotalCaptureResult result, CameraCharacteristics chars,
                                   boolean isFrontCamera, int style) {
         if (source == null || style <= 0) return null;
@@ -62,58 +73,217 @@ final class PortraitBokeh {
         if (width < 2 || height < 2) return null;
         double scale = Math.min(1, MAX_SIDE / (double) Math.max(width, height));
         int sw = Math.max(2, (int) (width * scale)), sh = Math.max(2, (int) (height * scale));
+        int[] smallPixels = extractScaledPixels(source, sw, sh);
+        if (smallPixels == null) return null;
 
+        int gfRadius = Math.max(4, Math.min(12, Math.min(sw, sh) / 64));
         byte[] depth = null;
         String depthSource = null;
         if (record != null && record.mMcfAuxData != null) {
             Object rawDepth = record.mMcfAuxData.get(McfAuxiliaryData.DEPTHMAP);
             if (rawDepth instanceof McfAuxFrameData) {
                 depth = readDepth((McfAuxFrameData) rawDepth, sw, sh);
-                if (depth != null) depthSource = "hw";
+                if (depth != null) {
+                    depth = refineDepthWithFastGuidedFilter(smallPixels, depth, sw, sh, Math.max(3, gfRadius / 2), 0.004f);
+                    depthSource = "hw";
+                }
+            }
+        }
+        if (depth == null && context != null) {
+            byte[] matte = SubjectMaskSegmenter.segmentSubjectMatte(context, smallPixels, sw, sh);
+            if (matte != null) {
+                byte[] refinedMatte = refineDepthWithFastGuidedFilter(smallPixels, matte, sw, sh, gfRadius, 0.003f);
+                depth = matteToDepth(refinedMatte);
+                depthSource = SubjectMaskSegmenter.usedGpuDelegate() ? "tfliteGpu" : "tflite";
             }
         }
         if (depth == null) {
-            depth = buildFaceDepthMap(result, chars, sw, sh, isFrontCamera);
-            if (depth != null) depthSource = "face";
+            byte[] rawFace = buildFaceDepthMap(result, chars, sw, sh, isFrontCamera);
+            if (rawFace != null) {
+                depth = refineDepthWithFastGuidedFilter(smallPixels, rawFace, sw, sh, gfRadius, 0.0035f);
+                depthSource = "face+gf";
+            }
         }
         if (depth == null) {
-            depth = buildRadialDepthMap(sw, sh);
-            depthSource = "radial";
+            byte[] rawRadial = buildRadialDepthMap(sw, sh);
+            depth = refineDepthWithFastGuidedFilter(smallPixels, rawRadial, sw, sh, gfRadius, 0.004f);
+            depthSource = "radial+gf";
         }
         int focus = "hw".equals(depthSource) ? focus(depth, sw, sh) : SUBJECT_DEPTH;
-        float radiusScale = computeRadiusScale(result);
-        return renderWithDepth(source, depth, sw, sh, focus, style, radiusScale) ? depthSource : null;
+        float radiusScale = computeRadiusScale(result, isFrontCamera);
+        return renderWithDepth(source, smallPixels, depth, sw, sh, focus, style, radiusScale) ? depthSource : null;
     }
 
-    private static float computeRadiusScale(TotalCaptureResult result) {
-        if (result == null) return 1.0f;
+    private static byte[] matteToDepth(byte[] matte) {
+        byte[] depth = new byte[matte.length];
+        for (int i = 0; i < matte.length; i++) {
+            int m = matte[i] & 255;
+            int d = BG_DEPTH + ((m * (SUBJECT_DEPTH - BG_DEPTH) + 127) / 255);
+            depth[i] = (byte) Math.max(0, Math.min(255, d));
+        }
+        return depth;
+    }
+
+    /**
+     * O(N) edge-preserving Fast Guided Filter (He, Sun & Tang) snapping coarse depth/mask edges
+     * onto real hair, jaw, and shoulder luminance boundaries so bokeh borders stay halo-free.
+     */
+    static byte[] refineDepthWithFastGuidedFilter(int[] guideArgb, byte[] rawDepth, int w, int h,
+                                                  int radius, float eps) {
+        int n = w * h;
+        if (guideArgb == null || rawDepth == null || w < 4 || h < 4
+                || guideArgb.length < n || rawDepth.length < n) {
+            return rawDepth;
+        }
+        int r = Math.max(1, Math.min(radius, Math.min(w, h) / 4));
+        float safeEps = Math.max(1e-5f, eps);
+
+        float[] guide = new float[n];
+        float[] p = new float[n];
+        float[] ip = new float[n];
+        float[] ii = new float[n];
+        for (int i = 0; i < n; i++) {
+            int px = guideArgb[i];
+            float y = (0.2126f * ((px >>> 16) & 255)
+                    + 0.7152f * ((px >>> 8) & 255)
+                    + 0.0722f * (px & 255)) * (1f / 255f);
+            float pv = (rawDepth[i] & 255) * (1f / 255f);
+            guide[i] = y;
+            p[i] = pv;
+            ip[i] = y * pv;
+            ii[i] = y * y;
+        }
+
+        float[] scratch = new float[n];
+        float[] meanI = new float[n];
+        float[] meanP = new float[n];
+        float[] meanIP = new float[n];
+        float[] meanII = new float[n];
+        boxFilter(guide, meanI, scratch, w, h, r);
+        boxFilter(p, meanP, scratch, w, h, r);
+        boxFilter(ip, meanIP, scratch, w, h, r);
+        boxFilter(ii, meanII, scratch, w, h, r);
+
+        float[] a = ip;  // reuse buffers to limit heap pressure
+        float[] b = ii;
+        for (int i = 0; i < n; i++) {
+            float cov = meanIP[i] - meanI[i] * meanP[i];
+            float var = Math.max(0f, meanII[i] - meanI[i] * meanI[i]);
+            float ai = cov / (var + safeEps);
+            a[i] = ai;
+            b[i] = meanP[i] - ai * meanI[i];
+        }
+
+        float[] meanA = meanIP;
+        float[] meanB = meanII;
+        boxFilter(a, meanA, scratch, w, h, r);
+        boxFilter(b, meanB, scratch, w, h, r);
+
+        byte[] out = new byte[n];
+        for (int i = 0; i < n; i++) {
+            float q = meanA[i] * guide[i] + meanB[i];
+            int v = Math.round(Math.max(0f, Math.min(1f, q)) * 255f);
+            out[i] = (byte) v;
+        }
+        return out;
+    }
+
+    private static void boxFilter(float[] src, float[] dst, float[] tmp, int w, int h, int r) {
+        // Horizontal pass
+        for (int y = 0; y < h; y++) {
+            int row = y * w;
+            float sum = 0f;
+            int win = 0;
+            int initEnd = Math.min(w - 1, r);
+            for (int x = 0; x <= initEnd; x++) {
+                sum += src[row + x];
+                win++;
+            }
+            for (int x = 0; x < w; x++) {
+                tmp[row + x] = sum / win;
+                int addX = x + r + 1;
+                if (addX < w) {
+                    sum += src[row + addX];
+                    win++;
+                }
+                int remX = x - r;
+                if (remX >= 0) {
+                    sum -= src[row + remX];
+                    win--;
+                }
+            }
+        }
+        // Vertical pass
+        for (int x = 0; x < w; x++) {
+            float sum = 0f;
+            int win = 0;
+            int initEnd = Math.min(h - 1, r);
+            for (int y = 0; y <= initEnd; y++) {
+                sum += tmp[y * w + x];
+                win++;
+            }
+            for (int y = 0; y < h; y++) {
+                dst[y * w + x] = sum / win;
+                int addY = y + r + 1;
+                if (addY < h) {
+                    sum += tmp[addY * w + x];
+                    win++;
+                }
+                int remY = y - r;
+                if (remY >= 0) {
+                    sum -= tmp[remY * w + x];
+                    win--;
+                }
+            }
+        }
+    }
+
+    static float computeTofRadiusFactor(Float tofDistanceMm) {
+        if (tofDistanceMm == null || !Float.isFinite(tofDistanceMm.floatValue())) return 1.0f;
+        float mm = tofDistanceMm.floatValue();
+        if (mm < 120f || mm > 4500f) return 1.0f;
+        return Math.max(0.78f, Math.min(1.32f, 1200f / mm));
+    }
+
+    private static float computeRadiusScale(TotalCaptureResult result, boolean isFrontCamera) {
         float scale = 1.0f;
-        try {
-            Float fl = result.get(CaptureResult.LENS_FOCAL_LENGTH);
-            if (fl != null && Float.isFinite(fl) && fl > 0.5f) {
-                float flFactor = Math.max(0.75f, Math.min(1.35f, fl / 6.9f));
-                scale *= flFactor;
-            }
-            Float ap = result.get(CaptureResult.LENS_APERTURE);
-            if (ap != null && Float.isFinite(ap) && ap > 0.5f) {
-                float apFactor = Math.max(0.75f, Math.min(1.20f, 1.6f / ap));
-                scale *= apFactor;
-            }
-        } catch (Throwable ignored) {}
+        if (result != null) {
+            try {
+                Float fl = result.get(CaptureResult.LENS_FOCAL_LENGTH);
+                if (fl != null && Float.isFinite(fl) && fl > 0.5f) {
+                    float flFactor = Math.max(0.75f, Math.min(1.35f, fl / 6.9f));
+                    scale *= flFactor;
+                }
+                Float ap = result.get(CaptureResult.LENS_APERTURE);
+                if (ap != null && Float.isFinite(ap) && ap > 0.5f) {
+                    float apFactor = Math.max(0.75f, Math.min(1.20f, 1.6f / ap));
+                    scale *= apFactor;
+                }
+            } catch (Throwable ignored) {}
+        }
+        if (!isFrontCamera) {
+            scale *= computeTofRadiusFactor(TelemetryCollector.latestRearTofDistanceMm());
+        }
         return Math.max(0.70f, Math.min(1.45f, scale));
     }
 
-    private static boolean renderWithDepth(Bitmap source, byte[] depth, int sw, int sh, int focus, int style, float radiusScale) {
-        int width = source.getWidth(), height = source.getHeight();
+    private static int[] extractScaledPixels(Bitmap source, int sw, int sh) {
         Bitmap small = Bitmap.createScaledBitmap(source, sw, sh, true);
+        if (small == null) return null;
         int[] pixels = new int[sw * sh];
         try {
             small.getPixels(pixels, 0, sw, 0, 0, sw, sh);
+            return pixels;
         } finally {
             if (small != source) small.recycle();
         }
-        int[] blurred = OffscreenBokeh.render(pixels, depth, sw, sh, focus, style, radiusScale);
-        if (blurred == null) blurred = BokehKernel.gather(pixels, depth, sw, sh, focus, style, radiusScale);
+    }
+
+    private static boolean renderWithDepth(Bitmap source, int[] smallPixels, byte[] depth,
+                                           int sw, int sh, int focus, int style, float radiusScale) {
+        int width = source.getWidth(), height = source.getHeight();
+        int[] blurred = OffscreenBokeh.render(smallPixels, depth, sw, sh, focus, style, radiusScale);
+        if (blurred == null) blurred = BokehKernel.gather(smallPixels, depth, sw, sh, focus, style, radiusScale);
         Bitmap blur = Bitmap.createBitmap(blurred, sw, sh, Bitmap.Config.ARGB_8888);
         Bitmap expanded = blur;
         try {
@@ -121,19 +291,22 @@ final class PortraitBokeh {
             int[] originalRow = new int[width], blurRow = new int[width];
             int[] depthX = new int[width];
             for (int x = 0; x < width; x++) depthX[x] = x * sw / width;
-            int[] amounts = new int[256];
-            for (int d = 0; d < amounts.length; d++) {
-                float c = BokehKernel.coc(d, focus);
-                float ramped = Math.min(1f, c * 1.65f);
-                amounts[d] = Math.round(256 * ramped);
+            float[] blendAlpha = new float[256];
+            for (int d = 0; d < blendAlpha.length; d++) {
+                float fgM = BokehKernel.subjectMask(d, focus);
+                blendAlpha[d] = 1f - fgM;
             }
             for (int y = 0; y < height; y++) {
                 source.getPixels(originalRow, 0, width, 0, y, width, 1);
                 expanded.getPixels(blurRow, 0, width, 0, y, width, 1);
                 int dy = y * sh / height * sw;
                 for (int x = 0; x < width; x++) {
-                    int weight = amounts[depth[dy + depthX[x]] & 255];
-                    if (weight != 0) originalRow[x] = mix(originalRow[x], blurRow[x], weight);
+                    float bgWeight = blendAlpha[depth[dy + depthX[x]] & 255];
+                    if (bgWeight >= 0.995f) {
+                        originalRow[x] = blurRow[x];
+                    } else if (bgWeight > 0.005f) {
+                        originalRow[x] = mixLinear(originalRow[x], blurRow[x], bgWeight);
+                    }
                 }
                 source.setPixels(originalRow, 0, width, 0, y, width, 1);
             }
@@ -341,10 +514,12 @@ final class PortraitBokeh {
         }
     }
 
-    private static int mix(int a, int b, int t) {
-        int r = (((a >>> 16 & 255) * (256 - t) + (b >>> 16 & 255) * t + 128) >>> 8) << 16;
-        int g = (((a >>> 8 & 255) * (256 - t) + (b >>> 8 & 255) * t + 128) >>> 8) << 8;
-        int blue = ((a & 255) * (256 - t) + (b & 255) * t + 128) >>> 8;
-        return 0xff000000 | r | g | blue;
+    private static int mixLinear(int fgArgb, int bgArgb, float bgWeight) {
+        float fgW = 1f - bgWeight;
+        float r = BokehKernel.toLinear(fgArgb >>> 16) * fgW + BokehKernel.toLinear(bgArgb >>> 16) * bgWeight;
+        float g = BokehKernel.toLinear(fgArgb >>> 8) * fgW + BokehKernel.toLinear(bgArgb >>> 8) * bgWeight;
+        float b = BokehKernel.toLinear(fgArgb) * fgW + BokehKernel.toLinear(bgArgb) * bgWeight;
+        return 0xff000000 | (BokehKernel.encodeLinear(r) << 16)
+                | (BokehKernel.encodeLinear(g) << 8) | BokehKernel.encodeLinear(b);
     }
 }

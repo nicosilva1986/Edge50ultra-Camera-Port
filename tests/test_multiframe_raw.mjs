@@ -369,7 +369,11 @@ before(() => {
   const runner = join(classes, 'BurstChecks.java');
   writeFileSync(runner, probe);
   run(javac, ['--release', '11', '-sourcepath', join(tree, 'stubs'), '-d', classes,
-    join(src, 'CleanBayerRawProcessor.java'), join(src, 'MultiFrameRawEngine.java'), runner]);
+    join(src, 'CleanBayerRawProcessor.java'),
+    join(src, 'GpuComputeContext.java'),
+    join(src, 'GpuRawPipeline.java'),
+    join(src, 'MultiFrameRawEngine.java'),
+    runner]);
 });
 after(() => { if (classes) rmSync(classes, { recursive: true, force: true }); });
 

@@ -214,8 +214,8 @@ test('scene profiles, LUT anchors, cube parser, and 1080p grade', () => {
     expectResolve.set(name, expected);
   }
 
-  addResolve('daylight-1x', 0, '1', '100', 0, 0, 0, [1, 2, 1, 1, 0, 0, 0]);
-  addResolve('daylight-hdr', 0, '1', '120', 1, 0, 0, [2, 2, 1, 1, 0, 0, 0]);
+  addResolve('daylight-1x', 0, '1', '100', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
+  addResolve('daylight-hdr', 0, '1', '120', 1, 0, 0, [2, 2, 0, 1, 0, 0, 0]);
   addResolve('dusk-1x', 0, '1', '160', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
   addResolve('tele-3x', 0, '3', '100', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
   addResolve('tele-3x-hdr', 0, '3', '140', 1, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
@@ -226,13 +226,13 @@ test('scene profiles, LUT anchors, cube parser, and 1080p grade', () => {
   addResolve('low-light', 0, '1', '280', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
   addResolve('low-light-hdr', 0, '1', '350', 1, 0, 0, [0, 2, 0, 1, 0, 0, 0]);
   addResolve('tele-goes-low-light', 0, '3.5', '280', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
-  addResolve('nan-zoom', 0, 'NaN', '100', 0, 0, 0, [1, 2, 1, 1, 0, 0, 0]);
-  addResolve('nan-lux', 0, '1', 'NaN', 0, 0, 0, [1, 2, 1, 1, 0, 0, 0]);
+  addResolve('nan-zoom', 0, 'NaN', '100', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
+  addResolve('nan-lux', 0, '1', 'NaN', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
   addResolve('nan-zoom-keeps-low-light', 0, 'NaN', '320', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
-  addResolve('negative-zoom', 0, '-2', '80', 0, 0, 0, [1, 2, 1, 1, 0, 0, 0]);
-  addResolve('negative-lux-hdr', 0, '1', '-40', 1, 0, 0, [2, 2, 1, 1, 0, 0, 0]);
-  addResolve('infinity-zoom', 0, 'Infinity', '100', 0, 0, 0, [1, 2, 1, 1, 0, 0, 0]);
-  addResolve('negative-infinity-lux', 0, '1', '-Infinity', 0, 0, 0, [1, 2, 1, 1, 0, 0, 0]);
+  addResolve('negative-zoom', 0, '-2', '80', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
+  addResolve('negative-lux-hdr', 0, '1', '-40', 1, 0, 0, [2, 2, 0, 1, 0, 0, 0]);
+  addResolve('infinity-zoom', 0, 'Infinity', '100', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
+  addResolve('negative-infinity-lux', 0, '1', '-Infinity', 0, 0, 0, [1, 2, 0, 1, 0, 0, 0]);
   addResolve('flash-auto', 0, '1', '100', 1, 0, 1, KEEP);
   addResolve('flash-natural', 1, '20', '500', 1, 0, 1, KEEP);
   addResolve('flash-amber', 7, '15', '400', 1, 0, 1, KEEP);
@@ -256,7 +256,7 @@ test('scene profiles, LUT anchors, cube parser, and 1080p grade', () => {
   expectResolve.set('exact-295', [1, 2, 0, 1, 0, 0, 0]);
   expectResolve.set('exact-280', [1, 2, 0, 1, 0, 0, 0]);
   expectResolve.set('below-12', [1, 2, 0, 1, 0, 0, 0]);
-  expectResolve.set('below-295', [1, 2, 1, 1, 0, 0, 0]);
+  expectResolve.set('below-295', [1, 2, 0, 1, 0, 0, 0]);
 
   for (const style of [1, 2, 3]) {
     jobs.push(`P black-${style} ${style} ff000000`);
@@ -423,7 +423,7 @@ test('scene profiles, LUT anchors, cube parser, and 1080p grade', () => {
   const extChecks = {
     // [sceneAction, nr, edge, mfnr, sz, lut, raw, isz, aide, vsr, hdr, t2wLock, qll]
     'uw-day': [1, 2, 1, 1, 0, 0, 0, -1, 0, -1, -1, -1, -1],
-    'uw-dusk': [1, 2, 1, 1, 0, 0, 0, -1, 0, -1, -1, -1, -1],
+    'uw-dusk': [1, 2, 0, 1, 0, 0, 0, -1, 0, -1, -1, -1, -1],
     'isz2x-dusk': [1, 2, 0, 1, 0, 0, 0, 1, 0, -1, -1, -1, -1],
     'isz2x-night': [1, 2, 0, 1, 0, 0, 0, 0, 1, -1, -1, -1, -1],
     'tele3x-day': [1, 2, 0, 1, 0, 0, 0, -1, 0, -1, -1, 1, -1],
@@ -522,6 +522,8 @@ public final class IqConfigManager {
       join(sourceDir, 'PortraitBokeh.java'),
       join(sourceDir, 'GainmapJpeg.java'),
       join(sourceDir, 'GpuComputeContext.java'),
+      join(sourceDir, 'GpuRawPipeline.java'),
+      join(sourceDir, 'SubjectMaskSegmenter.java'),
       join(sourceDir, 'UltraHdrSynthesizer.java'),
       join(sourceDir, 'TelemetryCollector.java'),
       join(sourceDir, 'VideoConfigHelper.java'),
@@ -1136,6 +1138,149 @@ public final class BridgeChecks {
             throw new AssertionError("EnableSnapshotOnlyInsensorZoom, EnableXCFAOptimization, and enableMFNRAIDEMode must stay unset on ctwo SAT sessions to avoid ChiFeature2GraphSelector SIGSEGV");
         }
         SettingsManager.mockChars = null;
+
+        // 11. v2.1.0 Wave 1-3 regressions: wire-vs-sky zero-halo zsharp, is_mfnr_night + antibanding,
+        // Front S5KJNS AE FPS cap, ToF + IR-compensated CCT, Guided Filter + RGBA16F Bokeh,
+        // Adreno 735 GLES 3.1 compute shader safety, ProPhoto wide-gamut RAW, and Profile 0 ZSL RAW thermal guard.
+        int[] wireSky = new int[32 * 32];
+        for (int y = 0; y < 32; y++) {
+            for (int x = 0; x < 32; x++) {
+                boolean isWire = (y == 16);
+                wireSky[y * 32 + x] = isWire ? 0xFF1C1C1C : 0xFFC0DCFA; // black wire (Y=28) against bright blue sky (Y=212)
+            }
+        }
+        AppleStyleToneEngine.applyAutoLocalToneAndZoomAcutance(
+                wireSky, 32, 32, 0, 32, 32, null, null, 0, 0, false, false, true, 1.0f, false, 50);
+        for (int x = 4; x < 28; x++) {
+            int above = wireSky[15 * 32 + x];
+            int aboveB = above & 255;
+            if (aboveB > 251) {
+                throw new AssertionError("Daylight 1x zsharp produced white halo adjacent to wire vs sky: B=" + aboveB);
+            }
+        }
+
+        // is_mfnr_night per-request vendor key & indoor anti-banding mode.
+        com.motorola.camera.custom.TelemetryCollector.noteSceneFlicker(1); // 50 Hz
+        com.motorola.camera.IqConfigManager.getInstance().mLastLuxIdx = 310.0f;
+        List<CaptureRequest.Key<?>> nightReqKeys = new ArrayList<>();
+        nightReqKeys.add(new CaptureRequest.Key<>("com.lenovo.moto.extension.is_mfnr_night", Byte.class));
+        SettingsManager.mockChars = new CameraCharacteristics() {
+            @Override public List<CaptureRequest.Key<?>> getAvailableCaptureRequestKeys() { return nightReqKeys; }
+            @Override public List<CaptureRequest.Key<?>> getAvailableSessionKeys() { return ctwoVendorKeys; }
+            @Override @SuppressWarnings("unchecked")
+            public <T> T get(Key<T> key) {
+                if (key == CameraCharacteristics.CONTROL_AE_AVAILABLE_ANTIBANDING_MODES) {
+                    return (T) new int[] {0, 1, 2, 3};
+                }
+                return null;
+            }
+        };
+        PersistBehavior.mockProfile = "0";
+        CaptureRequest.Builder reqNight = new CaptureRequest.Builder();
+        CustomImagingBridge.applyCaptureRequestOverrides("0", reqNight, null);
+        if (!Byte.valueOf((byte) 1).equals(reqNight.get(new CaptureRequest.Key<>("com.lenovo.moto.extension.is_mfnr_night", Byte.class)))) {
+            throw new AssertionError("Expected is_mfnr_night=1 at lux=310 when exposed per-request");
+        }
+        if (!Integer.valueOf(1).equals(reqNight.get(CaptureRequest.CONTROL_AE_ANTIBANDING_MODE))) {
+            throw new AssertionError("Expected CONTROL_AE_ANTIBANDING_MODE=50Hz indoors when 50Hz flicker detected");
+        }
+        com.motorola.camera.IqConfigManager.getInstance().mLastLuxIdx = 0.0f;
+        com.motorola.camera.custom.TelemetryCollector.noteSceneFlicker(0);
+        SettingsManager.mockChars = null;
+
+        // Front S5KJNS AE FPS cap: [30,60] in dim scene -> [<=15, 30].
+        int[][] frontRanges = {{10, 30}, {15, 30}, {30, 30}, {30, 60}, {60, 60}};
+        int[] chosenFront = com.motorola.camera.custom.FrontAfHelper.resolveFrontPhotoAeFpsRange(frontRanges, 30, 60, 320f);
+        if (chosenFront == null || chosenFront[1] != 30 || chosenFront[0] > 15) {
+            throw new AssertionError("Front dim AE cap failed: " + Arrays.toString(chosenFront));
+        }
+        if (com.motorola.camera.custom.FrontAfHelper.resolveFrontPhotoAeFpsRange(frontRanges, 10, 30, 120f) != null) {
+            throw new AssertionError("Front daylight [10,30] should stay untouched");
+        }
+
+        // ctwo ToF raw[3] mm decoding & tcs3408 IR-compensated outdoor CCT.
+        Float tofMm = com.motorola.camera.custom.TelemetryCollector.decodeCtwoTofDistanceMm(
+                new float[] {1e12f, 540000f, 0f, 158f});
+        if (tofMm == null || Math.abs(tofMm.floatValue() - 158f) > 0.1f) {
+            throw new AssertionError("Expected ctwo ToF raw[3]=158mm, got " + tofMm);
+        }
+        if (com.motorola.camera.custom.TelemetryCollector.decodeCtwoTofDistanceMm(new float[] {7f}) != null) {
+            throw new AssertionError("1-element unverified ToF payload must remain null");
+        }
+        float indoorCct = com.motorola.camera.custom.TelemetryCollector.estimateIrCompensatedCctK(
+                5245f, 100f, 100f, 100f, 500f, 380f, 150f);
+        if (Math.abs(indoorCct - 5245f) > 0.01f) {
+            throw new AssertionError("Indoor driver CCT must remain verbatim, got " + indoorCct);
+        }
+        float sunCct = com.motorola.camera.custom.TelemetryCollector.estimateIrCompensatedCctK(
+                4020f, 1000f, 950f, 800f, 2000f, 1500f, 45000f);
+        if (sunCct <= 4500f || sunCct >= 5800f) {
+            throw new AssertionError("Outdoor sunlit IR-compensated CCT out of range: " + sunCct);
+        }
+
+        // Adreno 735 GLES 3.1 compute shader safety validation across all 4 GpuRawPipeline kernels.
+        // Package-private check via reflection on GpuRawPipeline static final Strings.
+        try {
+            Class<?> gpuRawCls = Class.forName("com.motorola.camera.custom.GpuRawPipeline");
+            for (String field : new String[] {"GUIDE_PYRAMID_CS", "RAW_FUSE_CS", "RAW_ANISO_SR_CS", "RAW_DEMOSAIC_PROPHOTO_CS"}) {
+                java.lang.reflect.Field f = gpuRawCls.getDeclaredField(field);
+                f.setAccessible(true);
+                String src = (String) f.get(null);
+                if (!com.motorola.camera.custom.GpuComputeContext.isDriverSafeComputeSource(src, 8, 8, 1)) {
+                    throw new AssertionError("Adreno compute shader safety failed for " + field);
+                }
+            }
+            // Fast Guided Filter snaps step edge cleanly & SubjectMaskSegmenter fails closed when context==null.
+            Class<?> pbCls = Class.forName("com.motorola.camera.custom.PortraitBokeh");
+            java.lang.reflect.Method gf = pbCls.getDeclaredMethod(
+                    "refineDepthWithFastGuidedFilter", int[].class, byte[].class, int.class, int.class, int.class, float.class);
+            gf.setAccessible(true);
+            int gw = 32, gh = 32;
+            int[] gImg = new int[gw * gh];
+            byte[] gDep = new byte[gw * gh];
+            for (int y = 0; y < gh; y++) {
+                for (int x = 0; x < gw; x++) {
+                    gImg[y * gw + x] = x < 16 ? 0xFF202020 : 0xFFE8E8E8;
+                    gDep[y * gw + x] = (byte) (x < 14 ? 210 : (x < 18 ? 125 : 40));
+                }
+            }
+            byte[] refined = (byte[]) gf.invoke(null, gImg, gDep, gw, gh, 3, 0.003f);
+            int fgVal = refined[16 * gw + 15] & 255;
+            int bgVal = refined[16 * gw + 16] & 255;
+            if (fgVal <= bgVal + 40) {
+                throw new AssertionError("Guided filter failed to align depth edge to image edge: fg=" + fgVal + " bg=" + bgVal);
+            }
+        } catch (ReflectiveOperationException roe) {
+            throw new AssertionError(roe);
+        }
+
+        // ProPhoto-RGB wide-gamut linear RAW processing + OV64B 16 MP geometry + Profile 0 thermal guard.
+        int rw = 16, rh = 16;
+        int[] neonRaw = new int[rw * rh];
+        for (int y = 0; y < rh; y++) {
+            for (int x = 0; x < rw; x++) {
+                int site = ((y & 1) << 1) | (x & 1);
+                // Bright saturated red neon (R=980, G=110, B=90)
+                neonRaw[y * rw + x] = site == 0 ? 980 : (site == 3 ? 90 : 110);
+            }
+        }
+        float[] peakOut = new float[rw * rh];
+        int[] wideArgb = com.motorola.camera.custom.CleanBayerRawProcessor.processRawToWideGamutArgb(
+                neonRaw, rw, rh, 0, new float[] {64f, 64f, 64f, 64f}, 1023f,
+                new float[] {1.8f, 1.0f, 1.4f}, null, true, 0.2f, null, 0, 0, 100, peakOut);
+        int centerPx = wideArgb[8 * rw + 8];
+        int cr = (centerPx >>> 16) & 255, cg = (centerPx >>> 8) & 255, cb = centerPx & 255;
+        if (cr <= cg + 60 || cr <= cb + 60 || !Float.isFinite(peakOut[8 * rw + 8]) || peakOut[8 * rw + 8] <= 0.8f) {
+            throw new AssertionError("ProPhoto wide-gamut neon red failed: rgb=(" + cr + "," + cg + "," + cb + ") peak=" + peakOut[8 * rw + 8]);
+        }
+        if (com.motorola.camera.custom.MultiFrameBurstController.estimateRawBytesForGeometry(4624, 3468, false) != 20_045_040) {
+            throw new AssertionError("OV64B 16MP RAW10 byte estimate mismatch");
+        }
+        if (com.motorola.camera.custom.MultiFrameBurstController.resolveProfile0ZslRawFrameBudget(0, 2.0f, 120f, false, false, 48.0f, 6) != 6
+                || com.motorola.camera.custom.MultiFrameBurstController.resolveProfile0ZslRawFrameBudget(0, 2.0f, 120f, false, false, 59.5f, 6) != 4
+                || com.motorola.camera.custom.MultiFrameBurstController.resolveProfile0ZslRawFrameBudget(0, 2.0f, 120f, false, false, 64.2f, 6) != 0) {
+            throw new AssertionError("Profile 0 ZSL RAW thermal step-down/cutoff guard mismatch");
+        }
     }
 }
 `);

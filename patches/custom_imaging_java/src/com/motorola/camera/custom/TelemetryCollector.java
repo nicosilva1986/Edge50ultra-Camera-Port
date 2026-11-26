@@ -55,6 +55,7 @@ public final class TelemetryCollector {
     // Resolve public SDK fields once. The port's existing compile-only CaptureResult stub is partial.
     private static final Map<String, CaptureResult.Key<?>> RESULT_KEYS = resultKeys();
     private static volatile Session active;
+    private static volatile int latestSceneMainsHz;
     private static long generation;
     private static final Object SIDECAR_MOVE_LOCK = new Object();
 
@@ -165,7 +166,83 @@ public final class TelemetryCollector {
     public static synchronized void onCameraPaused() {
         Session session = active;
         active = null;
+        latestSceneMainsHz = 0;
         if (session != null) session.close();
+    }
+
+    /** Records Camera2 STATISTICS_SCENE_FLICKER (1=50Hz, 2=60Hz, 0=none) for indoor anti-banding. */
+    public static void noteSceneFlicker(int sceneFlicker) {
+        if (sceneFlicker == 1) latestSceneMainsHz = 50;
+        else if (sceneFlicker == 2) latestSceneMainsHz = 60;
+        else if (sceneFlicker == 0) latestSceneMainsHz = 0;
+    }
+
+    /** Latest detected mains flicker frequency in Hz (50 or 60), or 0 if none/unknown. */
+    public static int latestSceneMainsHz() {
+        return latestSceneMainsHz;
+    }
+
+    /**
+     * Decodes Edge 50 Ultra ({@code ctwo}) {@code com.motorola.sensor.tof} raw event payload:
+     * {@code [0]=timestampNs, [1]=signalCount, [2]=statusFlag, [3]=distanceMm}.
+     */
+    public static Float decodeCtwoTofDistanceMm(float[] raw) {
+        if (raw == null || raw.length < 4 || !Float.isFinite(raw[3])) return null;
+        float mm = raw[3];
+        if (mm < 50f || mm > 5000f) return null;
+        return Float.valueOf(mm);
+    }
+
+    /**
+     * Compensates ams AG {@code tcs3408} outdoor sunlight IR/wideband warm bias on {@code ctwo}.
+     * Preserves driver CCT verbatim indoors ({@code driverLux < 2000}) while correcting high-lux
+     * rear-glass IR spill when {@code widebandCounts / clearCounts > 0.50}.
+     */
+    public static float estimateIrCompensatedCctK(float driverCctK, Float r, Float g, Float b,
+                                                  float clear, Float wideband, float driverLux) {
+        if (!Float.isFinite(driverCctK)) return Float.NaN;
+        if (driverLux < 2000f || wideband == null || !Float.isFinite(wideband.floatValue()) || clear <= 1f) {
+            return driverCctK;
+        }
+        float irRatio = wideband.floatValue() / clear;
+        if (!Float.isFinite(irRatio) || irRatio <= 0.50f) {
+            return driverCctK;
+        }
+        float luxBlend = Math.max(0f, Math.min(1f, (driverLux - 2000f) / 10000f));
+        float boostK = Math.max(0f, Math.min(1600f, (irRatio - 0.50f) * 3200f)) * luxBlend;
+        float calibrated = driverCctK + boostK;
+        return Math.max(1500f, Math.min(12000f, calibrated));
+    }
+
+    /** Latest valid rear laser ToF subject distance in millimetres, or null if unavailable/stale. */
+    public static Float latestRearTofDistanceMm() {
+        Session s = active;
+        if (s == null || s.closed || s.front) return null;
+        Series tof = s.history.get(Stream.TOF);
+        if (tof == null) return null;
+        synchronized (tof) {
+            if (tof.size == 0) return null;
+            int slot = tof.slot(tof.size - 1);
+            int len = tof.sizes[slot];
+            if (len < 4) return null;
+            int base = slot * tof.width;
+            float[] sample = Arrays.copyOfRange(tof.data, base, base + len);
+            return decodeCtwoTofDistanceMm(sample);
+        }
+    }
+
+    /** Latest valid {@code camera-0} thermal zone reading in Celsius, or null if unavailable. */
+    public static Float latestCamera0TempC() {
+        Session s = active;
+        if (s == null || s.closed) return null;
+        Series th = s.thermal;
+        synchronized (th) {
+            if (th.size == 0) return null;
+            int slot = th.slot(th.size - 1);
+            if (th.sizes[slot] < 1) return null;
+            float tempC = th.data[slot * th.width];
+            return Float.isFinite(tempC) && tempC >= -40f && tempC <= 150f ? Float.valueOf(tempC) : null;
+        }
     }
 
     private enum Stream { GYRO, ACCEL, ROTATION, RGB, ALS, TOF }
@@ -521,8 +598,10 @@ public final class TelemetryCollector {
                     ? rgb.data[base + s.layout.driverLuxChannel] : 0f;
             float clear = s.layout.channels[3] >= 0 && s.layout.channels[3] < len
                     ? rgb.data[base + s.layout.channels[3]] : 0f;
+            Float wb = s.layout.channels[4] >= 0 && s.layout.channels[4] < len
+                    ? Float.valueOf(rgb.data[base + s.layout.channels[4]]) : null;
             if (Float.isFinite(cct) && cct >= 1800f && cct <= 12000f && lux >= 1.0f && clear >= 100f) {
-                return cct;
+                return estimateIrCompensatedCctK(cct, null, null, null, clear, wb, lux);
             }
             return Float.NaN;
         }
@@ -725,7 +804,9 @@ public final class TelemetryCollector {
             if (atimeMs != null && atimeMs > 0f) m.put("integrationTimeMs", atimeMs);
             if (drvCct != null && drvCct >= 1500f && drvCct <= 15000f
                     && drvLux != null && drvLux >= 1.0f && clr != null && clr >= 100f) {
-                cct = Double.valueOf(drvCct.doubleValue());
+                float calibrated = estimateIrCompensatedCctK(
+                        drvCct, counts[0], counts[1], counts[2], clr, counts[4], drvLux);
+                cct = Double.valueOf(calibrated);
             } else if (cctReason == null) {
                 cctReason = "lowLightNoise";
             }
@@ -800,8 +881,13 @@ public final class TelemetryCollector {
         shot.put("rearAls", light);
         Observation tof = observe(s, Stream.TOF, time, unavailable);
         Map<String,Object> proximity = tof.json();
-        proximity.put("distanceMm", null);
-        proximity.put("distanceReason", tof.values == null ? tof.reason : "unverifiedUnits");
+        Float tofMm = decodeCtwoTofDistanceMm(tof.values);
+        Float tofSig = tof.values != null && tof.values.length >= 4 && Float.isFinite(tof.values[1]) ? tof.values[1] : null;
+        Integer tofStatus = tof.values != null && tof.values.length >= 4 && Float.isFinite(tof.values[2]) ? Math.round(tof.values[2]) : null;
+        proximity.put("distanceMm", tofMm);
+        proximity.put("signalCount", tofSig);
+        proximity.put("statusFlag", tofStatus);
+        proximity.put("distanceReason", tofMm != null ? null : (tof.values == null ? tof.reason : "unverifiedUnits"));
         shot.put("rearTof", proximity);
 
         Observation temps = new Observation(unavailable == null ? s.thermal : null, time, 2*SECOND,

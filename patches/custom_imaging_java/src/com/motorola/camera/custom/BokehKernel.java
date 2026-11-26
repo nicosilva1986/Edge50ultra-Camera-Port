@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: MIT
 package com.motorola.camera.custom;
 
-/** Aperture samples shared by the CPU and GPU gather paths (linear-light HDR specular bokeh). */
+/**
+ * Aperture samples and CPU fallback shared with {@link OffscreenBokeh}.
+ * Uses linear-light {@code (1 - M)} background premultiplication and {@code RGB / A}
+ * normalization so in-focus subject edges (hair, chin, shoulders) cannot bleed into or
+ * receive bright halos from the blurred background.
+ */
 final class BokehKernel {
     static final int TAPS = 32;
     private static final float[] LINEAR = new float[256];
@@ -19,6 +24,14 @@ final class BokehKernel {
     }
 
     private BokehKernel() {}
+
+    static float toLinear(int srgbByte) {
+        return LINEAR[srgbByte & 255];
+    }
+
+    static int encodeLinear(float linear) {
+        return SRGB[clamp(Math.round(linear * 4096f), 4096)];
+    }
 
     static float[] aperture(int style) {
         float[] taps = new float[TAPS * 3];
@@ -43,6 +56,12 @@ final class BokehKernel {
         return t * t * (3 - 2 * t);
     }
 
+    /** Soft subject foreground matte {@code M in [0,1]}: {@code 1}=sharp subject, {@code 0}=background. */
+    static float subjectMask(int depth, int focus) {
+        float c = coc(depth, focus);
+        return 1f - smoothstep(0.02f, 0.28f, c);
+    }
+
     private static float depthWeight(int d, int sampleDepth, int focus, float blur) {
         if (coc(sampleDepth, focus) < blur * 0.38f) {
             return 0f;
@@ -60,15 +79,37 @@ final class BokehKernel {
 
     static int[] gather(int[] image, byte[] depth, int width, int height, int focus, int style, float radiusScale) {
         float[] taps = aperture(style);
+        int count = width * height;
         int[] output = new int[image.length];
         float safeScale = Math.max(0.70f, Math.min(1.45f, Float.isFinite(radiusScale) ? radiusScale : 1.0f));
         float radius = Math.max(2f, Math.min(width, height) * 0.027f * safeScale);
+
+        // Pass 1: linearize and pre-multiply background layer by bgAlpha = (1 - M) so foreground
+        // subject pixels contribute zero energy into the aperture gather (eliminating hair/edge halos).
+        float[] premultR = new float[count];
+        float[] premultG = new float[count];
+        float[] premultB = new float[count];
+        float[] bgAlpha = new float[count];
+        for (int i = 0; i < count; i++) {
+            int rgb = image[i];
+            float m = subjectMask(depth[i] & 255, focus);
+            float a = 1f - m;
+            bgAlpha[i] = a;
+            if (a > 0f) {
+                premultR[i] = LINEAR[rgb >>> 16 & 255] * a;
+                premultG[i] = LINEAR[rgb >>> 8 & 255] * a;
+                premultB[i] = LINEAR[rgb & 255] * a;
+            }
+        }
+
+        // Pass 2: premultiplied aperture gather with RGB/A normalization and linear composite.
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int position = y * width + x;
                 int d = depth[position] & 255;
                 float blur = coc(d, focus);
-                if (blur < 0.02f) {
+                float fgM = 1f - bgAlpha[position];
+                if (blur < 0.02f || fgM >= 0.995f) {
                     output[position] = image[position];
                     continue;
                 }
@@ -79,7 +120,7 @@ final class BokehKernel {
                 float ny = edge > 0 ? cy / edge : 0;
                 float cos = style == 1 ? (float) Math.cos(1.7f * edge * blur) : 1;
                 float sin = style == 1 ? (float) Math.sin(1.7f * edge * blur) : 0;
-                float sum = 0, red = 0, green = 0, blue = 0;
+                float accA = 0f, accR = 0f, accG = 0f, accB = 0f;
                 for (int i = 0; i < taps.length; i += 3) {
                     float dx = taps[i] * cos - taps[i + 1] * sin;
                     float dy = taps[i] * sin + taps[i + 1] * cos;
@@ -95,50 +136,59 @@ final class BokehKernel {
                     int sx = clamp(Math.round(x + dx * radius * blur), width - 1);
                     int sy = clamp(Math.round(y + dy * radius * blur), height - 1);
                     int sample = sy * width + sx;
+                    float sa = bgAlpha[sample];
+                    if (sa <= 1e-4f) continue;
                     int sampleDepth = depth[sample] & 255;
                     float dw = depthWeight(d, sampleDepth, focus, blur);
                     if (dw <= 0f) continue;
-                    int rgb = image[sample];
-                    float lr = LINEAR[rgb >>> 16 & 255];
-                    float lg = LINEAR[rgb >>> 8 & 255];
-                    float lb = LINEAR[rgb & 255];
-                    float luma = 0.2126f * lr + 0.7152f * lg + 0.0722f * lb;
+                    float pr = premultR[sample];
+                    float pg = premultG[sample];
+                    float pb = premultB[sample];
+                    float invA = 1f / sa;
+                    float luma = (0.2126f * pr + 0.7152f * pg + 0.0722f * pb) * invA;
                     float spec = 1f + 1.35f * smoothstep(0.72f, 1.0f, luma) * blur;
                     float weight = taps[i + 2] * dw;
-                    red += lr * spec * weight;
-                    green += lg * spec * weight;
-                    blue += lb * spec * weight;
-                    sum += weight;
+                    accR += pr * spec * weight;
+                    accG += pg * spec * weight;
+                    accB += pb * spec * weight;
+                    accA += sa * weight;
                 }
                 int orig = image[position];
-                float outR = sum <= 0 ? LINEAR[orig >>> 16 & 255] : red / sum;
-                float outG = sum <= 0 ? LINEAR[orig >>> 8 & 255] : green / sum;
-                float outB = sum <= 0 ? LINEAR[orig & 255] : blue / sum;
+                float origR = LINEAR[orig >>> 16 & 255];
+                float origG = LINEAR[orig >>> 8 & 255];
+                float origB = LINEAR[orig & 255];
+                float bgR = accA > 1e-4f ? accR / accA : origR;
+                float bgG = accA > 1e-4f ? accG / accA : origG;
+                float bgB = accA > 1e-4f ? accB / accA : origB;
                 if (style == 4) {
                     int step = Math.max(1, Math.round(radius * blur));
                     float sR = 0, sG = 0, sB = 0;
-                    float sW = 0f;
+                    float sA = 0f;
                     for (int dir = -1; dir <= 1; dir += 2) {
                         int sx = clamp(x + dir * step, width - 1);
                         int sample = y * width + sx;
+                        float sa = bgAlpha[sample];
+                        if (sa <= 1e-4f) continue;
                         int sd = depth[sample] & 255;
                         float dw = depthWeight(d, sd, focus, blur);
                         if (dw > 0f) {
-                            int sRgb = image[sample];
-                            sR += LINEAR[sRgb >>> 16 & 255] * dw;
-                            sG += LINEAR[sRgb >>> 8 & 255] * dw;
-                            sB += LINEAR[sRgb & 255] * dw;
-                            sW += dw;
+                            sR += premultR[sample] * dw;
+                            sG += premultG[sample] * dw;
+                            sB += premultB[sample] * dw;
+                            sA += sa * dw;
                         }
                     }
-                    if (sW > 0) {
-                        float maxCh = Math.max(sR / sW, Math.max(sG / sW, sB / sW));
+                    if (sA > 1e-4f) {
+                        float maxCh = Math.max(sR / sA, Math.max(sG / sA, sB / sA));
                         float flare = 0.18f * blur * Math.max(0f, maxCh - 0.68f);
-                        outR += flare * 0.45f;
-                        outG += flare * 0.85f;
-                        outB += flare * 1.0f;
+                        bgR += flare * 0.45f;
+                        bgG += flare * 0.85f;
+                        bgB += flare * 1.0f;
                     }
                 }
+                float outR = bgR + (origR - bgR) * fgM;
+                float outG = bgG + (origG - bgG) * fgM;
+                float outB = bgB + (origB - bgB) * fgM;
                 output[position] = 0xff000000 | encodeLinear(outR) << 16
                         | encodeLinear(outG) << 8 | encodeLinear(outB);
             }
@@ -149,10 +199,6 @@ final class BokehKernel {
     private static float smoothstep(float edge0, float edge1, float x) {
         float t = Math.max(0f, Math.min(1f, (x - edge0) / (edge1 - edge0)));
         return t * t * (3f - 2f * t);
-    }
-
-    private static int encodeLinear(float linear) {
-        return SRGB[clamp(Math.round(linear * 4096f), 4096)];
     }
 
     private static int clamp(int value, int maximum) {

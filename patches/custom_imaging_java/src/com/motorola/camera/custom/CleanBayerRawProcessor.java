@@ -732,4 +732,202 @@ public final class CleanBayerRawProcessor {
         }
         return out;
     }
+
+    // D65-adapted CIE XYZ -> ProPhoto-RGB (ROMM RGB) linear working matrix and ProPhoto -> Display P3 / sRGB.
+    private static final double[] XYZ_TO_PROPHOTO_D65 = {
+         1.3459433, -0.2556075, -0.0511118,
+        -0.5445989,  1.5081673,  0.0205351,
+         0.0000000,  0.0000000,  1.2118128
+    };
+    private static final double[] PROPHOTO_TO_DISPLAY_P3_D65 = {
+         1.6625352, -0.5858525, -0.0766827,
+        -0.1972969,  1.2165526, -0.0192557,
+        -0.0172579, -0.0888237,  1.1060816
+    };
+    private static final double[] PROPHOTO_TO_SRGB_D65 = {
+         2.0341930, -0.7274200, -0.3067660,
+        -0.2288270,  1.2317290, -0.0029220,
+        -0.0085650, -0.1532730,  1.1618390
+    };
+    private static final double[] OUTPUT_P3_TO_PROPHOTO_D65 = {
+         0.6380080,  0.3071440,  0.0548480,
+         0.1032420,  0.8806200,  0.0161380,
+         0.0182450,  0.0754980,  0.9062570
+    };
+    private static final double[] OUTPUT_SRGB_TO_PROPHOTO_D65 = {
+         0.5293170,  0.3300920,  0.1405880,
+         0.0983680,  0.8734650,  0.0281690,
+         0.0168790,  0.1176630,  0.8654570
+    };
+
+    /** Returns row-major 3x3 {@code ProPhoto linear -> Display P3 or sRGB linear} matrix. */
+    public static float[] proPhotoToOutputMatrix(boolean displayP3) {
+        double[] src = displayP3 ? PROPHOTO_TO_DISPLAY_P3_D65 : PROPHOTO_TO_SRGB_D65;
+        float[] out = new float[9];
+        for (int i = 0; i < 9; i++) out[i] = (float) src[i];
+        return out;
+    }
+
+    /**
+     * Derives {@code sensor RGB -> ProPhoto-RGB linear} from a {@code sensor -> output} CCM
+     * ({@code Display P3} or {@code sRGB}).
+     */
+    public static float[] sensorCcmToProPhoto(float[] sensorToOutputCcm, boolean inputIsDisplayP3) {
+        double[] norm = normalizedMatrix(sensorToOutputCcm);
+        double[] toPro = inputIsDisplayP3 ? OUTPUT_P3_TO_PROPHOTO_D65 : OUTPUT_SRGB_TO_PROPHOTO_D65;
+        float[] out = new float[9];
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                out[r * 3 + c] = (float) (toPro[r * 3] * norm[c]
+                        + toPro[r * 3 + 1] * norm[3 + c]
+                        + toPro[r * 3 + 2] * norm[6 + c]);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Wide-gamut RAW development using a {@code ProPhoto-RGB} linear intermediate working space
+     * before highlight roll-off and soft luminance-preserving gamut compression into {@code Display P3}
+     * or {@code sRGB}. Prevents hard single-channel clipping on saturated neon/red/cyan highlights.
+     */
+    public static int[] processRawToWideGamutArgb(int[] raw, int width, int height, int cfaPattern,
+                                                  float[] blackLevel4, float whiteLevel, float[] wbGains3,
+                                                  float[] sensorToOutputCcm, boolean displayP3,
+                                                  float sharpenAmount,
+                                                  float[] lscGrid4, int lscCols, int lscRows,
+                                                  int isoSensitivity, float[] outLinearPeak) {
+        int count = pixelCount(width, height);
+        if (width < 2 || height < 2 || raw == null || raw.length < count
+                || cfaPattern < CFA_RGGB || cfaPattern > CFA_BGGR
+                || blackLevel4 == null || blackLevel4.length != 4
+                || wbGains3 == null || wbGains3.length != 3
+                || !Float.isFinite(whiteLevel) || !Float.isFinite(sharpenAmount)) {
+            throw new IllegalArgumentException("Invalid Bayer image or calibration");
+        }
+        int[] colors = CFA[cfaPattern];
+        double[] inverseRange = new double[4];
+        for (int site = 0; site < 4; site++) {
+            double range = (double) whiteLevel - blackLevel4[site];
+            if (range <= 0 || !Double.isFinite(range)) {
+                throw new IllegalArgumentException("White level must exceed each finite black level");
+            }
+            inverseRange[site] = 1.0 / range;
+        }
+        for (float gain : wbGains3) {
+            if (!Float.isFinite(gain) || gain < 0) {
+                throw new IllegalArgumentException("White balance gains must be finite and nonnegative");
+            }
+        }
+
+        boolean hasLsc = lscGrid4 != null && lscCols >= 2 && lscRows >= 2
+                && lscGrid4.length >= lscCols * lscRows * 4;
+        float[] mosaic = new float[count];
+        for (int y = 0; y < height; y++) {
+            int rowSite = (y & 1) << 1;
+            float lscY = hasLsc ? (y * (lscRows - 1)) / (float) Math.max(1, height - 1) : 0f;
+            int ly0 = hasLsc ? Math.min(lscRows - 2, (int) lscY) : 0;
+            float fy = hasLsc ? lscY - ly0 : 0f;
+            for (int x = 0, i = y * width; x < width; x++, i++) {
+                int site = rowSite | (x & 1);
+                double normalized = ((double) raw[i] - blackLevel4[site]) * inverseRange[site];
+                double val = Math.max(0.0, Math.min(1.0, normalized)) * wbGains3[colors[site]];
+                if (hasLsc) {
+                    int color = colors[site];
+                    boolean greenRedRow = ((y & 1) == 0) ^ (cfaPattern >= CFA_GBRG);
+                    int lscCh = color == RED ? 0 : (color == BLUE ? 3 : (greenRedRow ? 1 : 2));
+                    float lscX = (x * (lscCols - 1)) / (float) Math.max(1, width - 1);
+                    int lx0 = Math.min(lscCols - 2, (int) lscX);
+                    float fx = lscX - lx0;
+                    int idx00 = ((ly0 * lscCols + lx0) << 2) + lscCh;
+                    int idx10 = idx00 + 4;
+                    int idx01 = idx00 + (lscCols << 2);
+                    int idx11 = idx01 + 4;
+                    float g0 = lscGrid4[idx00] + (lscGrid4[idx10] - lscGrid4[idx00]) * fx;
+                    float g1 = lscGrid4[idx01] + (lscGrid4[idx11] - lscGrid4[idx01]) * fx;
+                    float lscGain = g0 + (g1 - g0) * fy;
+                    if (Float.isFinite(lscGain) && lscGain > 0.0f) {
+                        val *= Math.max(0.8f, Math.min(8.0f, lscGain));
+                    }
+                }
+                mosaic[i] = (float) val;
+            }
+        }
+        if (width >= 6 && height >= 6) {
+            clampBayerHotPixels(mosaic, width, height);
+        }
+
+        float[] s2proF = sensorCcmToProPhoto(sensorToOutputCcm, displayP3);
+        double[] s2pro = new double[9];
+        for (int i = 0; i < 9; i++) s2pro[i] = s2proF[i];
+        double[] pro2out = displayP3 ? PROPHOTO_TO_DISPLAY_P3_D65 : PROPHOTO_TO_SRGB_D65;
+
+        float[] proR = new float[count];
+        float[] proG = new float[count];
+        float[] proB = new float[count];
+        demosaicMalvar(mosaic, width, height, colors, s2pro, proR, proG, proB);
+
+        if (isoSensitivity > 150 && width >= 4 && height >= 4) {
+            smoothChromaByIso(proR, proG, proB, width, height, isoSensitivity);
+        }
+        if (width >= 6 && height >= 6) {
+            suppressDemosaicFringes(proR, proG, proB, width, height);
+        }
+
+        int[] argb = new int[count];
+        float[] sRed = sharpenAmount > 0 ? new float[count] : null;
+        float[] sGreen = sharpenAmount > 0 ? new float[count] : null;
+        float[] sBlue = sharpenAmount > 0 ? new float[count] : null;
+        float[] luma = sharpenAmount > 0 ? new float[count] : null;
+        boolean writeLinearPeak = outLinearPeak != null && outLinearPeak.length >= count;
+
+        for (int i = 0; i < count; i++) {
+            double pr = Math.max(0.0, proR[i]);
+            double pg = Math.max(0.0, proG[i]);
+            double pb = Math.max(0.0, proB[i]);
+            double proPeak = Math.max(pr, Math.max(pg, pb));
+            if (writeLinearPeak) {
+                outLinearPeak[i] = (float) proPeak;
+            }
+            if (proPeak > 0.84) {
+                double ex = proPeak - 0.84;
+                double scale = (0.84 + 0.16 * (ex / (0.16 + ex))) / proPeak;
+                pr *= scale;
+                pg *= scale;
+                pb *= scale;
+            }
+            double cr = pro2out[0] * pr + pro2out[1] * pg + pro2out[2] * pb;
+            double cg = pro2out[3] * pr + pro2out[4] * pg + pro2out[5] * pb;
+            double cb = pro2out[6] * pr + pro2out[7] * pg + pro2out[8] * pb;
+            double outLuma = Math.max(0.0, 0.22897 * cr + 0.69174 * cg + 0.07929 * cb);
+            double minCh = Math.min(cr, Math.min(cg, cb));
+            if (minCh < 0.0 && outLuma > 1e-5) {
+                double pull = Math.max(0.0, Math.min(1.0, outLuma / (outLuma - minCh)));
+                cr = outLuma + (cr - outLuma) * pull;
+                cg = outLuma + (cg - outLuma) * pull;
+                cb = outLuma + (cb - outLuma) * pull;
+            }
+            double maxCh = Math.max(cr, Math.max(cg, cb));
+            if (maxCh > 1.0) {
+                cr /= maxCh;
+                cg /= maxCh;
+                cb /= maxCh;
+            }
+            float sr = encode(cr);
+            float sg = encode(cg);
+            float sb = encode(cb);
+            if (luma == null) {
+                argb[i] = pack(sr, sg, sb);
+            } else {
+                sRed[i] = sr;
+                sGreen[i] = sg;
+                sBlue[i] = sb;
+                luma[i] = 0.2126f * sr + 0.7152f * sg + 0.0722f * sb;
+            }
+        }
+        if (luma != null) {
+            sharpenHeadroomDamped(argb, width, height, sRed, sGreen, sBlue, luma, sharpenAmount, isoSensitivity);
+        }
+        return argb;
+    }
 }

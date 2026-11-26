@@ -84,7 +84,7 @@ import java.util.concurrent.TimeUnit;
  */
 public final class CustomImagingBridge {
     private static final String TAG = "CustomImagingBridge";
-    private static final String MOD_VERSION = "2.0.0";
+    private static final String MOD_VERSION = "2.1.0";
     public static final String PREF_KEY = "com.motorola.camera.post_processing_profile";
     public static final String LOOK_PRESET = "com.motorola.camera.look_preset";
     public static final String LOOK_INTENSITY = "com.motorola.camera.look_intensity";
@@ -189,6 +189,8 @@ public final class CustomImagingBridge {
         final int intensity;
         final int bokeh;
         final boolean lookPaused;
+        volatile boolean wroteMfnrNight;
+        volatile int appliedAntibandingHz;
 
         ShotDecision(int[] resolved, String summary, int profile, float zoom, float lux,
                      int look, int intensity, int bokeh, boolean lookPaused) {
@@ -390,12 +392,6 @@ public final class CustomImagingBridge {
                 + " lux=" + Math.round(lux)
                 + " act=" + res[0] + " nr=" + res[1] + " edge=" + res[2]
                 + " mfnr=" + res[3] + " sz=" + res[4] + " lut=" + res[5] + " raw=" + res[6]
-                + (res[7] >= 0 ? (" isz=" + res[7]) : "")
-                + (res[8] >= 0 ? (" aide=" + res[8]) : "")
-                + (res[9] > 0 ? (" vsr=" + res[9]) : "")
-                + (res[10] >= 0 ? (" hdr=" + res[10]) : "")
-                + (res[11] == 1 ? " t2w=0" : "")
-                + (res[12] == 1 ? " qll=1" : "")
                 + (profile == ScenePostProcSelector.PROFILE_AUTO_STOCK ? " stock=1" : "")
                 + (profile == ScenePostProcSelector.PROFILE_DISABLE_POST_PROCESSING ? " mcf=0" : "")
                 + (!HTP_RPC_AVAILABLE ? " htp=0" : "")
@@ -743,6 +739,60 @@ public final class CustomImagingBridge {
                     if (qllMode >= 0) {
                         setVendorKeyIfSupported(builder, reqOnlyKeys, KEY_ENABLE_QLL, Integer.class, Integer.valueOf(qllMode));
                     }
+                    // Verified ctwo per-request vendor key (only non-session vendor key on SM8635 HAL).
+                    if (reqOnlyKeys.contains(KEY_IS_MFNR_NIGHT)) {
+                        String sceneName = sceneHint != null ? sceneHint.name() : "";
+                        boolean isNightScene = sceneName.contains("NIGHT") || sceneName.contains("LOW_LIGHT");
+                        if (dec.profile == ScenePostProcSelector.PROFILE_PURE_ISP
+                                || dec.profile == ScenePostProcSelector.PROFILE_DISABLE_POST_PROCESSING) {
+                            setVendorKeyIfSupported(builder, reqOnlyKeys, KEY_IS_MFNR_NIGHT, Byte.class, Byte.valueOf((byte) 0));
+                        } else if (!isFlash && (dec.lux >= 280.0f || isNightScene)) {
+                            setVendorKeyIfSupported(builder, reqOnlyKeys, KEY_IS_MFNR_NIGHT, Byte.class, Byte.valueOf((byte) 1));
+                            dec.wroteMfnrNight = true;
+                        }
+                    }
+                }
+
+                // Indoor mains-frequency anti-banding driven by Camera2 STATISTICS_SCENE_FLICKER.
+                if (dec.lux >= 220.0f) {
+                    int mainsHz = TelemetryCollector.latestSceneMainsHz();
+                    int abMode = mainsHz == 50 ? 1 : (mainsHz == 60 ? 2 : 0);
+                    if (abMode > 0) {
+                        int[] availAb = chars.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_ANTIBANDING_MODES);
+                        if (SettingsHelper.isContainedInArray(availAb, abMode)) {
+                            builder.set(CaptureRequest.CONTROL_AE_ANTIBANDING_MODE, Integer.valueOf(abMode));
+                            dec.appliedAntibandingHz = mainsHz;
+                        }
+                    }
+                }
+
+                // Front S5KJNS still/portrait AE FPS cap: prevent HAL from staying stuck at 60 fps
+                // in dim indoor scenes (which caused ISO > 22000 and heavy post-RAW digital boost).
+                if (isFrontCameraId(cameraId) && !SettingsHelper.isVideoMode()) {
+                    Range<Integer>[] availFps = chars.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES);
+                    Range<Integer> curFps = builder.get(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE);
+                    if (availFps != null && availFps.length > 0 && curFps != null
+                            && curFps.getLower() != null && curFps.getUpper() != null) {
+                        int[][] pairs = new int[availFps.length][];
+                        for (int i = 0; i < availFps.length; i++) {
+                            Range<Integer> rng = availFps[i];
+                            if (rng != null && rng.getLower() != null && rng.getUpper() != null) {
+                                pairs[i] = new int[] { rng.getLower().intValue(), rng.getUpper().intValue() };
+                            }
+                        }
+                        int[] chosen = FrontAfHelper.resolveFrontPhotoAeFpsRange(
+                                pairs, curFps.getLower().intValue(), curFps.getUpper().intValue(), dec.lux);
+                        if (chosen != null) {
+                            for (Range<Integer> rng : availFps) {
+                                if (rng != null && rng.getLower() != null && rng.getUpper() != null
+                                        && rng.getLower().intValue() == chosen[0]
+                                        && rng.getUpper().intValue() == chosen[1]) {
+                                    builder.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, rng);
+                                    break;
+                                }
+                            }
+                        }
+                    }
                 }
             }
             if (enableMfnr == 0) {
@@ -868,7 +918,10 @@ public final class CustomImagingBridge {
         CaptureRecord record = container.mMediaData.mCaptureRecord;
         boolean portrait = record instanceof ImageCaptureRecord && SettingsHelper.isPortraitMode(record.mCaptureMode);
         ImageCaptureRecord portraitRecord = portrait ? (ImageCaptureRecord) record : null;
-        String summary = decision.summary + (telemetryNote.isEmpty() ? "" : " " + telemetryNote);
+        String summary = decision.summary
+                + (decision.wroteMfnrNight ? " mfnrNight=1" : "")
+                + (decision.appliedAntibandingHz > 0 ? (" ab=" + decision.appliedAntibandingHz) : "")
+                + (telemetryNote.isEmpty() ? "" : " " + telemetryNote);
         int lutStyle = decision.resolved[5];
         int profile = decision.profile;
         float zoom = decision.zoom;
@@ -980,7 +1033,7 @@ public final class CustomImagingBridge {
                     }
                     boolean frontCam = isFrontCameraId(camId);
                     bokehSource = PortraitBokeh.renderSingleCam(
-                            bmp, portraitRecord, extractCaptureResult(container), bokehChars, frontCam, decision.bokeh);
+                            application, bmp, portraitRecord, extractCaptureResult(container), bokehChars, frontCam, decision.bokeh);
                 }
                 int appliedBokeh = bokehSource == null ? 0 : decision.bokeh;
                 String bokehNameTag = appliedBokeh > 0 && appliedBokeh < BOKEH_DISPLAY_NAMES.length
@@ -998,10 +1051,36 @@ public final class CustomImagingBridge {
                     return;
                 }
 
+                // Profile 0 thermal-guarded ZSL RAW10 multi-frame GPU upgrade when matched ring frames
+                // exist for high-DR, backlit, or mid-zoom scenes (steps down >=58C, bypasses >=64C).
+                int zslRawMergedCount = 0;
+                boolean zslRawUsedGpu = false;
+                float[] zslLinearPeak = null;
+                if (isAutoPost && !portrait && gainmap == null && rendered == null) {
+                    ZslRawUpgradeResult upgraded = tryProfile0ZslRawUpgrade(
+                            container, decision, w, h, wantBacklit, wantLtm || wantHighlight);
+                    if (upgraded != null && upgraded.argb != null && upgraded.argb.length == w * h) {
+                        bmp.setPixels(upgraded.argb, 0, w, 0, 0, w, h);
+                        zslRawMergedCount = upgraded.acceptedFrames;
+                        zslRawUsedGpu = upgraded.usedGpu;
+                        zslLinearPeak = upgraded.linearPeak;
+                        if (upgraded.displayP3) {
+                            try {
+                                ColorSpace p3 = ColorSpace.get(ColorSpace.Named.DISPLAY_P3);
+                                if (p3 != null) {
+                                    bmp.setColorSpace(p3);
+                                    preservedP3 = true;
+                                }
+                            } catch (Throwable ignored) {}
+                        }
+                    }
+                }
+
                 // Capture 1/4-res pre-grade peak stats (~1.5 MB at 12.5 MP) when HAL omitted Ultra HDR
-                // (e.g. HAL_FRAME_STACK on 0.5x/1x/2x/3x/6x) so we can synthesize an ISO 21496-1 Gainmap.
-                boolean wantSynthUhdr = gainmap == null && !portrait
-                        && ((isAutoPost && (wantHighlight || wantLtm || wantBacklit)) || lutStyle > 0);
+                // (e.g. HAL_FRAME_STACK, Looks, 2x ISZ) so we can synthesize an ISO 21496-1 Gainmap.
+                boolean wantSynthUhdr = gainmap == null && !portrait && zslLinearPeak == null
+                        && ((isAutoPost && (wantHighlight || wantLtm || wantBacklit || wantZoomSharp || look != null))
+                                || lutStyle > 0 || look != null);
                 byte[] preUhdrStats = wantSynthUhdr ? UltraHdrSynthesizer.sampleQuarterPeakStats(bmp) : null;
 
                 PixelSurface surface = bitmapSurface(bmp, w);
@@ -1057,7 +1136,19 @@ public final class CustomImagingBridge {
                 }
 
                 boolean synthesizedUhdr = false;
-                if (preUhdrStats != null && gainmap == null) {
+                if (zslLinearPeak != null && gainmap == null) {
+                    int[] sdrArgb = new int[w * h];
+                    bmp.getPixels(sdrArgb, 0, w, 0, 0, w, h);
+                    UltraHdrSynthesizer.PlaneResult zslPlane = UltraHdrSynthesizer.computeFromLinearAndSdr(
+                            zslLinearPeak, sdrArgb, w, h, 3.2f);
+                    zslLinearPeak = null;
+                    Gainmap synthGm = UltraHdrSynthesizer.toAndroidGainmap(zslPlane);
+                    if (synthGm != null) {
+                        gainmap = synthGm;
+                        bmp.setGainmap(gainmap);
+                        synthesizedUhdr = true;
+                    }
+                } else if (preUhdrStats != null && gainmap == null) {
                     byte[] postUhdrStats = UltraHdrSynthesizer.sampleQuarterPeakStats(bmp);
                     UltraHdrSynthesizer.PlaneResult synthPlane = UltraHdrSynthesizer.computeFromQuarterPeakStats(
                             preUhdrStats, postUhdrStats, w, h,
@@ -1084,6 +1175,7 @@ public final class CustomImagingBridge {
                         + (isAutoPost && wantBacklit && !wantLtm ? " backlit=1" : "")
                         + (isAutoPost && wantHighlight && !wantLtm ? " hl=1" : "")
                         + (isAutoPost && wantZoomSharp ? " zsharp=1" : "")
+                        + (zslRawMergedCount >= 2 ? (" zslRaw=" + zslRawMergedCount + (zslRawUsedGpu ? " gpuRaw=1" : "")) : "")
                         + (synthesizedUhdr ? " uhdr=synth" : "")
                         + (preservedP3 ? " p3=1" : "");
                 if (origMeta != null) {
@@ -1396,6 +1488,10 @@ public final class CustomImagingBridge {
             int afState = afStateObj != null ? afStateObj.intValue() : 0;
             Integer lensStateObj = result.get(CaptureResult.LENS_STATE);
             int lensState = lensStateObj != null ? lensStateObj.intValue() : 0;
+            Integer flickerObj = result.get(CaptureResult.STATISTICS_SCENE_FLICKER);
+            if (flickerObj != null) {
+                TelemetryCollector.noteSceneFlicker(flickerObj.intValue());
+            }
             long seqId = ts;
             if (request != null && request.getTag() instanceof SequenceIdentifier) {
                 seqId = ((SequenceIdentifier) request.getTag()).mSeqId;
@@ -1565,6 +1661,173 @@ public final class CustomImagingBridge {
             return CleanBayerRawProcessor.unpackRaw10ToInt(bytes, width, height, bytes.length / height);
         }
         return null;
+    }
+
+    private static volatile boolean lastDevelopUsedGpu;
+
+    private static int[] developRawWideGamutGpuOrCpu(int[] raw, int width, int height, int cfa,
+                                                     float[] black4, float white, float[] wb,
+                                                     float[] ccm, boolean useDisplayP3,
+                                                     float sharpenAmount,
+                                                     float[] lscGrid, int lscCols, int lscRows,
+                                                     int isoSensitivity, float[] outLinearPeak) {
+        lastDevelopUsedGpu = false;
+        try (GpuComputeContext.Scope glScope = GpuComputeContext.acquire()) {
+            if (glScope != null && glScope.active && glScope.computeSupported) {
+                float[] s2pro = CleanBayerRawProcessor.sensorCcmToProPhoto(ccm, useDisplayP3);
+                float[] pro2out = CleanBayerRawProcessor.proPhotoToOutputMatrix(useDisplayP3);
+                int[] gpuArgb = GpuRawPipeline.demosaicWideGamutGpu(
+                        raw, width, height, cfa, black4, white, wb, s2pro, pro2out,
+                        lscGrid, lscCols, lscRows, outLinearPeak);
+                if (gpuArgb != null && gpuArgb.length == width * height) {
+                    lastDevelopUsedGpu = true;
+                    return gpuArgb;
+                }
+            }
+        } catch (Throwable ignored) {}
+        return CleanBayerRawProcessor.processRawToWideGamutArgb(
+                raw, width, height, cfa, black4, white, wb, ccm, useDisplayP3,
+                sharpenAmount, lscGrid, lscCols, lscRows, isoSensitivity, outLinearPeak);
+    }
+
+    private static final class ZslRawUpgradeResult {
+        final int[] argb;
+        final float[] linearPeak;
+        final int acceptedFrames;
+        final boolean usedGpu;
+        final boolean displayP3;
+
+        ZslRawUpgradeResult(int[] argb, float[] linearPeak, int acceptedFrames,
+                            boolean usedGpu, boolean displayP3) {
+            this.argb = argb;
+            this.linearPeak = linearPeak;
+            this.acceptedFrames = acceptedFrames;
+            this.usedGpu = usedGpu;
+            this.displayP3 = displayP3;
+        }
+    }
+
+    /**
+     * Profile 0 ZSL RAW10 multi-frame GPU upgrade: fuses matched ring RAW10 frames on Adreno 735
+     * when the active capture session already delivers RAW10 frames with matching geometry and
+     * thermal headroom ({@code camera-0 < 64C}). Returns {@code null} cleanly otherwise.
+     */
+    private static ZslRawUpgradeResult tryProfile0ZslRawUpgrade(
+            SaveImageService.ImageContainer container, ShotDecision decision,
+            int targetW, int targetH, boolean backlit, boolean highDr) {
+        try {
+            if (targetW < 64 || targetH < 64 || (targetW & 3) != 0 || (targetH & 1) != 0
+                    || (long) targetW * targetH > MAX_BAYER_PIXELS) {
+                return null;
+            }
+            String camId = extractCameraId(container, null);
+            TotalCaptureResult result = extractCaptureResult(container);
+            if (camId == null || result == null) return null;
+
+            int minRaw10 = MultiFrameBurstController.estimateRawBytesForGeometry(targetW, targetH, false);
+            int minRaw16 = MultiFrameBurstController.estimateRawBytesForGeometry(targetW, targetH, true);
+            if (minRaw10 <= 0) return null;
+            int maxBytes = Math.max(minRaw16 + targetW * 16, minRaw10 + targetW * 16);
+            MultiFrameBurstController.BurstFrameSnapshot[] ringFrames =
+                    MultiFrameBurstController.snapshotSessionFrames(camId, minRaw10, maxBytes, 6);
+            Float cam0Temp = TelemetryCollector.latestCamera0TempC();
+            int budget = MultiFrameBurstController.resolveProfile0ZslRawFrameBudget(
+                    decision.profile, decision.zoom, decision.lux, backlit, highDr,
+                    cam0Temp != null ? cam0Temp.floatValue() : Float.NaN, ringFrames.length);
+            if (budget < 2) return null;
+
+            CameraCharacteristics chars = SettingsManager.getCharacteristics(camId);
+            if (chars == null) return null;
+            int cfa = CleanBayerRawProcessor.CFA_RGGB;
+            Integer cfaObj = chars.get(CameraCharacteristics.SENSOR_INFO_COLOR_FILTER_ARRANGEMENT);
+            if (cfaObj != null) cfa = cfaObj.intValue();
+            float[] black4 = {64f, 64f, 64f, 64f};
+            BlackLevelPattern blp = chars.get(CameraCharacteristics.SENSOR_BLACK_LEVEL_PATTERN);
+            if (blp != null) {
+                black4[0] = blp.getOffsetForIndex(0, 0);
+                black4[1] = blp.getOffsetForIndex(1, 0);
+                black4[2] = blp.getOffsetForIndex(0, 1);
+                black4[3] = blp.getOffsetForIndex(1, 1);
+            }
+            Integer wObj = chars.get(CameraCharacteristics.SENSOR_INFO_WHITE_LEVEL);
+            float white = (wObj != null && wObj.intValue() > 0) ? wObj.floatValue() : 1023f;
+
+            float[] noiseScale4 = null;
+            float[] noiseOffset4 = null;
+            try {
+                Pair<Double, Double>[] np = result.get(CaptureResult.SENSOR_NOISE_PROFILE);
+                if (np != null && np.length >= 4) {
+                    noiseScale4 = new float[4];
+                    noiseOffset4 = new float[4];
+                    for (int i = 0; i < 4; i++) {
+                        Pair<Double, Double> ch = np[i];
+                        noiseScale4[i] = (ch != null && ch.first != null) ? ch.first.floatValue() : 0f;
+                        noiseOffset4[i] = (ch != null && ch.second != null) ? ch.second.floatValue() : 0f;
+                    }
+                }
+            } catch (Throwable ignored) {}
+
+            int start = Math.max(0, ringFrames.length - budget);
+            MultiFrameBurstController.BurstFrameSnapshot anchorSnap = ringFrames[ringFrames.length - 1];
+            byte[] anchorBytes = anchorSnap.raw;
+            MultiFrameRawEngine.Result merged = tryMultiFrameRawMerge(
+                    anchorBytes, targetW, targetH, cfa, black4, white, noiseScale4, noiseOffset4,
+                    result, decision, camId);
+            if (merged == null || merged.acceptedFrames < 2
+                    || merged.width != targetW || merged.height != targetH) {
+                return null;
+            }
+
+            boolean useDisplayP3 = false;
+            try {
+                useDisplayP3 = ColorSpace.get(ColorSpace.Named.DISPLAY_P3) != null;
+            } catch (Throwable ignored) {}
+            Float ambientCct = isFrontCameraId(camId) ? null : TelemetryCollector.latestRearAmbientCctK();
+            float[] ccm1 = extractCcm(chars.get(CameraCharacteristics.SENSOR_COLOR_TRANSFORM1));
+            float[] ccm2 = extractCcm(chars.get(CameraCharacteristics.SENSOR_COLOR_TRANSFORM2));
+            Integer ill1Obj = chars.get(CameraCharacteristics.SENSOR_REFERENCE_ILLUMINANT1);
+            Byte ill2Obj = chars.get(CameraCharacteristics.SENSOR_REFERENCE_ILLUMINANT2);
+            float[] ccm = ccm1 != null
+                    ? CleanBayerRawProcessor.dualIlluminantSensorToOutputCcm(
+                            ccm1, ill1Obj != null ? ill1Obj.intValue() : 21,
+                            ccm2, ill2Obj != null ? (ill2Obj.byteValue() & 0xFF) : 17,
+                            ambientCct != null ? ambientCct.floatValue() : Float.NaN, useDisplayP3)
+                    : null;
+            if (ccm == null) {
+                ColorSpaceTransform resCcm = result.get(CaptureResult.COLOR_CORRECTION_TRANSFORM);
+                if (resCcm != null) ccm = extractCcm(resCcm);
+            }
+            float[] wb = {1.8f, 1.0f, 1.6f};
+            RggbChannelVector gains = result.get(CaptureResult.COLOR_CORRECTION_GAINS);
+            if (gains != null) {
+                wb[0] = gains.getRed();
+                wb[1] = (gains.getGreenEven() + gains.getGreenOdd()) * 0.5f;
+                wb[2] = gains.getBlue();
+            }
+            float[] lscGrid = null;
+            int lscCols = 0, lscRows = 0;
+            try {
+                LensShadingMap lsc = result.get(CaptureResult.STATISTICS_LENS_SHADING_CORRECTION_MAP);
+                if (lsc != null && lsc.getColumnCount() >= 2 && lsc.getRowCount() >= 2 && lsc.getGainFactorCount() > 0) {
+                    lscCols = lsc.getColumnCount();
+                    lscRows = lsc.getRowCount();
+                    lscGrid = new float[lsc.getGainFactorCount()];
+                    lsc.copyGainFactors(lscGrid, 0);
+                }
+            } catch (Throwable ignored) {}
+            int iso = 100;
+            Integer isoObj = result.get(CaptureResult.SENSOR_SENSITIVITY);
+            if (isoObj != null && isoObj.intValue() > 0) iso = isoObj.intValue();
+
+            float[] linearPeak = new float[targetW * targetH];
+            int[] argb = developRawWideGamutGpuOrCpu(
+                    merged.raw, targetW, targetH, merged.cfaPattern, merged.blackLevel4, merged.whiteLevel,
+                    wb, ccm, useDisplayP3, 0.15f, lscGrid, lscCols, lscRows, iso, linearPeak);
+            return new ZslRawUpgradeResult(argb, linearPeak, merged.acceptedFrames,
+                    merged.usedGlGuide || lastDevelopUsedGpu, useDisplayP3);
+        } catch (Throwable ignored) {
+            return null;
+        }
     }
 
     public static void exportCleanBayerJpeg(ByteBuffer rawBuffer, TotalCaptureResult result,
@@ -1747,9 +2010,11 @@ public final class CustomImagingBridge {
             String burstSummary = "";
             Integer mergeCount = null;
             String rawDepth = null;
+            boolean usedGpuDemosaic = false;
             MultiFrameRawEngine.Result merged = tryMultiFrameRawMerge(
                     rawBytes, width, height, cfa, black4, white, noiseScale4, noiseOffset4,
                     result, decision, cameraId);
+            int[] devRaw;
             if (merged != null) {
                 width = merged.width;
                 height = merged.height;
@@ -1762,17 +2027,17 @@ public final class CustomImagingBridge {
                 burstSummary = " rawBurst=" + merged.acceptedFrames
                         + (merged.superResolved ? " sr=1" : "")
                         + (merged.usedGlGuide ? " glGuide=1" : "");
-                linearPeak = new float[width * height];
-                argb = CleanBayerRawProcessor.processRawToArgb(
-                        merged.raw, width, height, cfa, black4, white, wb, ccm, 0.25f,
-                        lscGrid, lscCols, lscRows, isoSensitivity, linearPeak);
+                devRaw = merged.raw;
             } else {
                 mergeCount = Integer.valueOf(1);
-                linearPeak = new float[width * height];
-                argb = CleanBayerRawProcessor.processRawToArgb(
-                        unpacked, width, height, cfa, black4, white, wb, ccm, 0.25f,
-                        lscGrid, lscCols, lscRows, isoSensitivity, linearPeak);
+                devRaw = unpacked;
             }
+            linearPeak = new float[width * height];
+            argb = developRawWideGamutGpuOrCpu(
+                    devRaw, width, height, cfa, black4, white, wb, ccm, useDisplayP3,
+                    0.25f, lscGrid, lscCols, lscRows, isoSensitivity, linearPeak);
+            usedGpuDemosaic = lastDevelopUsedGpu;
+            burstSummary += (usedGpuDemosaic ? " gpuRaw=1" : "") + " proPhoto=1";
             int lutStyle = decision.resolved[5];
             if (lutStyle > 0) {
                 if (!gradePixelBufferStrips(argb, width, height, STRIP_HEIGHT, 24, lutStyle)) {
@@ -1815,7 +2080,10 @@ public final class CustomImagingBridge {
                 String telemetryNote = recordShotTelemetry(
                         null, result, cameraId, decision, captureMethod, cleanName, mergeCount, rawDepth);
                 TelemetryCollector.CompassSnapshot rawCompass = latestCompassForContainer(null, captureMethod, cleanName);
-                String summary = decision.summary + (telemetryNote.isEmpty() ? "" : " " + telemetryNote);
+                String summary = decision.summary
+                + (decision.wroteMfnrNight ? " mfnrNight=1" : "")
+                + (decision.appliedAntibandingHz > 0 ? (" ab=" + decision.appliedAntibandingHz) : "")
+                + (telemetryNote.isEmpty() ? "" : " " + telemetryNote);
                 if (jpegBytes != null) {
                     PhotoMetadata meta = new PhotoMetadata(new ByteArrayInputStream(jpegBytes));
                     boolean changed = false;
