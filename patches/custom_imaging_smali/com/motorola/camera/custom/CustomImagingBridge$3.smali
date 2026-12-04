@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1328
+    .line 1340
     iput-object p1, p0, Lcom/motorola/camera/custom/CustomImagingBridge$3;->val$pixels:[I
 
     iput p2, p0, Lcom/motorola/camera/custom/CustomImagingBridge$3;->val$width:I
@@ -47,7 +47,7 @@
 .method public readRows(II[II)V
     .locals 2
 
-    .line 1330
+    .line 1342
     iget-object v0, p0, Lcom/motorola/camera/custom/CustomImagingBridge$3;->val$pixels:[I
 
     iget v1, p0, Lcom/motorola/camera/custom/CustomImagingBridge$3;->val$width:I
@@ -60,14 +60,14 @@
 
     invoke-static {v0, p1, p3, p4, p2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 1331
+    .line 1343
     return-void
 .end method
 
 .method public writeRows(II[II)V
     .locals 2
 
-    .line 1333
+    .line 1345
     iget-object v0, p0, Lcom/motorola/camera/custom/CustomImagingBridge$3;->val$pixels:[I
 
     iget v1, p0, Lcom/motorola/camera/custom/CustomImagingBridge$3;->val$width:I
@@ -80,6 +80,6 @@
 
     invoke-static {p3, p4, v0, p1, p2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 1334
+    .line 1346
     return-void
 .end method

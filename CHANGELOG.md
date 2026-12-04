@@ -1,5 +1,11 @@
 # Changelog — Edge50ultra-Camera-Port (`MotCamera5-Port-ctwo` & `MotCamera4-Mod`)
 
+## v2.1.1 (2026-12-03)
+- **Telemetry Lifecycle Resume Recovery:**
+  - Added `TelemetryCollector.isActive()` and `ensureCameraActive(...)` in [`TelemetryCollector`](patches/custom_imaging_java/src/com/motorola/camera/custom/TelemetryCollector.java) and wired automatic recovery into `CustomImagingBridge.onCameraActivityResumed()` and `applyCaptureRequestOverrides(...)` so returning from Gallery or screen pause without recreating the `CameraCaptureSession` never leaves hardware sensors (`tcs3408`, laser ToF, gyro, `camera-0` thermal) stuck in `sessionUnavailable`.
+- **Solar / Backlit Ultra HDR Headroom Calibration:**
+  - Added `UltraHdrSynthesizer.resolveSynthUhdrHeadroom(...)` in [`UltraHdrSynthesizer`](patches/custom_imaging_java/src/com/motorola/camera/custom/UltraHdrSynthesizer.java) scaling synthesized ISO 21496-1 Gainmaps up to `4.0x` (`2.0 stops`) in bright outdoor/solar/backlit scenes (`lux <= 145` or `EV100 >= 12.0`) while keeping `2.85x` (`1.51 stops`) for standard/indoor captures.
+
 ## v2.1.0 (2026-11-26)
 - **Empirical Photo-Driven Daylight Halo Elimination & Honest HAL Control:**
   - Switched `0.5x` indoor/dusk (`lux > 180`) and `1x`/`2x` bright daylight in [`ScenePostProcSelector`](patches/custom_imaging_java/src/com/motorola/camera/custom/ScenePostProcSelector.java) from `EDGE_FAST` to `EDGE_OFF` so Qualcomm HAL sharpening no longer double-stacks with `zsharp` on high-contrast daylight boundaries (wires/foliage against bright sky).

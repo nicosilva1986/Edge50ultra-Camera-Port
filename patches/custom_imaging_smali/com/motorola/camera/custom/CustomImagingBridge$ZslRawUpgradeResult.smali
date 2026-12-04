@@ -30,24 +30,24 @@
 .method constructor <init>([I[FIZZ)V
     .locals 0
 
-    .line 1701
+    .line 1713
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1702
+    .line 1714
     iput-object p1, p0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->argb:[I
 
-    .line 1703
+    .line 1715
     iput-object p2, p0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->linearPeak:[F
 
-    .line 1704
+    .line 1716
     iput p3, p0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->acceptedFrames:I
 
-    .line 1705
+    .line 1717
     iput-boolean p4, p0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->usedGpu:Z
 
-    .line 1706
+    .line 1718
     iput-boolean p5, p0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->displayP3:Z
 
-    .line 1707
+    .line 1719
     return-void
 .end method

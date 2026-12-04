@@ -19,6 +19,18 @@ public final class UltraHdrSynthesizer {
     public static final float MIN_MEANINGFUL_HEADROOM = 1.06f;
     public static final float MAX_ALLOWED_HEADROOM = 8.0f;
     public static final float DEFAULT_SDR_SHOULDER_HEADROOM = 2.85f;
+    public static final float SOLAR_SDR_SHOULDER_HEADROOM = 4.0f;
+
+    /**
+     * Selects linear HDR peak headroom for synthesized ISO 21496-1 Gainmaps:
+     * {@code 4.0x} ({@code ~2.0 stops}) in bright outdoor/solar/backlit scenes ({@code lux <= 145}
+     * or {@code EV100 >= 12.0}) and {@code 2.85x} ({@code ~1.51 stops}) otherwise.
+     */
+    public static float resolveSynthUhdrHeadroom(float luxIdx, boolean backlit, Float ev100) {
+        boolean brightSolar = (Float.isFinite(luxIdx) && luxIdx > 0f && luxIdx <= 145.0f)
+                || (ev100 != null && Float.isFinite(ev100.floatValue()) && ev100.floatValue() >= 12.0f);
+        return (brightSolar || backlit) ? SOLAR_SDR_SHOULDER_HEADROOM : DEFAULT_SDR_SHOULDER_HEADROOM;
+    }
 
     private static final float[] SRGB_TO_LIN = new float[256];
 

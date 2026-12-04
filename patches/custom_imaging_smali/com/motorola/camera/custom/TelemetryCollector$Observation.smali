@@ -26,35 +26,35 @@
 .method constructor <init>(Lcom/motorola/camera/custom/TelemetryCollector$Series;JJLjava/lang/String;)V
     .locals 2
 
-    .line 747
+    .line 768
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 748
+    .line 769
     iput-object p6, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->reason:Ljava/lang/String;
 
-    .line 749
+    .line 770
     if-nez p1, :cond_0
 
     return-void
 
-    .line 750
+    .line 771
     :cond_0
     monitor-enter p1
 
-    .line 751
+    .line 772
     :try_start_0
     invoke-virtual {p1, p2, p3}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->atOrBefore(J)I
 
     move-result p6
 
-    .line 752
+    .line 773
     if-gez p6, :cond_1
 
     monitor-exit p1
 
     return-void
 
-    .line 753
+    .line 774
     :cond_1
     iget-object v0, p1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
 
@@ -66,7 +66,7 @@
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->timestamp:Ljava/lang/Long;
 
-    .line 754
+    .line 775
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->timestamp:Ljava/lang/Long;
 
     invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
@@ -79,23 +79,23 @@
 
     if-lez p2, :cond_2
 
-    .line 755
+    .line 776
     const-string p2, "stale"
 
     iput-object p2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->reason:Ljava/lang/String;
 
-    .line 756
+    .line 777
     monitor-exit p1
 
     return-void
 
-    .line 758
+    .line 779
     :cond_2
     iget p2, p1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->width:I
 
     mul-int/2addr p2, p6
 
-    .line 759
+    .line 780
     iget-object p3, p1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     iget-object p4, p1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->sizes:[I
@@ -110,18 +110,18 @@
 
     iput-object p2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
-    .line 760
+    .line 781
     const/4 p2, 0x0
 
     iput-object p2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->reason:Ljava/lang/String;
 
-    .line 761
+    .line 782
     monitor-exit p1
 
-    .line 762
+    .line 783
     return-void
 
-    .line 761
+    .line 782
     :catchall_0
     move-exception p2
 
@@ -137,7 +137,7 @@
 .method channel(I)Ljava/lang/Float;
     .locals 2
 
-    .line 765
+    .line 786
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
     if-eqz v0, :cond_1
@@ -172,7 +172,7 @@
 
     goto :goto_0
 
-    .line 766
+    .line 787
     :cond_0
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
@@ -184,7 +184,7 @@
 
     return-object p1
 
-    .line 765
+    .line 786
     :cond_1
     :goto_0
     const/4 p1, 0x0
@@ -204,12 +204,12 @@
         }
     .end annotation
 
-    .line 770
+    .line 791
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 771
+    .line 792
     iget-object v1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->timestamp:Ljava/lang/Long;
 
     if-nez v1, :cond_0
@@ -230,20 +230,20 @@
 
     invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 772
+    .line 793
     const-string v1, "reason"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->reason:Ljava/lang/String;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 773
+    .line 794
     const-string v1, "raw"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 774
+    .line 795
     return-object v0
 .end method

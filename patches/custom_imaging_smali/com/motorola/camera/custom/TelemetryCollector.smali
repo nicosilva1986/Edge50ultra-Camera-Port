@@ -247,7 +247,7 @@
 .method private static appendJson(Ljava/lang/StringBuilder;Ljava/lang/Object;)V
     .locals 5
 
-    .line 1240
+    .line 1261
     instance-of v0, p1, Ljava/util/Map;
 
     const/16 v1, 0x2c
@@ -256,15 +256,15 @@
 
     if-eqz v0, :cond_2
 
-    .line 1241
+    .line 1262
     const/16 v0, 0x7b
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1242
+    .line 1263
     nop
 
-    .line 1243
+    .line 1264
     check-cast p1, Ljava/util/Map;
 
     invoke-interface {p1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
@@ -290,16 +290,16 @@
 
     check-cast v3, Ljava/util/Map$Entry;
 
-    .line 1244
+    .line 1265
     if-nez v0, :cond_0
 
     invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1245
+    .line 1266
     :cond_0
     nop
 
-    .line 1246
+    .line 1267
     invoke-interface {v3}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v0
@@ -318,25 +318,25 @@
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1247
+    .line 1268
     invoke-interface {v3}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v0
 
     invoke-static {p0, v0}, Lcom/motorola/camera/custom/TelemetryCollector;->appendJson(Ljava/lang/StringBuilder;Ljava/lang/Object;)V
 
-    .line 1248
+    .line 1269
     move v0, v2
 
     goto :goto_0
 
-    .line 1249
+    .line 1270
     :cond_1
     const/16 p1, 0x7d
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1250
+    .line 1271
     goto :goto_3
 
     :cond_2
@@ -344,15 +344,15 @@
 
     if-eqz v0, :cond_5
 
-    .line 1251
+    .line 1272
     const/16 v0, 0x5b
 
     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1252
+    .line 1273
     check-cast p1, [F
 
-    .line 1253
+    .line 1274
     nop
 
     :goto_1
@@ -360,12 +360,12 @@
 
     if-ge v2, v0, :cond_4
 
-    .line 1254
+    .line 1275
     if-eqz v2, :cond_3
 
     invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1255
+    .line 1276
     :cond_3
     aget v0, p1, v2
 
@@ -375,18 +375,18 @@
 
     invoke-static {p0, v0}, Lcom/motorola/camera/custom/TelemetryCollector;->appendJson(Ljava/lang/StringBuilder;Ljava/lang/Object;)V
 
-    .line 1253
+    .line 1274
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_1
 
-    .line 1257
+    .line 1278
     :cond_4
     const/16 p1, 0x5d
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 1258
+    .line 1279
     goto :goto_3
 
     :cond_5
@@ -394,7 +394,7 @@
 
     if-eqz v0, :cond_7
 
-    .line 1259
+    .line 1280
     move-object v0, p1
 
     check-cast v0, Ljava/lang/Number;
@@ -423,18 +423,18 @@
 
     goto :goto_3
 
-    .line 1260
+    .line 1281
     :cond_7
     instance-of v0, p1, Ljava/lang/Boolean;
 
     if-eqz v0, :cond_8
 
-    .line 1261
+    .line 1282
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     goto :goto_3
 
-    .line 1263
+    .line 1284
     :cond_8
     check-cast p1, Ljava/lang/String;
 
@@ -444,7 +444,7 @@
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1265
+    .line 1286
     :goto_3
     return-void
 .end method
@@ -452,28 +452,28 @@
 .method public static buildConciseExifNote(Landroid/hardware/camera2/TotalCaptureResult;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;Ljava/lang/String;III)Ljava/lang/String;
     .locals 4
 
-    .line 1158
+    .line 1179
     const-string v0, "SENSOR_SENSITIVITY"
 
     invoke-static {p0, v0}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 1159
+    .line 1180
     const-string v1, "SENSOR_EXPOSURE_TIME"
 
     invoke-static {p0, v1}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 1160
+    .line 1181
     const-string v2, "LENS_OPTICAL_STABILIZATION_MODE"
 
     invoke-static {p0, v2}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 1161
+    .line 1182
     if-eqz p1, :cond_0
 
     iget-object v2, p1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->oisMode:Ljava/lang/Integer;
@@ -484,7 +484,7 @@
 
     goto :goto_0
 
-    .line 1162
+    .line 1183
     :cond_0
     instance-of v2, p0, Ljava/lang/Integer;
 
@@ -497,7 +497,7 @@
     :cond_1
     const/4 p0, 0x0
 
-    .line 1163
+    .line 1184
     :goto_0
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -505,7 +505,7 @@
 
     invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 1164
+    .line 1185
     const-string v3, "telemetry=1 capture="
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -520,7 +520,7 @@
 
     move-result-object p2
 
-    .line 1165
+    .line 1186
     const-string v3, " look="
 
     invoke-virtual {p2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -531,7 +531,7 @@
 
     move-result-object p2
 
-    .line 1166
+    .line 1187
     const-string p3, " bokeh="
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -542,7 +542,7 @@
 
     move-result-object p2
 
-    .line 1167
+    .line 1188
     const-string p3, " profile="
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -551,7 +551,7 @@
 
     invoke-virtual {p2, p5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 1168
+    .line 1189
     if-eqz v0, :cond_2
 
     const-string p2, " ISO="
@@ -562,7 +562,7 @@
 
     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    .line 1169
+    .line 1190
     :cond_2
     if-eqz v1, :cond_3
 
@@ -574,7 +574,7 @@
 
     invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    .line 1170
+    .line 1191
     :cond_3
     if-eqz p1, :cond_4
 
@@ -594,7 +594,7 @@
 
     if-eqz p2, :cond_4
 
-    .line 1171
+    .line 1192
     const-string p2, " iqLuxIdx="
 
     invoke-virtual {v2, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -605,7 +605,7 @@
 
     invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    .line 1173
+    .line 1194
     :cond_4
     if-eqz p0, :cond_5
 
@@ -617,11 +617,11 @@
 
     invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    .line 1174
+    .line 1195
     :cond_5
     if-eqz p1, :cond_b
 
-    .line 1175
+    .line 1196
     iget-object p0, p1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->aeFps:Ljava/lang/Integer;
 
     if-eqz p0, :cond_6
@@ -636,7 +636,7 @@
 
     invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    .line 1176
+    .line 1197
     :cond_6
     iget-object p0, p1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->mergeCount:Ljava/lang/Integer;
 
@@ -652,7 +652,7 @@
 
     invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
-    .line 1177
+    .line 1198
     :cond_7
     iget-object p0, p1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->gapMs:Ljava/lang/Float;
 
@@ -670,7 +670,7 @@
 
     if-eqz p0, :cond_8
 
-    .line 1178
+    .line 1199
     const-string p0, " gapMs="
 
     invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -693,7 +693,7 @@
 
     invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1180
+    .line 1201
     :cond_8
     iget-object p0, p1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->focusSpreadD:Ljava/lang/Float;
 
@@ -711,7 +711,7 @@
 
     if-eqz p0, :cond_9
 
-    .line 1181
+    .line 1202
     const-string p0, " focusSpreadD="
 
     invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -734,7 +734,7 @@
 
     invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1183
+    .line 1204
     :cond_9
     sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -750,7 +750,7 @@
 
     invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1184
+    .line 1205
     :cond_a
     iget-object p0, p1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->depthSource:Ljava/lang/String;
 
@@ -774,7 +774,7 @@
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1186
+    .line 1207
     :cond_b
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -786,15 +786,15 @@
 .method public static buildShotTelemetryJson(Landroid/hardware/camera2/TotalCaptureResult;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;Ljava/lang/String;III)Ljava/lang/String;
     .locals 7
 
-    .line 834
+    .line 855
     nop
 
-    .line 835
+    .line 856
     invoke-static {p0, p1}, Lcom/motorola/camera/custom/TelemetryCollector;->sampleCompass(Landroid/hardware/camera2/TotalCaptureResult;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;)Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;
 
     move-result-object v6
 
-    .line 834
+    .line 855
     move-object v0, p0
 
     move-object v1, p1
@@ -817,7 +817,7 @@
 .method public static buildShotTelemetryJson(Landroid/hardware/camera2/TotalCaptureResult;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;Ljava/lang/String;IIILcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)Ljava/lang/String;
     .locals 18
 
-    .line 841
+    .line 862
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -826,7 +826,7 @@
 
     invoke-direct {v2}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 842
+    .line 863
     const/4 v3, 0x1
 
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -837,7 +837,7 @@
 
     invoke-interface {v2, v5, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 843
+    .line 864
     if-nez v1, :cond_0
 
     const/4 v6, 0x0
@@ -852,7 +852,7 @@
 
     invoke-interface {v2, v7, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 844
+    .line 865
     if-nez v1, :cond_1
 
     const/4 v6, 0x0
@@ -867,7 +867,7 @@
 
     invoke-interface {v2, v7, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 845
+    .line 866
     if-nez v1, :cond_2
 
     const/4 v6, 0x0
@@ -882,7 +882,7 @@
 
     invoke-interface {v2, v7, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 846
+    .line 867
     const-string v6, "captureMethod"
 
     invoke-static/range {p2 .. p2}, Lcom/motorola/camera/custom/TelemetryCollector;->method(Ljava/lang/String;)Ljava/lang/String;
@@ -891,7 +891,7 @@
 
     invoke-interface {v2, v6, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 847
+    .line 868
     const-string v6, "lookId"
 
     invoke-static/range {p3 .. p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -900,7 +900,7 @@
 
     invoke-interface {v2, v6, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 848
+    .line 869
     const-string v6, "bokehId"
 
     invoke-static/range {p4 .. p4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -909,7 +909,7 @@
 
     invoke-interface {v2, v6, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 849
+    .line 870
     const-string v6, "profileId"
 
     invoke-static/range {p5 .. p5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -918,7 +918,7 @@
 
     invoke-interface {v2, v6, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 850
+    .line 871
     if-nez v1, :cond_3
 
     const/4 v6, 0x0
@@ -933,12 +933,12 @@
 
     invoke-interface {v2, v7, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 851
+    .line 872
     new-instance v6, Ljava/util/LinkedHashMap;
 
     invoke-direct {v6}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 852
+    .line 873
     sget-object v7, Lcom/motorola/camera/custom/TelemetryCollector;->KEYS:[Ljava/lang/String;
 
     array-length v8, v7
@@ -952,12 +952,12 @@
 
     aget-object v11, v7, v10
 
-    .line 853
+    .line 874
     invoke-static {v0, v11}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v12
 
-    .line 855
+    .line 876
     instance-of v13, v12, Ljava/lang/Long;
 
     if-eqz v13, :cond_4
@@ -969,28 +969,28 @@
     :cond_4
     invoke-interface {v6, v11, v12}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 852
+    .line 873
     add-int/lit8 v10, v10, 0x1
 
     goto :goto_4
 
-    .line 857
+    .line 878
     :cond_5
     const-string v7, "captureResult"
 
     invoke-interface {v2, v7, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 858
+    .line 879
     const-string v7, "STATISTICS_SCENE_FLICKER"
 
     invoke-interface {v6, v7}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v7
 
-    .line 859
+    .line 880
     nop
 
-    .line 860
+    .line 881
     invoke-virtual {v4, v7}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
 
     move-result v4
@@ -1008,7 +1008,7 @@
     :cond_6
     const/4 v4, 0x0
 
-    .line 861
+    .line 882
     :goto_5
     const/4 v8, 0x2
 
@@ -1028,13 +1028,13 @@
 
     move-result-object v4
 
-    .line 862
+    .line 883
     :cond_7
     const-string v7, "cameraSceneMainsClassHz"
 
     invoke-interface {v2, v7, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 863
+    .line 884
     const-string v4, "SENSOR_TIMESTAMP"
 
     invoke-interface {v6, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1055,15 +1055,15 @@
 
     move-result-wide v13
 
-    .line 864
+    .line 885
     sget-object v4, Lcom/motorola/camera/custom/TelemetryCollector;->active:Lcom/motorola/camera/custom/TelemetryCollector$Session;
 
-    .line 865
+    .line 886
     invoke-static {v4, v1, v11, v12}, Lcom/motorola/camera/custom/TelemetryCollector;->reason(Lcom/motorola/camera/custom/TelemetryCollector$Session;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;J)Ljava/lang/String;
 
     move-result-object v6
 
-    .line 866
+    .line 887
     if-nez v6, :cond_8
 
     const-wide/16 v15, 0x0
@@ -1079,7 +1079,7 @@
     :cond_8
     move-object v7, v6
 
-    .line 867
+    .line 888
     :goto_6
     new-array v10, v8, [Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
@@ -1104,7 +1104,7 @@
 
     aget-object v8, v10, v15
 
-    .line 868
+    .line 889
     sget-object v5, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->GYRO:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     if-ne v8, v5, :cond_9
@@ -1120,13 +1120,13 @@
 
     move v15, v9
 
-    .line 869
+    .line 890
     :goto_8
     invoke-static {v4, v8, v7}, Lcom/motorola/camera/custom/TelemetryCollector;->streamReason(Lcom/motorola/camera/custom/TelemetryCollector$Session;Lcom/motorola/camera/custom/TelemetryCollector$Stream;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 870
+    .line 891
     if-eqz v15, :cond_a
 
     const-string v16, "gyro"
@@ -1141,7 +1141,7 @@
 
     move-object/from16 v5, v16
 
-    .line 871
+    .line 892
     if-nez v7, :cond_b
 
     move-object/from16 p5, v7
@@ -1161,7 +1161,7 @@
 
     const/4 v7, 0x0
 
-    .line 872
+    .line 893
     :goto_a
     invoke-virtual {v3, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1174,7 +1174,7 @@
     :cond_c
     move-object/from16 v16, v9
 
-    .line 870
+    .line 891
     move-object v9, v10
 
     move-object v10, v7
@@ -1189,7 +1189,7 @@
 
     invoke-interface {v2, v5, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 867
+    .line 888
     add-int/lit8 v15, v9, 0x1
 
     move/from16 v8, p2
@@ -1204,7 +1204,7 @@
 
     goto :goto_7
 
-    .line 874
+    .line 895
     :cond_d
     move/from16 p2, v8
 
@@ -1214,7 +1214,7 @@
 
     move-result-object v5
 
-    .line 875
+    .line 896
     if-nez v6, :cond_e
 
     iget-object v7, v4, Lcom/motorola/camera/custom/TelemetryCollector$Session;->layout:Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
@@ -1233,19 +1233,19 @@
 
     invoke-interface {v2, v7, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 876
+    .line 897
     sget-object v5, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->ALS:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     invoke-static {v4, v5, v11, v12, v6}, Lcom/motorola/camera/custom/TelemetryCollector;->observe(Lcom/motorola/camera/custom/TelemetryCollector$Session;Lcom/motorola/camera/custom/TelemetryCollector$Stream;JLjava/lang/String;)Lcom/motorola/camera/custom/TelemetryCollector$Observation;
 
     move-result-object v5
 
-    .line 877
+    .line 898
     invoke-virtual {v5}, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->json()Ljava/util/Map;
 
     move-result-object v7
 
-    .line 878
+    .line 899
     if-nez v6, :cond_f
 
     iget-object v8, v4, Lcom/motorola/camera/custom/TelemetryCollector$Session;->sensors:Ljava/util/EnumMap;
@@ -1263,7 +1263,7 @@
     :cond_f
     const/4 v8, 0x0
 
-    .line 880
+    .line 901
     :goto_c
     if-eqz v8, :cond_10
 
@@ -1291,31 +1291,31 @@
 
     invoke-interface {v7, v8, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 881
+    .line 902
     const-string v5, "rearAls"
 
     invoke-interface {v2, v5, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 882
+    .line 903
     sget-object v5, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->TOF:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     invoke-static {v4, v5, v11, v12, v6}, Lcom/motorola/camera/custom/TelemetryCollector;->observe(Lcom/motorola/camera/custom/TelemetryCollector$Session;Lcom/motorola/camera/custom/TelemetryCollector$Stream;JLjava/lang/String;)Lcom/motorola/camera/custom/TelemetryCollector$Observation;
 
     move-result-object v5
 
-    .line 883
+    .line 904
     invoke-virtual {v5}, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->json()Ljava/util/Map;
 
     move-result-object v7
 
-    .line 884
+    .line 905
     iget-object v8, v5, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
     invoke-static {v8}, Lcom/motorola/camera/custom/TelemetryCollector;->decodeCtwoTofDistanceMm([F)Ljava/lang/Float;
 
     move-result-object v8
 
-    .line 885
+    .line 906
     iget-object v9, v5, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
     const/4 v10, 0x4
@@ -1351,7 +1351,7 @@
     :cond_11
     const/4 v9, 0x0
 
-    .line 886
+    .line 907
     :goto_e
     iget-object v13, v5, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
@@ -1390,23 +1390,23 @@
     :cond_12
     const/4 v10, 0x0
 
-    .line 887
+    .line 908
     :goto_f
     const-string v13, "distanceMm"
 
     invoke-interface {v7, v13, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 888
+    .line 909
     const-string v13, "signalCount"
 
     invoke-interface {v7, v13, v9}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 889
+    .line 910
     const-string v9, "statusFlag"
 
     invoke-interface {v7, v9, v10}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 890
+    .line 911
     if-eqz v8, :cond_13
 
     const/4 v5, 0x0
@@ -1430,12 +1430,12 @@
 
     invoke-interface {v7, v8, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 891
+    .line 912
     const-string v5, "rearTof"
 
     invoke-interface {v2, v5, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 893
+    .line 914
     new-instance v10, Lcom/motorola/camera/custom/TelemetryCollector$Observation;
 
     if-nez v6, :cond_15
@@ -1447,7 +1447,7 @@
     :cond_15
     const/4 v4, 0x0
 
-    .line 894
+    .line 915
     :goto_11
     if-nez v6, :cond_16
 
@@ -1467,12 +1467,12 @@
 
     invoke-direct/range {v10 .. v16}, Lcom/motorola/camera/custom/TelemetryCollector$Observation;-><init>(Lcom/motorola/camera/custom/TelemetryCollector$Series;JJLjava/lang/String;)V
 
-    .line 895
+    .line 916
     new-instance v3, Ljava/util/LinkedHashMap;
 
     invoke-direct {v3}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 896
+    .line 917
     iget-object v4, v10, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->timestamp:Ljava/lang/Long;
 
     if-nez v4, :cond_17
@@ -1493,12 +1493,12 @@
 
     invoke-interface {v3, v5, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 897
+    .line 918
     new-instance v4, Ljava/util/LinkedHashMap;
 
     invoke-direct {v4}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 898
+    .line 919
     const/4 v8, 0x0
 
     :goto_14
@@ -1508,7 +1508,7 @@
 
     if-ge v8, v5, :cond_1c
 
-    .line 899
+    .line 920
     iget-object v5, v10, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
     if-eqz v5, :cond_19
@@ -1540,7 +1540,7 @@
     :goto_15
     const/4 v5, 0x0
 
-    .line 900
+    .line 921
     :goto_16
     sget-object v6, Lcom/motorola/camera/custom/TelemetryCollector;->ZONES:[Ljava/lang/String;
 
@@ -1548,7 +1548,7 @@
 
     invoke-interface {v3, v6, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 901
+    .line 922
     if-nez v5, :cond_1b
 
     sget-object v5, Lcom/motorola/camera/custom/TelemetryCollector;->ZONES:[Ljava/lang/String;
@@ -1569,24 +1569,24 @@
     :goto_17
     invoke-interface {v4, v5, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 898
+    .line 919
     :cond_1b
     add-int/lit8 v8, v8, 0x1
 
     goto :goto_14
 
-    .line 903
+    .line 924
     :cond_1c
     const-string v5, "reasons"
 
     invoke-interface {v3, v5, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 904
+    .line 925
     const-string v4, "thermalC"
 
     invoke-interface {v2, v4, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 905
+    .line 926
     if-eqz p6, :cond_1d
 
     move-object/from16 v3, p6
@@ -1607,14 +1607,14 @@
 
     invoke-interface {v2, v4, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 906
+    .line 927
     const-string v3, "LENS_OPTICAL_STABILIZATION_MODE"
 
     invoke-static {v0, v3}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 907
+    .line 928
     if-eqz v1, :cond_1e
 
     iget-object v3, v1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->oisMode:Ljava/lang/Integer;
@@ -1625,7 +1625,7 @@
 
     goto :goto_19
 
-    .line 908
+    .line 929
     :cond_1e
     instance-of v3, v0, Ljava/lang/Integer;
 
@@ -1638,7 +1638,7 @@
     :cond_1f
     const/4 v0, 0x0
 
-    .line 909
+    .line 930
     :goto_19
     const-string v3, "diagnostics"
 
@@ -1672,13 +1672,13 @@
 
     if-eqz v5, :cond_28
 
-    .line 911
+    .line 932
     :cond_20
     new-instance v5, Ljava/util/LinkedHashMap;
 
     invoke-direct {v5}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 912
+    .line 933
     iget-object v6, v1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->gapMs:Ljava/lang/Float;
 
     if-eqz v6, :cond_21
@@ -1701,7 +1701,7 @@
 
     invoke-interface {v5, v6, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 913
+    .line 934
     :cond_21
     iget-object v6, v1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->focusSpreadD:Ljava/lang/Float;
 
@@ -1725,7 +1725,7 @@
 
     invoke-interface {v5, v6, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 914
+    .line 935
     :cond_22
     iget-object v6, v1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->motionRejected:Ljava/lang/Boolean;
 
@@ -1737,7 +1737,7 @@
 
     invoke-interface {v5, v6, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 915
+    .line 936
     :cond_23
     iget-object v6, v1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->aeFps:Ljava/lang/Integer;
 
@@ -1749,13 +1749,13 @@
 
     invoke-interface {v5, v6, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 916
+    .line 937
     :cond_24
     if-eqz v0, :cond_25
 
     invoke-interface {v5, v4, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 917
+    .line 938
     :cond_25
     iget-object v0, v1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->mergeCount:Ljava/lang/Integer;
 
@@ -1767,7 +1767,7 @@
 
     invoke-interface {v5, v0, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 918
+    .line 939
     :cond_26
     iget-object v0, v1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->depthSource:Ljava/lang/String;
 
@@ -1787,41 +1787,41 @@
 
     invoke-interface {v5, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 919
+    .line 940
     :cond_27
     invoke-interface {v2, v3, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     goto :goto_1a
 
-    .line 920
+    .line 941
     :cond_28
     if-eqz v0, :cond_29
 
-    .line 921
+    .line 942
     new-instance v1, Ljava/util/LinkedHashMap;
 
     invoke-direct {v1}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 922
+    .line 943
     invoke-interface {v1, v4, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 923
+    .line 944
     invoke-interface {v2, v3, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     goto :goto_1b
 
-    .line 920
+    .line 941
     :cond_29
     :goto_1a
     nop
 
-    .line 925
+    .line 946
     :goto_1b
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 926
+    .line 947
     const/4 v1, 0x3
 
     new-array v3, v1, [Ljava/lang/String;
@@ -1847,38 +1847,38 @@
 
     aget-object v4, v3, v9
 
-    .line 927
+    .line 948
     const/4 v5, 0x0
 
     invoke-interface {v2, v4, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 928
+    .line 949
     const-string v6, "notPresentOnHardware"
 
     invoke-interface {v0, v4, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 926
+    .line 947
     add-int/lit8 v9, v9, 0x1
 
     goto :goto_1c
 
-    .line 930
+    .line 951
     :cond_2a
     const-string v1, "unavailableReasons"
 
     invoke-interface {v2, v1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 931
+    .line 952
     new-instance v0, Ljava/lang/StringBuilder;
 
     const/16 v1, 0x76c
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 932
+    .line 953
     invoke-static {v0, v2}, Lcom/motorola/camera/custom/TelemetryCollector;->appendJson(Ljava/lang/StringBuilder;Ljava/lang/Object;)V
 
-    .line 933
+    .line 954
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -1900,89 +1900,89 @@
         }
     .end annotation
 
-    .line 1060
+    .line 1081
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 1061
+    .line 1082
     const-string v1, "headingDeg"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->headingDeg:Ljava/lang/Float;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1062
+    .line 1083
     const-string v1, "trueHeadingDeg"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->trueHeadingDeg:Ljava/lang/Float;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1063
+    .line 1084
     const-string v1, "pitchDeg"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->pitchDeg:Ljava/lang/Float;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1064
+    .line 1085
     const-string v1, "rollDeg"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->rollDeg:Ljava/lang/Float;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1065
+    .line 1086
     const-string v1, "accuracy"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->accuracy:Ljava/lang/Integer;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1066
+    .line 1087
     const-string v1, "magneticDeclinationDeg"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->magneticDeclinationDeg:Ljava/lang/Float;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1067
+    .line 1088
     const-string v1, "cardinal"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->cardinal:Ljava/lang/String;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1068
+    .line 1089
     const-string v1, "sunAzimuthDeg"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->sunAzimuthDeg:Ljava/lang/Double;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1069
+    .line 1090
     const-string v1, "sunElevationDeg"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->sunElevationDeg:Ljava/lang/Double;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1070
+    .line 1091
     const-string v1, "cameraSunAngleDeg"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->cameraSunAngleDeg:Ljava/lang/Double;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1071
+    .line 1092
     const-string v1, "ev100"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->ev100:Ljava/lang/Float;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1072
+    .line 1093
     iget-boolean v1, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->physicalOutdoorBacklit:Z
 
     invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
@@ -1993,21 +1993,21 @@
 
     invoke-interface {v0, v2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1073
+    .line 1094
     const-string v1, "status"
 
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->status:Ljava/lang/String;
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1074
+    .line 1095
     const-string v1, "unavailableReason"
 
     iget-object p0, p0, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->unavailableReason:Ljava/lang/String;
 
     invoke-interface {v0, v1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1075
+    .line 1096
     return-object v0
 .end method
 
@@ -2045,7 +2045,7 @@
 .method public static decodeCtwoTofDistanceMm([F)Ljava/lang/Float;
     .locals 3
 
-    .line 190
+    .line 211
     const/4 v0, 0x0
 
     if-eqz p0, :cond_3
@@ -2068,11 +2068,11 @@
 
     goto :goto_1
 
-    .line 191
+    .line 212
     :cond_0
     aget p0, p0, v1
 
-    .line 192
+    .line 213
     const/high16 v1, 0x42480000    # 50.0f
 
     cmpg-float v1, p0, v1
@@ -2087,7 +2087,7 @@
 
     goto :goto_0
 
-    .line 193
+    .line 214
     :cond_1
     invoke-static {p0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
@@ -2095,28 +2095,100 @@
 
     return-object p0
 
-    .line 192
+    .line 213
     :cond_2
     :goto_0
     return-object v0
 
-    .line 190
+    .line 211
     :cond_3
     :goto_1
     return-object v0
 .end method
 
+.method public static declared-synchronized ensureCameraActive(Landroid/content/Context;Ljava/lang/String;ZLcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)V
+    .locals 3
+
+    const-class v0, Lcom/motorola/camera/custom/TelemetryCollector;
+
+    monitor-enter v0
+
+    .line 186
+    :try_start_0
+    sget-object v1, Lcom/motorola/camera/custom/TelemetryCollector;->active:Lcom/motorola/camera/custom/TelemetryCollector$Session;
+
+    .line 187
+    if-eqz v1, :cond_1
+
+    iget-boolean v2, v1, Lcom/motorola/camera/custom/TelemetryCollector$Session;->closed:Z
+
+    if-nez v2, :cond_1
+
+    iget-boolean v2, v1, Lcom/motorola/camera/custom/TelemetryCollector$Session;->front:Z
+
+    if-ne v2, p2, :cond_1
+
+    if-nez p1, :cond_0
+
+    iget-object v1, v1, Lcom/motorola/camera/custom/TelemetryCollector$Session;->cameraId:Ljava/lang/String;
+
+    if-nez v1, :cond_1
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v1, v1, Lcom/motorola/camera/custom/TelemetryCollector$Session;->cameraId:Ljava/lang/String;
+
+    .line 188
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-eqz v1, :cond_1
+
+    .line 189
+    :goto_0
+    monitor-exit v0
+
+    return-void
+
+    .line 191
+    :cond_1
+    :try_start_1
+    invoke-static {p0, p1, p2, p3}, Lcom/motorola/camera/custom/TelemetryCollector;->onCameraActive(Landroid/content/Context;Ljava/lang/String;ZLcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    .line 192
+    monitor-exit v0
+
+    return-void
+
+    .line 185
+    :catchall_0
+    move-exception p0
+
+    :try_start_2
+    monitor-exit v0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    throw p0
+.end method
+
 .method public static escapeJson(Ljava/lang/String;)Ljava/lang/String;
     .locals 7
 
-    .line 1217
+    .line 1238
     if-nez p0, :cond_0
 
     const-string p0, "null"
 
     return-object p0
 
-    .line 1218
+    .line 1239
     :cond_0
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2134,7 +2206,7 @@
 
     move-result-object v0
 
-    .line 1219
+    .line 1240
     const/4 v2, 0x0
 
     :goto_0
@@ -2144,15 +2216,15 @@
 
     if-ge v2, v3, :cond_4
 
-    .line 1220
+    .line 1241
     invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
 
     move-result v3
 
-    .line 1221
+    .line 1242
     sparse-switch v3, :sswitch_data_0
 
-    .line 1230
+    .line 1251
     const/16 v4, 0x20
 
     if-lt v3, v4, :cond_2
@@ -2165,7 +2237,7 @@
 
     goto :goto_1
 
-    .line 1223
+    .line 1244
     :sswitch_0
     const-string v3, "\\\\"
 
@@ -2173,7 +2245,7 @@
 
     goto :goto_3
 
-    .line 1222
+    .line 1243
     :sswitch_1
     const-string v3, "\\\""
 
@@ -2181,7 +2253,7 @@
 
     goto :goto_3
 
-    .line 1227
+    .line 1248
     :sswitch_2
     const-string v3, "\\r"
 
@@ -2189,7 +2261,7 @@
 
     goto :goto_3
 
-    .line 1225
+    .line 1246
     :sswitch_3
     const-string v3, "\\f"
 
@@ -2197,7 +2269,7 @@
 
     goto :goto_3
 
-    .line 1226
+    .line 1247
     :sswitch_4
     const-string v3, "\\n"
 
@@ -2205,7 +2277,7 @@
 
     goto :goto_3
 
-    .line 1228
+    .line 1249
     :sswitch_5
     const-string v3, "\\t"
 
@@ -2213,7 +2285,7 @@
 
     goto :goto_3
 
-    .line 1224
+    .line 1245
     :sswitch_6
     const-string v3, "\\b"
 
@@ -2221,20 +2293,20 @@
 
     goto :goto_3
 
-    .line 1233
+    .line 1254
     :cond_1
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     goto :goto_3
 
-    .line 1231
+    .line 1252
     :cond_2
     :goto_1
     const-string v4, "\\u"
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1232
+    .line 1253
     const/16 v4, 0xc
 
     :goto_2
@@ -2256,14 +2328,14 @@
 
     goto :goto_2
 
-    .line 1219
+    .line 1240
     :cond_3
     :goto_3
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 1236
+    .line 1257
     :cond_4
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
@@ -2290,7 +2362,7 @@
 .method public static estimateCctKelvin(DDD[D)Ljava/lang/Double;
     .locals 11
 
-    .line 473
+    .line 494
     move-object/from16 v0, p6
 
     const-wide/16 v1, 0x0
@@ -2319,7 +2391,7 @@
 
     goto/16 :goto_1
 
-    .line 474
+    .line 495
     :cond_0
     const/4 v3, 0x0
 
@@ -2343,7 +2415,7 @@
 
     add-double/2addr v5, v7
 
-    .line 475
+    .line 496
     const/4 v3, 0x3
 
     aget-wide v7, v0, v3
@@ -2366,7 +2438,7 @@
 
     add-double/2addr v7, v9
 
-    .line 476
+    .line 497
     const/4 v3, 0x6
 
     aget-wide v9, v0, v3
@@ -2389,12 +2461,12 @@
 
     add-double/2addr v9, p0
 
-    .line 477
+    .line 498
     add-double p0, v5, v7
 
     add-double/2addr p0, v9
 
-    .line 478
+    .line 499
     cmpl-double v0, v5, v1
 
     if-lez v0, :cond_4
@@ -2415,13 +2487,13 @@
 
     goto :goto_0
 
-    .line 479
+    .line 500
     :cond_1
     div-double/2addr v5, p0
 
     div-double/2addr v7, p0
 
-    .line 480
+    .line 501
     const-wide p0, 0x3fc7c84b5dcc63f1L    # 0.1858
 
     sub-double v0, v7, p0
@@ -2438,7 +2510,7 @@
 
     return-object v4
 
-    .line 481
+    .line 502
     :cond_2
     const-wide v0, 0x3fd53f7ced916873L    # 0.332
 
@@ -2448,7 +2520,7 @@
 
     div-double/2addr v5, p0
 
-    .line 482
+    .line 503
     const-wide p0, 0x407c100000000000L    # 449.0
 
     mul-double/2addr p0, v5
@@ -2469,7 +2541,7 @@
 
     add-double/2addr p0, v0
 
-    .line 483
+    .line 504
     const-wide v0, 0x40a6440000000000L    # 2850.0
 
     cmpl-double v0, p0, v0
@@ -2489,12 +2561,12 @@
     :cond_3
     return-object v4
 
-    .line 478
+    .line 499
     :cond_4
     :goto_0
     return-object v4
 
-    .line 473
+    .line 494
     :cond_5
     :goto_1
     return-object v4
@@ -2503,7 +2575,7 @@
 .method public static estimateIrCompensatedCctK(FLjava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;FLjava/lang/Float;F)F
     .locals 0
 
-    .line 203
+    .line 224
     invoke-static {p0}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result p1
@@ -2514,7 +2586,7 @@
 
     return p0
 
-    .line 204
+    .line 225
     :cond_0
     const/high16 p1, 0x44fa0000    # 2000.0f
 
@@ -2542,7 +2614,7 @@
 
     goto :goto_1
 
-    .line 207
+    .line 228
     :cond_1
     invoke-virtual {p5}, Ljava/lang/Float;->floatValue()F
 
@@ -2550,7 +2622,7 @@
 
     div-float/2addr p3, p4
 
-    .line 208
+    .line 229
     invoke-static {p3}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result p4
@@ -2565,7 +2637,7 @@
 
     goto :goto_0
 
-    .line 211
+    .line 232
     :cond_2
     sub-float/2addr p6, p1
 
@@ -2583,7 +2655,7 @@
 
     move-result p1
 
-    .line 212
+    .line 233
     sub-float/2addr p3, p4
 
     const/high16 p4, 0x45480000    # 3200.0f
@@ -2602,10 +2674,10 @@
 
     mul-float/2addr p2, p1
 
-    .line 213
+    .line 234
     add-float/2addr p0, p2
 
-    .line 214
+    .line 235
     const p1, 0x463b8000    # 12000.0f
 
     invoke-static {p1, p0}, Ljava/lang/Math;->min(FF)F
@@ -2620,12 +2692,12 @@
 
     return p0
 
-    .line 209
+    .line 230
     :cond_3
     :goto_0
     return p0
 
-    .line 205
+    .line 226
     :cond_4
     :goto_1
     return p0
@@ -2634,7 +2706,7 @@
 .method private static finiteArray([F)[F
     .locals 3
 
-    .line 722
+    .line 743
     array-length v0, p0
 
     const/4 v1, 0x0
@@ -2659,7 +2731,7 @@
 
     goto :goto_0
 
-    .line 723
+    .line 744
     :cond_1
     return-object p0
 .end method
@@ -2667,7 +2739,7 @@
 .method public static gyroExcursionRad([J[[F)Ljava/lang/Double;
     .locals 26
 
-    .line 612
+    .line 633
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -2694,7 +2766,7 @@
 
     goto/16 :goto_3
 
-    .line 613
+    .line 634
     :cond_0
     new-instance v6, Lcom/motorola/camera/custom/TelemetryCollector$Integral;
 
@@ -2702,7 +2774,7 @@
 
     invoke-direct {v6, v3}, Lcom/motorola/camera/custom/TelemetryCollector$Integral;-><init>(Z)V
 
-    .line 614
+    .line 635
     const/4 v5, 0x0
 
     move v7, v5
@@ -2712,7 +2784,7 @@
 
     if-ge v7, v8, :cond_5
 
-    .line 615
+    .line 636
     aget-wide v8, v0, v7
 
     const-wide/16 v10, 0x0
@@ -2733,7 +2805,7 @@
 
     goto/16 :goto_2
 
-    .line 616
+    .line 637
     :cond_1
     if-nez v7, :cond_2
 
@@ -2747,7 +2819,7 @@
 
     goto :goto_1
 
-    .line 617
+    .line 638
     :cond_2
     aget-wide v8, v0, v7
 
@@ -2761,13 +2833,13 @@
 
     return-object v2
 
-    .line 618
+    .line 639
     :cond_3
     aget-object v8, v1, v10
 
     aget-object v9, v1, v7
 
-    .line 619
+    .line 640
     aget-wide v11, v0, v7
 
     aget-wide v13, v0, v10
@@ -2830,7 +2902,7 @@
 
     invoke-virtual/range {v6 .. v20}, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->step(DDDDDDD)V
 
-    .line 614
+    .line 635
     :goto_1
     add-int/lit8 v7, v5, 0x1
 
@@ -2848,14 +2920,14 @@
 
     goto :goto_0
 
-    .line 615
+    .line 636
     :cond_4
     move-object/from16 v21, v2
 
     :goto_2
     return-object v21
 
-    .line 621
+    .line 642
     :cond_5
     iget-wide v0, v6, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->excursion:D
 
@@ -2865,7 +2937,7 @@
 
     return-object v0
 
-    .line 612
+    .line 633
     :cond_6
     move-object/from16 v21, v2
 
@@ -2876,12 +2948,12 @@
 .method public static interFrameGyroShiftPx(JJF)[F
     .locals 32
 
-    .line 543
+    .line 564
     move/from16 v0, p4
 
     sget-object v1, Lcom/motorola/camera/custom/TelemetryCollector;->active:Lcom/motorola/camera/custom/TelemetryCollector$Session;
 
-    .line 544
+    .line 565
     const/4 v2, 0x0
 
     if-eqz v1, :cond_c
@@ -2906,7 +2978,7 @@
 
     goto/16 :goto_4
 
-    .line 545
+    .line 566
     :cond_0
     sub-long v5, p2, p0
 
@@ -2914,7 +2986,7 @@
 
     move-result-wide v5
 
-    .line 546
+    .line 567
     cmp-long v7, v5, v3
 
     const/4 v8, 0x2
@@ -2927,7 +2999,7 @@
 
     return-object v0
 
-    .line 547
+    .line 568
     :cond_1
     const-wide/32 v9, 0x1dcd6500
 
@@ -2937,13 +3009,13 @@
 
     return-object v2
 
-    .line 548
+    .line 569
     :cond_2
     invoke-static/range {p0 .. p3}, Ljava/lang/Math;->min(JJ)J
 
     move-result-wide v9
 
-    .line 549
+    .line 570
     cmp-long v7, p2, p0
 
     if-ltz v7, :cond_3
@@ -2955,7 +3027,7 @@
     :cond_3
     const/high16 v7, -0x40800000    # -1.0f
 
-    .line 550
+    .line 571
     :goto_0
     iget-object v1, v1, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
 
@@ -2967,16 +3039,16 @@
 
     check-cast v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;
 
-    .line 551
+    .line 572
     if-nez v1, :cond_4
 
     return-object v2
 
-    .line 552
+    .line 573
     :cond_4
     monitor-enter v1
 
-    .line 553
+    .line 574
     :try_start_0
     invoke-virtual {v1, v9, v10}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->lowerBound(J)I
 
@@ -2988,7 +3060,7 @@
 
     move-result v12
 
-    .line 554
+    .line 575
     iget v13, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
     if-eq v11, v13, :cond_b
@@ -3001,7 +3073,7 @@
 
     goto/16 :goto_3
 
-    .line 555
+    .line 576
     :cond_5
     iget-object v13, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
 
@@ -3017,7 +3089,7 @@
 
     add-int/lit8 v11, v11, -0x1
 
-    .line 556
+    .line 577
     :cond_6
     if-gez v11, :cond_7
 
@@ -3025,14 +3097,14 @@
 
     return-object v2
 
-    .line 557
+    .line 578
     :cond_7
     nop
 
-    .line 558
+    .line 579
     nop
 
-    .line 559
+    .line 580
     const-wide/16 v13, 0x0
 
     move-wide v15, v13
@@ -3040,7 +3112,7 @@
     :goto_1
     if-ge v11, v12, :cond_a
 
-    .line 560
+    .line 581
     invoke-virtual {v1, v11}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->slot(I)I
 
     move-result v17
@@ -3051,7 +3123,7 @@
 
     move-result v18
 
-    .line 561
+    .line 582
     move-object/from16 v19, v2
 
     iget-object v2, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
@@ -3070,7 +3142,7 @@
 
     sub-long v10, v8, v3
 
-    .line 562
+    .line 583
     cmp-long v2, v10, v20
 
     if-lez v2, :cond_9
@@ -3083,7 +3155,7 @@
 
     goto/16 :goto_2
 
-    .line 563
+    .line 584
     :cond_8
     move/from16 p1, v12
 
@@ -3099,7 +3171,7 @@
 
     move-result-wide v8
 
-    .line 564
+    .line 585
     move-wide/from16 v24, v3
 
     sub-long v2, v22, v24
@@ -3118,7 +3190,7 @@
 
     div-double/2addr v2, v10
 
-    .line 565
+    .line 586
     iget v4, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->width:I
 
     mul-int v17, v17, v4
@@ -3127,7 +3199,7 @@
 
     mul-int v18, v18, v4
 
-    .line 566
+    .line 587
     iget-object v4, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     aget v4, v4, v17
@@ -3144,7 +3216,7 @@
 
     float-to-double v2, v4
 
-    .line 567
+    .line 588
     iget-object v4, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     aget v4, v4, v18
@@ -3167,7 +3239,7 @@
 
     sub-double v2, v2, v28
 
-    .line 568
+    .line 589
     const-wide/high16 v30, 0x3fe0000000000000L    # 0.5
 
     add-double v24, v26, v24
@@ -3178,12 +3250,12 @@
 
     add-double v10, v10, v17
 
-    .line 569
+    .line 590
     mul-double v24, v24, v2
 
     add-double v2, v28, v24
 
-    .line 570
+    .line 591
     sub-long v8, v8, v22
 
     long-to-double v8, v8
@@ -3192,17 +3264,17 @@
 
     div-double v8, v8, v17
 
-    .line 571
+    .line 592
     mul-double/2addr v10, v8
 
     add-double/2addr v15, v10
 
-    .line 572
+    .line 593
     mul-double/2addr v2, v8
 
     add-double v2, p2, v2
 
-    .line 559
+    .line 580
     move/from16 v11, p0
 
     move-wide v9, v12
@@ -3219,14 +3291,14 @@
 
     goto/16 :goto_1
 
-    .line 562
+    .line 583
     :cond_9
     :goto_2
     monitor-exit v1
 
     return-object v19
 
-    .line 575
+    .line 596
     :cond_a
     move-wide/from16 p2, v13
 
@@ -3252,7 +3324,7 @@
 
     double-to-float v0, v8
 
-    .line 576
+    .line 597
     mul-double/2addr v2, v15
 
     mul-double/2addr v2, v4
@@ -3267,7 +3339,7 @@
 
     double-to-float v2, v2
 
-    .line 577
+    .line 598
     const/4 v3, 0x2
 
     new-array v3, v3, [F
@@ -3284,7 +3356,7 @@
 
     return-object v3
 
-    .line 554
+    .line 575
     :cond_b
     move-object/from16 v19, v2
 
@@ -3293,7 +3365,7 @@
 
     return-object v19
 
-    .line 578
+    .line 599
     :catchall_0
     move-exception v0
 
@@ -3303,7 +3375,7 @@
 
     throw v0
 
-    .line 544
+    .line 565
     :cond_c
     move-object/from16 v19, v2
 
@@ -3319,10 +3391,34 @@
     .end array-data
 .end method
 
+.method public static isActive()Z
+    .locals 1
+
+    .line 175
+    sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector;->active:Lcom/motorola/camera/custom/TelemetryCollector$Session;
+
+    .line 176
+    if-eqz v0, :cond_0
+
+    iget-boolean v0, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->closed:Z
+
+    if-nez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    return v0
+.end method
+
 .method private static isSaveLocationAllowed()Z
     .locals 7
 
-    .line 1080
+    .line 1101
     const/4 v0, 0x1
 
     :try_start_0
@@ -3332,7 +3428,7 @@
 
     move-result-object v1
 
-    .line 1081
+    .line 1102
     const-string v2, "getPreferences"
 
     const/4 v3, 0x0
@@ -3351,10 +3447,10 @@
 
     move-result-object v1
 
-    .line 1082
+    .line 1103
     if-eqz v1, :cond_0
 
-    .line 1083
+    .line 1104
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -3377,7 +3473,7 @@
 
     move-result-object v2
 
-    .line 1084
+    .line 1105
     const-string v4, "com.motorola.camera.geo_location_state"
 
     sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
@@ -3390,7 +3486,7 @@
 
     move-result-object v1
 
-    .line 1085
+    .line 1106
     sget-object v2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
     invoke-virtual {v2, v1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
@@ -3403,24 +3499,24 @@
 
     return v3
 
-    .line 1087
+    .line 1108
     :catchall_0
     move-exception v1
 
     :cond_0
     nop
 
-    .line 1088
+    .line 1109
     return v0
 .end method
 
 .method public static latestCamera0TempC()Ljava/lang/Float;
     .locals 5
 
-    .line 236
+    .line 257
     sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector;->active:Lcom/motorola/camera/custom/TelemetryCollector$Session;
 
-    .line 237
+    .line 258
     const/4 v1, 0x0
 
     if-eqz v0, :cond_4
@@ -3431,14 +3527,14 @@
 
     goto :goto_0
 
-    .line 238
+    .line 259
     :cond_0
     iget-object v0, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thermal:Lcom/motorola/camera/custom/TelemetryCollector$Series;
 
-    .line 239
+    .line 260
     monitor-enter v0
 
-    .line 240
+    .line 261
     :try_start_0
     iget v2, v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
@@ -3448,7 +3544,7 @@
 
     return-object v1
 
-    .line 241
+    .line 262
     :cond_1
     iget v2, v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
@@ -3460,7 +3556,7 @@
 
     move-result v2
 
-    .line 242
+    .line 263
     iget-object v4, v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->sizes:[I
 
     aget v4, v4, v2
@@ -3471,7 +3567,7 @@
 
     return-object v1
 
-    .line 243
+    .line 264
     :cond_2
     iget-object v3, v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
@@ -3481,7 +3577,7 @@
 
     aget v2, v3, v2
 
-    .line 244
+    .line 265
     invoke-static {v2}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result v3
@@ -3509,7 +3605,7 @@
 
     return-object v1
 
-    .line 245
+    .line 266
     :catchall_0
     move-exception v1
 
@@ -3519,7 +3615,7 @@
 
     throw v1
 
-    .line 237
+    .line 258
     :cond_4
     :goto_0
     return-object v1
@@ -3528,10 +3624,10 @@
 .method public static latestGyroExcursionRad(JJ)F
     .locals 9
 
-    .line 527
+    .line 548
     sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector;->active:Lcom/motorola/camera/custom/TelemetryCollector$Session;
 
-    .line 528
+    .line 549
     const/high16 v1, -0x40800000    # -1.0f
 
     if-eqz v0, :cond_2
@@ -3548,7 +3644,7 @@
 
     goto :goto_0
 
-    .line 530
+    .line 551
     :cond_0
     :try_start_0
     iget-object v0, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
@@ -3575,14 +3671,14 @@
 
     move-result-object p0
 
-    .line 531
+    .line 552
     const-string p1, "angularExcursionRad"
 
     invoke-interface {p0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 532
+    .line 553
     instance-of p1, p0, Ljava/lang/Number;
 
     if-eqz p1, :cond_1
@@ -3598,14 +3694,14 @@
     :cond_1
     return v1
 
-    .line 533
+    .line 554
     :catchall_0
     move-exception v0
 
-    .line 534
+    .line 555
     return v1
 
-    .line 528
+    .line 549
     :cond_2
     :goto_0
     return v1
@@ -3614,10 +3710,10 @@
 .method public static latestRearAmbientCctK()F
     .locals 14
 
-    .line 586
+    .line 607
     sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector;->active:Lcom/motorola/camera/custom/TelemetryCollector$Session;
 
-    .line 587
+    .line 608
     const/high16 v1, 0x7fc00000    # Float.NaN
 
     if-eqz v0, :cond_8
@@ -3640,7 +3736,7 @@
 
     goto/16 :goto_3
 
-    .line 588
+    .line 609
     :cond_0
     iget-object v2, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
 
@@ -3652,16 +3748,16 @@
 
     check-cast v2, Lcom/motorola/camera/custom/TelemetryCollector$Series;
 
-    .line 589
+    .line 610
     if-nez v2, :cond_1
 
     return v1
 
-    .line 590
+    .line 611
     :cond_1
     monitor-enter v2
 
-    .line 591
+    .line 612
     :try_start_0
     iget v3, v2, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
@@ -3671,7 +3767,7 @@
 
     return v1
 
-    .line 592
+    .line 613
     :cond_2
     iget v3, v2, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
@@ -3681,12 +3777,12 @@
 
     move-result v3
 
-    .line 593
+    .line 614
     iget-object v4, v2, Lcom/motorola/camera/custom/TelemetryCollector$Series;->sizes:[I
 
     aget v4, v4, v3
 
-    .line 594
+    .line 615
     const/4 v5, 0x6
 
     if-ge v4, v5, :cond_3
@@ -3695,13 +3791,13 @@
 
     return v1
 
-    .line 595
+    .line 616
     :cond_3
     iget v5, v2, Lcom/motorola/camera/custom/TelemetryCollector$Series;->width:I
 
     mul-int/2addr v3, v5
 
-    .line 596
+    .line 617
     iget-object v5, v2, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     iget-object v6, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->layout:Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
@@ -3714,7 +3810,7 @@
 
     aget v7, v5, v6
 
-    .line 597
+    .line 618
     iget-object v5, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->layout:Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
 
     invoke-static {v5}, Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;->-$$Nest$fgetdriverLuxChannel(Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)I
@@ -3733,7 +3829,7 @@
 
     if-ge v5, v4, :cond_4
 
-    .line 598
+    .line 619
     iget-object v5, v2, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     iget-object v8, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->layout:Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
@@ -3753,7 +3849,7 @@
     :cond_4
     move v13, v6
 
-    .line 599
+    .line 620
     :goto_0
     iget-object v5, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->layout:Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
 
@@ -3777,7 +3873,7 @@
 
     if-ge v5, v4, :cond_5
 
-    .line 600
+    .line 621
     iget-object v5, v2, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     iget-object v6, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->layout:Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
@@ -3800,7 +3896,7 @@
     :goto_1
     move v11, v6
 
-    .line 601
+    .line 622
     iget-object v5, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->layout:Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
 
     invoke-static {v5}, Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;->-$$Nest$fgetchannels(Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)[I
@@ -3823,7 +3919,7 @@
 
     if-ge v5, v4, :cond_6
 
-    .line 602
+    .line 623
     iget-object v4, v2, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     iget-object v0, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->layout:Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
@@ -3850,7 +3946,7 @@
     :goto_2
     move-object v12, v0
 
-    .line 603
+    .line 624
     invoke-static {v7}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result v0
@@ -3881,7 +3977,7 @@
 
     if-ltz v0, :cond_7
 
-    .line 604
+    .line 625
     const/4 v9, 0x0
 
     const/4 v10, 0x0
@@ -3896,13 +3992,13 @@
 
     return v0
 
-    .line 606
+    .line 627
     :cond_7
     monitor-exit v2
 
     return v1
 
-    .line 607
+    .line 628
     :catchall_0
     move-exception v0
 
@@ -3912,7 +4008,7 @@
 
     throw v0
 
-    .line 587
+    .line 608
     :cond_8
     :goto_3
     return v1
@@ -3921,10 +4017,10 @@
 .method public static latestRearTofDistanceMm()Ljava/lang/Float;
     .locals 5
 
-    .line 219
+    .line 240
     sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector;->active:Lcom/motorola/camera/custom/TelemetryCollector$Session;
 
-    .line 220
+    .line 241
     const/4 v1, 0x0
 
     if-eqz v0, :cond_4
@@ -3939,7 +4035,7 @@
 
     goto :goto_0
 
-    .line 221
+    .line 242
     :cond_0
     iget-object v0, v0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
 
@@ -3951,16 +4047,16 @@
 
     check-cast v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;
 
-    .line 222
+    .line 243
     if-nez v0, :cond_1
 
     return-object v1
 
-    .line 223
+    .line 244
     :cond_1
     monitor-enter v0
 
-    .line 224
+    .line 245
     :try_start_0
     iget v2, v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
@@ -3970,7 +4066,7 @@
 
     return-object v1
 
-    .line 225
+    .line 246
     :cond_2
     iget v2, v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
@@ -3980,12 +4076,12 @@
 
     move-result v2
 
-    .line 226
+    .line 247
     iget-object v3, v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->sizes:[I
 
     aget v3, v3, v2
 
-    .line 227
+    .line 248
     const/4 v4, 0x4
 
     if-ge v3, v4, :cond_3
@@ -3994,13 +4090,13 @@
 
     return-object v1
 
-    .line 228
+    .line 249
     :cond_3
     iget v1, v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->width:I
 
     mul-int/2addr v2, v1
 
-    .line 229
+    .line 250
     iget-object v1, v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     add-int/2addr v3, v2
@@ -4009,7 +4105,7 @@
 
     move-result-object v1
 
-    .line 230
+    .line 251
     invoke-static {v1}, Lcom/motorola/camera/custom/TelemetryCollector;->decodeCtwoTofDistanceMm([F)Ljava/lang/Float;
 
     move-result-object v1
@@ -4018,7 +4114,7 @@
 
     return-object v1
 
-    .line 231
+    .line 252
     :catchall_0
     move-exception v1
 
@@ -4028,7 +4124,7 @@
 
     throw v1
 
-    .line 220
+    .line 241
     :cond_4
     :goto_0
     return-object v1
@@ -4037,7 +4133,7 @@
 .method public static latestSceneMainsHz()I
     .locals 1
 
-    .line 182
+    .line 203
     sget v0, Lcom/motorola/camera/custom/TelemetryCollector;->latestSceneMainsHz:I
 
     return v0
@@ -4046,7 +4142,7 @@
 .method private static method(Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    .line 727
+    .line 748
     const-string v0, "vendor"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4073,7 +4169,7 @@
 
     goto :goto_0
 
-    .line 728
+    .line 749
     :cond_0
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
@@ -4083,7 +4179,7 @@
 
     throw p0
 
-    .line 727
+    .line 748
     :cond_1
     :goto_0
     return-object p0
@@ -4105,7 +4201,7 @@
         }
     .end annotation
 
-    .line 625
+    .line 646
     move-object/from16 v1, p0
 
     move-wide/from16 v2, p1
@@ -4116,19 +4212,19 @@
 
     invoke-direct {v6}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 626
+    .line 647
     const-string v7, "sampleCount"
 
     const/4 v8, 0x0
 
     invoke-interface {v6, v7, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 627
+    .line 648
     const-string v7, "achievedHz"
 
     invoke-interface {v6, v7, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 628
+    .line 649
     if-eqz v0, :cond_0
 
     const-string v7, "rmsRadPerSec"
@@ -4138,7 +4234,7 @@
     :cond_0
     const-string v7, "rmsMps2"
 
-    .line 629
+    .line 650
     :goto_0
     if-eqz v0, :cond_1
 
@@ -4149,21 +4245,21 @@
     :cond_1
     const-string v9, "peakMps2"
 
-    .line 630
+    .line 651
     :goto_1
     invoke-interface {v6, v7, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 631
+    .line 652
     invoke-interface {v6, v9, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 632
+    .line 653
     if-eqz v0, :cond_2
 
     const-string v10, "angularExcursionRad"
 
     invoke-interface {v6, v10, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 633
+    .line 654
     :cond_2
     const-string v10, "reason"
 
@@ -4171,7 +4267,7 @@
 
     invoke-interface {v6, v10, v11}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 634
+    .line 655
     if-eqz v1, :cond_d
 
     const-wide/16 v10, 0x0
@@ -4194,14 +4290,14 @@
 
     goto/16 :goto_5
 
-    .line 635
+    .line 656
     :cond_3
     add-long v10, v2, p3
 
-    .line 636
+    .line 657
     monitor-enter p0
 
-    .line 637
+    .line 658
     :try_start_0
     invoke-virtual/range {p0 .. p2}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->lowerBound(J)I
 
@@ -4211,10 +4307,10 @@
 
     move-result v13
 
-    .line 638
+    .line 659
     sub-int v14, v13, v12
 
-    .line 639
+    .line 660
     iget v15, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
     if-ge v13, v15, :cond_4
@@ -4233,7 +4329,7 @@
 
     add-int/lit8 v14, v14, 0x1
 
-    .line 640
+    .line 661
     :cond_4
     const-string v15, "sampleCount"
 
@@ -4243,14 +4339,14 @@
 
     invoke-interface {v6, v15, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 641
+    .line 662
     const-wide v17, 0x41cdcd6500000000L    # 1.0E9
 
     const/4 v8, 0x2
 
     if-lt v14, v8, :cond_5
 
-    .line 642
+    .line 663
     iget-object v8, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
 
     add-int v15, v12, v14
@@ -4275,7 +4371,7 @@
 
     sub-long v14, v19, v21
 
-    .line 643
+    .line 664
     const-string v8, "achievedHz"
 
     move-object/from16 v19, v9
@@ -4298,11 +4394,11 @@
 
     goto :goto_2
 
-    .line 641
+    .line 662
     :cond_5
     move-object/from16 v19, v9
 
-    .line 645
+    .line 666
     :goto_2
     iget v4, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
@@ -4314,7 +4410,7 @@
 
     goto/16 :goto_4
 
-    .line 646
+    .line 667
     :cond_6
     iget-object v4, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
 
@@ -4330,7 +4426,7 @@
 
     add-int/lit8 v12, v12, -0x1
 
-    .line 647
+    .line 668
     :cond_7
     if-gez v12, :cond_8
 
@@ -4338,19 +4434,19 @@
 
     return-object v6
 
-    .line 648
+    .line 669
     :cond_8
     new-instance v4, Lcom/motorola/camera/custom/TelemetryCollector$Integral;
 
     invoke-direct {v4, v0}, Lcom/motorola/camera/custom/TelemetryCollector$Integral;-><init>(Z)V
 
-    .line 649
+    .line 670
     nop
 
     :goto_3
     if-ge v12, v13, :cond_a
 
-    .line 650
+    .line 671
     invoke-virtual {v1, v12}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->slot(I)I
 
     move-result v5
@@ -4361,7 +4457,7 @@
 
     move-result v8
 
-    .line 651
+    .line 672
     iget-object v9, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
 
     aget-wide v14, v9, v5
@@ -4378,26 +4474,26 @@
 
     sub-long v8, v4, v14
 
-    .line 652
+    .line 673
     const-wide/32 v22, 0x17d7840
 
     cmp-long v22, v8, v22
 
     if-lez v22, :cond_9
 
-    .line 653
+    .line 674
     const-string v0, "reason"
 
     const-string v2, "sampleGap"
 
     invoke-interface {v6, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 654
+    .line 675
     monitor-exit p0
 
     return-object v6
 
-    .line 656
+    .line 677
     :cond_9
     invoke-static {v2, v3, v14, v15}, Ljava/lang/Math;->max(JJ)J
 
@@ -4407,7 +4503,7 @@
 
     move-result-wide v4
 
-    .line 657
+    .line 678
     sub-long v2, v22, v14
 
     long-to-double v2, v2
@@ -4422,7 +4518,7 @@
 
     div-double/2addr v14, v8
 
-    .line 658
+    .line 679
     iget v8, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->width:I
 
     mul-int v8, v8, p6
@@ -4431,7 +4527,7 @@
 
     mul-int v9, v9, v21
 
-    .line 659
+    .line 680
     iget-object v0, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     aget v0, v0, v8
@@ -4460,7 +4556,7 @@
 
     float-to-double v2, v0
 
-    .line 660
+    .line 681
     iget-object v0, v1, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     aget v0, v0, v9
@@ -4493,7 +4589,7 @@
 
     sub-double v8, v8, v30
 
-    .line 661
+    .line 682
     sub-long v4, v4, v22
 
     long-to-double v4, v4
@@ -4540,7 +4636,7 @@
 
     move-object/from16 v0, v20
 
-    .line 649
+    .line 670
     move-wide/from16 v2, p1
 
     move-object v4, v0
@@ -4549,7 +4645,7 @@
 
     goto/16 :goto_3
 
-    .line 663
+    .line 684
     :cond_a
     move-object v0, v4
 
@@ -4573,7 +4669,7 @@
 
     invoke-interface {v6, v7, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 664
+    .line 685
     iget-wide v2, v0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->peak:D
 
     invoke-static {v2, v3}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
@@ -4584,7 +4680,7 @@
 
     invoke-interface {v6, v9, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 665
+    .line 686
     if-eqz p5, :cond_b
 
     const-string v2, "angularExcursionRad"
@@ -4597,7 +4693,7 @@
 
     invoke-interface {v6, v2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 666
+    .line 687
     :cond_b
     const-string v0, "reason"
 
@@ -4605,20 +4701,20 @@
 
     invoke-interface {v6, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 667
+    .line 688
     monitor-exit p0
 
-    .line 668
+    .line 689
     return-object v6
 
-    .line 645
+    .line 666
     :cond_c
     :goto_4
     monitor-exit p0
 
     return-object v6
 
-    .line 667
+    .line 688
     :catchall_0
     move-exception v0
 
@@ -4628,7 +4724,7 @@
 
     throw v0
 
-    .line 634
+    .line 655
     :cond_d
     :goto_5
     return-object v6
@@ -4637,7 +4733,7 @@
 .method private static nanos(Ljava/lang/Object;)J
     .locals 2
 
-    .line 1152
+    .line 1173
     instance-of v0, p0, Ljava/lang/String;
 
     if-eqz v0, :cond_0
@@ -4660,14 +4756,14 @@
 .method public static normalizeThermalCelsius(DZ)Ljava/lang/Double;
     .locals 2
 
-    .line 444
+    .line 465
     if-eqz p2, :cond_0
 
     const-wide v0, 0x408f400000000000L    # 1000.0
 
     div-double/2addr p0, v0
 
-    .line 445
+    .line 466
     :cond_0
     invoke-static {p0, p1}, Ljava/lang/Double;->isFinite(D)Z
 
@@ -4703,7 +4799,7 @@
 .method public static noteSceneFlicker(I)V
     .locals 1
 
-    .line 175
+    .line 196
     const/4 v0, 0x1
 
     if-ne p0, v0, :cond_0
@@ -4714,7 +4810,7 @@
 
     goto :goto_0
 
-    .line 176
+    .line 197
     :cond_0
     const/4 v0, 0x2
 
@@ -4726,7 +4822,7 @@
 
     goto :goto_0
 
-    .line 177
+    .line 198
     :cond_1
     if-nez p0, :cond_2
 
@@ -4734,7 +4830,7 @@
 
     sput p0, Lcom/motorola/camera/custom/TelemetryCollector;->latestSceneMainsHz:I
 
-    .line 178
+    .line 199
     :cond_2
     :goto_0
     return-void
@@ -4743,7 +4839,7 @@
 .method private static observe(Lcom/motorola/camera/custom/TelemetryCollector$Session;Lcom/motorola/camera/custom/TelemetryCollector$Stream;JLjava/lang/String;)Lcom/motorola/camera/custom/TelemetryCollector$Observation;
     .locals 7
 
-    .line 779
+    .line 800
     new-instance v0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;
 
     if-nez p4, :cond_0
@@ -4975,7 +5071,7 @@
 .method private static readDeclinationReflect(FFFJ)Ljava/lang/Double;
     .locals 5
 
-    .line 1142
+    .line 1163
     :try_start_0
     const-string v0, "android.hardware.GeomagneticField"
 
@@ -4983,7 +5079,7 @@
 
     move-result-object v0
 
-    .line 1143
+    .line 1164
     const/4 v1, 0x4
 
     new-array v1, v1, [Ljava/lang/Class;
@@ -5016,7 +5112,7 @@
 
     move-result-object v1
 
-    .line 1144
+    .line 1165
     invoke-static {p0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
     move-result-object p0
@@ -5041,7 +5137,7 @@
 
     move-result-object p0
 
-    .line 1145
+    .line 1166
     const-string p1, "getDeclination"
 
     new-array p2, v3, [Ljava/lang/Class;
@@ -5070,11 +5166,11 @@
 
     return-object p0
 
-    .line 1146
+    .line 1167
     :catchall_0
     move-exception p0
 
-    .line 1147
+    .line 1168
     const/4 p0, 0x0
 
     return-object p0
@@ -5088,20 +5184,20 @@
         }
     .end annotation
 
-    .line 465
+    .line 486
     sget-object v0, Ljava/nio/charset/StandardCharsets;->US_ASCII:Ljava/nio/charset/Charset;
 
     invoke-static {p0, v0}, Ljava/nio/file/Files;->newBufferedReader(Ljava/nio/file/Path;Ljava/nio/charset/Charset;)Ljava/io/BufferedReader;
 
     move-result-object p0
 
-    .line 466
+    .line 487
     :try_start_0
     invoke-virtual {p0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 467
+    .line 488
     if-nez v0, :cond_0
 
     const-string v0, ""
@@ -5115,17 +5211,17 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 468
+    .line 489
     :goto_0
     if-eqz p0, :cond_1
 
     invoke-virtual {p0}, Ljava/io/BufferedReader;->close()V
 
-    .line 467
+    .line 488
     :cond_1
     return-object v0
 
-    .line 465
+    .line 486
     :catchall_0
     move-exception v0
 
@@ -5151,7 +5247,7 @@
 .method private static readLocationFixReflect(Landroid/content/Context;J)[D
     .locals 24
 
-    .line 1092
+    .line 1113
     move-object/from16 v0, p0
 
     const/4 v1, 0x0
@@ -5160,7 +5256,7 @@
 
     return-object v1
 
-    .line 1094
+    .line 1115
     :cond_0
     :try_start_0
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -5183,7 +5279,7 @@
 
     move-result-object v2
 
-    .line 1095
+    .line 1116
     const-string v3, "android.permission.ACCESS_COARSE_LOCATION"
 
     filled-new-array {v3}, [Ljava/lang/Object;
@@ -5194,7 +5290,7 @@
 
     move-result-object v3
 
-    .line 1096
+    .line 1117
     const-string v5, "android.permission.ACCESS_FINE_LOCATION"
 
     filled-new-array {v5}, [Ljava/lang/Object;
@@ -5205,7 +5301,7 @@
 
     move-result-object v2
 
-    .line 1097
+    .line 1118
     instance-of v5, v3, Ljava/lang/Integer;
 
     if-eqz v5, :cond_1
@@ -5225,7 +5321,7 @@
     :cond_1
     move v3, v7
 
-    .line 1098
+    .line 1119
     :goto_0
     instance-of v5, v2, Ljava/lang/Integer;
 
@@ -5246,7 +5342,7 @@
     :cond_2
     move v2, v7
 
-    .line 1099
+    .line 1120
     :goto_1
     if-nez v3, :cond_3
 
@@ -5254,7 +5350,7 @@
 
     return-object v1
 
-    .line 1100
+    .line 1121
     :cond_3
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -5272,7 +5368,7 @@
 
     move-result-object v2
 
-    .line 1101
+    .line 1122
     const-string v3, "location"
 
     filled-new-array {v3}, [Ljava/lang/Object;
@@ -5283,18 +5379,18 @@
 
     move-result-object v2
 
-    .line 1102
+    .line 1123
     if-nez v2, :cond_4
 
     return-object v1
 
-    .line 1103
+    .line 1124
     :cond_4
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 1104
+    .line 1125
     const-string v3, "getLastKnownLocation"
 
     new-array v5, v4, [Ljava/lang/Class;
@@ -5307,13 +5403,13 @@
 
     move-result-object v3
 
-    .line 1105
+    .line 1126
     nop
 
-    .line 1106
+    .line 1127
     nop
 
-    .line 1107
+    .line 1128
     const/4 v5, 0x3
 
     new-array v6, v5, [Ljava/lang/String;
@@ -5352,7 +5448,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_5
 
-    .line 1109
+    .line 1130
     :try_start_2
     filled-new-array {v14}, [Ljava/lang/Object;
 
@@ -5362,7 +5458,7 @@
 
     move-result-object v14
 
-    .line 1110
+    .line 1131
     if-nez v14, :cond_5
 
     move-object/from16 v16, v1
@@ -5371,7 +5467,7 @@
 
     goto/16 :goto_6
 
-    .line 1111
+    .line 1132
     :cond_5
     invoke-virtual {v14}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -5407,7 +5503,7 @@
 
     move-result-wide v18
 
-    .line 1112
+    .line 1133
     invoke-virtual {v14}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -5430,7 +5526,7 @@
 
     move-result-wide v20
 
-    .line 1113
+    .line 1134
     invoke-virtual {v14}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -5453,7 +5549,7 @@
 
     move-result-wide v0
 
-    .line 1114
+    .line 1135
     invoke-static/range {v20 .. v21}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v20
@@ -5496,7 +5592,7 @@
 
     goto :goto_4
 
-    .line 1117
+    .line 1138
     :cond_6
     if-eqz v12, :cond_7
 
@@ -5504,26 +5600,26 @@
 
     if-lez v0, :cond_8
 
-    .line 1118
+    .line 1139
     :cond_7
     nop
 
-    .line 1119
+    .line 1140
     move-object v12, v14
 
     move-wide/from16 v9, v18
 
-    .line 1121
+    .line 1142
     :cond_8
     :goto_3
     goto :goto_6
 
-    .line 1115
+    .line 1136
     :cond_9
     :goto_4
     goto :goto_6
 
-    .line 1121
+    .line 1142
     :catchall_0
     move-exception v0
 
@@ -5544,7 +5640,7 @@
 
     goto :goto_3
 
-    .line 1107
+    .line 1128
     :goto_6
     add-int/lit8 v11, v11, 0x1
 
@@ -5554,7 +5650,7 @@
 
     goto/16 :goto_2
 
-    .line 1123
+    .line 1144
     :cond_a
     move-object/from16 v16, v1
 
@@ -5564,7 +5660,7 @@
 
     return-object v16
 
-    .line 1124
+    .line 1145
     :cond_b
     :try_start_5
     invoke-virtual {v12}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -5589,7 +5685,7 @@
 
     move-result-wide v1
 
-    .line 1125
+    .line 1146
     invoke-virtual {v12}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
@@ -5614,10 +5710,10 @@
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_4
 
-    .line 1126
+    .line 1147
     nop
 
-    .line 1128
+    .line 1149
     const-wide/16 v9, 0x0
 
     :try_start_6
@@ -5645,10 +5741,10 @@
 
     move-result v0
 
-    .line 1129
+    .line 1150
     if-eqz v0, :cond_c
 
-    .line 1130
+    .line 1151
     invoke-virtual {v12}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -5673,7 +5769,7 @@
 
     move-result-wide v11
 
-    .line 1131
+    .line 1152
     invoke-static {v11, v12}, Ljava/lang/Double;->isFinite(D)Z
 
     move-result v0
@@ -5686,7 +5782,7 @@
 
     goto :goto_7
 
-    .line 1133
+    .line 1154
     :catchall_3
     move-exception v0
 
@@ -5694,7 +5790,7 @@
     :goto_7
     nop
 
-    .line 1134
+    .line 1155
     :try_start_7
     new-array v0, v5, [D
 
@@ -5708,7 +5804,7 @@
 
     return-object v0
 
-    .line 1135
+    .line 1156
     :catchall_4
     move-exception v0
 
@@ -5719,7 +5815,7 @@
 
     move-object/from16 v16, v1
 
-    .line 1136
+    .line 1157
     :goto_8
     return-object v16
 .end method
@@ -5727,7 +5823,7 @@
 .method private static readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
     .locals 11
 
-    .line 687
+    .line 708
     sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector;->RESULT_KEYS:Ljava/util/Map;
 
     invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -5736,7 +5832,7 @@
 
     check-cast v0, Landroid/hardware/camera2/CaptureResult$Key;
 
-    .line 688
+    .line 709
     const/4 v1, 0x0
 
     if-eqz p0, :cond_a
@@ -5745,14 +5841,14 @@
 
     goto/16 :goto_4
 
-    .line 690
+    .line 711
     :cond_0
     :try_start_0
     invoke-virtual {p0, v0}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 691
+    .line 712
     instance-of v0, p0, Landroid/hardware/camera2/params/RggbChannelVector;
 
     const/4 v2, 0x3
@@ -5767,10 +5863,10 @@
 
     if-eqz v0, :cond_1
 
-    .line 692
+    .line 713
     check-cast p0, Landroid/hardware/camera2/params/RggbChannelVector;
 
-    .line 693
+    .line 714
     invoke-virtual {p0}, Landroid/hardware/camera2/params/RggbChannelVector;->getRed()F
 
     move-result p1
@@ -5803,39 +5899,39 @@
 
     return-object p0
 
-    .line 695
+    .line 716
     :cond_1
     instance-of v0, p0, Landroid/hardware/camera2/params/ColorSpaceTransform;
 
     if-eqz v0, :cond_4
 
-    .line 696
+    .line 717
     const/16 p1, 0x9
 
     new-array v0, p1, [Landroid/util/Rational;
 
-    .line 697
+    .line 718
     check-cast p0, Landroid/hardware/camera2/params/ColorSpaceTransform;
 
     invoke-virtual {p0, v0, v6}, Landroid/hardware/camera2/params/ColorSpaceTransform;->copyElements([Landroid/util/Rational;I)V
 
-    .line 698
+    .line 719
     new-array p0, p1, [F
 
-    .line 699
+    .line 720
     nop
 
     :goto_0
     if-ge v6, p1, :cond_3
 
-    .line 700
+    .line 721
     aget-object v2, v0, v6
 
     if-nez v2, :cond_2
 
     return-object v1
 
-    .line 701
+    .line 722
     :cond_2
     aget-object v2, v0, v6
 
@@ -5845,12 +5941,12 @@
 
     aput v2, p0, v6
 
-    .line 699
+    .line 720
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_0
 
-    .line 703
+    .line 724
     :cond_3
     invoke-static {p0}, Lcom/motorola/camera/custom/TelemetryCollector;->finiteArray([F)[F
 
@@ -5858,7 +5954,7 @@
 
     return-object p0
 
-    .line 705
+    .line 726
     :cond_4
     instance-of v0, p0, Ljava/lang/Number;
 
@@ -5866,7 +5962,7 @@
 
     return-object v1
 
-    .line 706
+    .line 727
     :cond_5
     move-object v0, p0
 
@@ -5876,7 +5972,7 @@
 
     move-result-wide v7
 
-    .line 707
+    .line 728
     invoke-static {v7, v8}, Ljava/lang/Double;->isFinite(D)Z
 
     move-result v0
@@ -5891,7 +5987,7 @@
 
     goto :goto_3
 
-    .line 708
+    .line 729
     :cond_6
     invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
 
@@ -5973,10 +6069,10 @@
     :goto_2
     packed-switch v2, :pswitch_data_0
 
-    .line 716
+    .line 737
     return-object p0
 
-    .line 714
+    .line 735
     :pswitch_0
     cmpl-double p1, v7, v9
 
@@ -5987,18 +6083,18 @@
     :cond_8
     return-object v1
 
-    .line 707
+    .line 728
     :cond_9
     :goto_3
     return-object v1
 
-    .line 718
+    .line 739
     :catch_0
     move-exception p0
 
     return-object v1
 
-    .line 688
+    .line 709
     :cond_a
     :goto_4
     return-object v1
@@ -6027,19 +6123,19 @@
 .method static readThermalZones(Ljava/nio/file/Path;)[F
     .locals 6
 
-    .line 449
+    .line 470
     sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector;->ZONES:[Ljava/lang/String;
 
     array-length v0, v0
 
     new-array v0, v0, [F
 
-    .line 450
+    .line 471
     const/high16 v1, 0x7fc00000    # Float.NaN
 
     invoke-static {v0, v1}, Ljava/util/Arrays;->fill([FF)V
 
-    .line 451
+    .line 472
     :try_start_0
     const-string v1, "thermal_zone*"
 
@@ -6050,7 +6146,7 @@
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_1
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_1
 
-    .line 452
+    .line 473
     :try_start_1
     invoke-interface {p0}, Ljava/nio/file/DirectoryStream;->iterator()Ljava/util/Iterator;
 
@@ -6071,7 +6167,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 454
+    .line 475
     :try_start_2
     sget-object v3, Lcom/motorola/camera/custom/TelemetryCollector;->ZONES:[Ljava/lang/String;
 
@@ -6093,12 +6189,12 @@
 
     move-result v3
 
-    .line 455
+    .line 476
     if-gez v3, :cond_0
 
     goto :goto_0
 
-    .line 456
+    .line 477
     :cond_0
     const-string v4, "temp"
 
@@ -6120,7 +6216,7 @@
 
     move-result-object v2
 
-    .line 457
+    .line 478
     if-eqz v2, :cond_1
 
     invoke-virtual {v2}, Ljava/lang/Double;->floatValue()F
@@ -6135,7 +6231,7 @@
 
     goto :goto_1
 
-    .line 458
+    .line 479
     :catch_0
     move-exception v2
 
@@ -6143,10 +6239,10 @@
     :goto_1
     nop
 
-    .line 459
+    .line 480
     goto :goto_0
 
-    .line 460
+    .line 481
     :cond_2
     if-eqz p0, :cond_4
 
@@ -6158,7 +6254,7 @@
 
     goto :goto_3
 
-    .line 451
+    .line 472
     :catchall_0
     move-exception v1
 
@@ -6184,11 +6280,11 @@
     .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_1
     .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_5} :catch_1
 
-    .line 460
+    .line 481
     :catch_1
     move-exception p0
 
-    .line 461
+    .line 482
     :cond_4
     :goto_3
     return-object v0
@@ -6197,7 +6293,7 @@
 .method private static reason(Lcom/motorola/camera/custom/TelemetryCollector$Session;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;J)Ljava/lang/String;
     .locals 4
 
-    .line 732
+    .line 753
     if-eqz p0, :cond_3
 
     if-eqz p1, :cond_3
@@ -6214,7 +6310,7 @@
 
     goto :goto_1
 
-    .line 733
+    .line 754
     :cond_0
     iget-boolean p0, p1, Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;->realtimeClock:Z
 
@@ -6224,7 +6320,7 @@
 
     return-object p0
 
-    .line 734
+    .line 755
     :cond_1
     const-wide/16 p0, 0x0
 
@@ -6242,7 +6338,7 @@
     :goto_0
     return-object p0
 
-    .line 732
+    .line 753
     :cond_3
     :goto_1
     const-string p0, "sessionUnavailable"
@@ -6262,12 +6358,12 @@
         }
     .end annotation
 
-    .line 672
+    .line 693
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 673
+    .line 694
     sget-object v1, Lcom/motorola/camera/custom/TelemetryCollector;->KEYS:[Ljava/lang/String;
 
     array-length v2, v1
@@ -6283,7 +6379,7 @@
 
     aget-object v6, v1, v4
 
-    .line 675
+    .line 696
     :try_start_0
     const-class v7, Landroid/hardware/camera2/CaptureResult;
 
@@ -6304,19 +6400,19 @@
 
     goto :goto_1
 
-    .line 676
+    .line 697
     :catch_0
     move-exception v5
 
     :goto_1
     nop
 
-    .line 673
+    .line 694
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_0
 
-    .line 678
+    .line 699
     :cond_0
     sget-object v1, Lcom/motorola/camera/custom/TelemetryCollector;->EXTRA_DIAG_KEYS:[Ljava/lang/String;
 
@@ -6327,7 +6423,7 @@
 
     aget-object v4, v1, v3
 
-    .line 680
+    .line 701
     :try_start_1
     const-class v6, Landroid/hardware/camera2/CaptureResult;
 
@@ -6348,19 +6444,19 @@
 
     goto :goto_3
 
-    .line 681
+    .line 702
     :catch_1
     move-exception v4
 
     :goto_3
     nop
 
-    .line 678
+    .line 699
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_2
 
-    .line 683
+    .line 704
     :cond_1
     return-object v0
 .end method
@@ -6368,7 +6464,7 @@
 .method public static sampleCompass(Landroid/hardware/camera2/TotalCaptureResult;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;)Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;
     .locals 2
 
-    .line 974
+    .line 995
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -6383,35 +6479,35 @@
 .method static sampleCompassAt(Landroid/hardware/camera2/TotalCaptureResult;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;J)Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;
     .locals 31
 
-    .line 978
+    .line 999
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
 
     move-wide/from16 v4, p2
 
-    .line 979
+    .line 1000
     const-string v2, "SENSOR_EXPOSURE_TIME"
 
     invoke-static {v0, v2}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 980
+    .line 1001
     const-string v3, "SENSOR_SENSITIVITY"
 
     invoke-static {v0, v3}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v3
 
-    .line 981
+    .line 1002
     const-string v6, "LENS_APERTURE"
 
     invoke-static {v0, v6}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v6
 
-    .line 982
+    .line 1003
     instance-of v7, v2, Ljava/lang/Long;
 
     const/4 v8, 0x0
@@ -6426,10 +6522,10 @@
 
     if-eqz v7, :cond_0
 
-    .line 983
+    .line 1004
     check-cast v2, Ljava/lang/Long;
 
-    .line 984
+    .line 1005
     invoke-virtual {v2}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v9
@@ -6446,12 +6542,12 @@
 
     move-result v3
 
-    .line 983
+    .line 1004
     invoke-static {v9, v10, v2, v3}, Lcom/motorola/camera/custom/CompassSolarHelper;->computeEv100(JIF)D
 
     move-result-wide v2
 
-    .line 985
+    .line 1006
     invoke-static {v2, v3}, Ljava/lang/Double;->isFinite(D)Z
 
     move-result v6
@@ -6464,7 +6560,7 @@
 
     goto :goto_0
 
-    .line 987
+    .line 1008
     :cond_0
     move-object v2, v8
 
@@ -6486,7 +6582,7 @@
 
     move-object/from16 v20, v3
 
-    .line 988
+    .line 1009
     :goto_1
     if-nez v2, :cond_2
 
@@ -6502,10 +6598,10 @@
     :goto_2
     move-wide v9, v2
 
-    .line 990
+    .line 1011
     sget-object v2, Lcom/motorola/camera/custom/TelemetryCollector;->active:Lcom/motorola/camera/custom/TelemetryCollector$Session;
 
-    .line 991
+    .line 1012
     const-string v3, "SENSOR_TIMESTAMP"
 
     invoke-static {v0, v3}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
@@ -6516,7 +6612,7 @@
 
     if-eqz v3, :cond_3
 
-    .line 992
+    .line 1013
     const-string v3, "SENSOR_TIMESTAMP"
 
     invoke-static {v0, v3}, Lcom/motorola/camera/custom/TelemetryCollector;->readTag(Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;)Ljava/lang/Object;
@@ -6532,21 +6628,21 @@
     :cond_3
     move-object v0, v8
 
-    .line 991
+    .line 1012
     :goto_3
     invoke-static {v0}, Lcom/motorola/camera/custom/TelemetryCollector;->nanos(Ljava/lang/Object;)J
 
     move-result-wide v13
 
-    .line 993
+    .line 1014
     invoke-static {v2, v1, v13, v14}, Lcom/motorola/camera/custom/TelemetryCollector;->reason(Lcom/motorola/camera/custom/TelemetryCollector$Session;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;J)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 994
+    .line 1015
     if-nez v0, :cond_4
 
-    .line 995
+    .line 1016
     new-instance v11, Lcom/motorola/camera/custom/TelemetryCollector$Observation;
 
     iget-object v3, v2, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
@@ -6573,7 +6669,7 @@
 
     goto :goto_4
 
-    .line 996
+    .line 1017
     :cond_4
     new-instance v11, Lcom/motorola/camera/custom/TelemetryCollector$Observation;
 
@@ -6585,7 +6681,7 @@
 
     invoke-direct/range {v11 .. v17}, Lcom/motorola/camera/custom/TelemetryCollector$Observation;-><init>(Lcom/motorola/camera/custom/TelemetryCollector$Series;JJLjava/lang/String;)V
 
-    .line 997
+    .line 1018
     :goto_4
     iget-object v3, v11, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
@@ -6605,7 +6701,7 @@
 
     sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    .line 998
+    .line 1019
     if-nez v1, :cond_5
 
     move-object v3, v8
@@ -6658,7 +6754,7 @@
 
     if-nez v0, :cond_9
 
-    .line 999
+    .line 1020
     iget-object v0, v2, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
 
     sget-object v3, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->ROTATION:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
@@ -6671,16 +6767,16 @@
 
     check-cast v3, Lcom/motorola/camera/custom/TelemetryCollector$Series;
 
-    .line 1000
+    .line 1021
     monitor-enter v3
 
-    .line 1001
+    .line 1022
     :try_start_0
     iget v0, v3, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
     if-lez v0, :cond_7
 
-    .line 1002
+    .line 1023
     iget v0, v3, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
     add-int/lit8 v0, v0, -0x1
@@ -6689,12 +6785,12 @@
 
     move-result v0
 
-    .line 1003
+    .line 1024
     iget v6, v3, Lcom/motorola/camera/custom/TelemetryCollector$Series;->width:I
 
     mul-int/2addr v6, v0
 
-    .line 1004
+    .line 1025
     iget-object v7, v3, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     iget-object v12, v3, Lcom/motorola/camera/custom/TelemetryCollector$Series;->sizes:[I
@@ -6709,10 +6805,10 @@
 
     iput-object v0, v11, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
-    .line 1005
+    .line 1026
     iput-object v8, v11, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->reason:Ljava/lang/String;
 
-    .line 1007
+    .line 1028
     :cond_7
     monitor-exit v3
 
@@ -6727,13 +6823,13 @@
 
     throw v0
 
-    .line 997
+    .line 1018
     :cond_8
     const/16 p0, 0x1
 
     const/16 v18, 0x0
 
-    .line 1009
+    .line 1030
     :cond_9
     :goto_7
     iget-object v0, v11, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
@@ -6750,7 +6846,7 @@
 
     goto/16 :goto_11
 
-    .line 1015
+    .line 1036
     :cond_a
     iget-object v0, v11, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
@@ -6785,7 +6881,7 @@
     :cond_b
     move/from16 v15, v18
 
-    .line 1016
+    .line 1037
     :goto_8
     if-eqz v1, :cond_c
 
@@ -6810,7 +6906,7 @@
 
     move/from16 v14, v18
 
-    .line 1017
+    .line 1038
     :goto_9
     iget-object v11, v11, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
@@ -6822,7 +6918,7 @@
 
     move-result-object v6
 
-    .line 1019
+    .line 1040
     if-eqz v6, :cond_15
 
     iget v0, v6, Lcom/motorola/camera/custom/CompassSolarHelper$OrientationReading;->headingDeg:F
@@ -6835,7 +6931,7 @@
 
     goto/16 :goto_10
 
-    .line 1024
+    .line 1045
     :cond_d
     iget v0, v6, Lcom/motorola/camera/custom/CompassSolarHelper$OrientationReading;->headingDeg:F
 
@@ -6843,25 +6939,25 @@
 
     move-result-object v7
 
-    .line 1025
+    .line 1046
     nop
 
-    .line 1026
+    .line 1047
     nop
 
-    .line 1027
+    .line 1048
     nop
 
-    .line 1028
+    .line 1049
     nop
 
-    .line 1029
+    .line 1050
     nop
 
-    .line 1030
+    .line 1051
     nop
 
-    .line 1031
+    .line 1052
     const/4 v11, 0x2
 
     if-ge v15, v11, :cond_e
@@ -6876,10 +6972,10 @@
     :goto_a
     move-object/from16 v22, v0
 
-    .line 1032
+    .line 1053
     nop
 
-    .line 1034
+    .line 1055
     invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->isSaveLocationAllowed()Z
 
     move-result v0
@@ -6899,11 +6995,11 @@
     :cond_f
     move-object v12, v8
 
-    .line 1035
+    .line 1056
     :goto_b
     if-eqz v12, :cond_12
 
-    .line 1036
+    .line 1057
     aget-wide v0, v12, v18
 
     aget-wide v2, v12, p0
@@ -6912,21 +7008,21 @@
 
     move-result-object v0
 
-    .line 1037
+    .line 1058
     iget-wide v1, v0, Lcom/motorola/camera/custom/CompassSolarHelper$SolarPosition;->azimuthDeg:D
 
     invoke-static {v1, v2}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v1
 
-    .line 1038
+    .line 1059
     iget-wide v2, v0, Lcom/motorola/camera/custom/CompassSolarHelper$SolarPosition;->elevationDeg:D
 
     invoke-static {v2, v3}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v2
 
-    .line 1039
+    .line 1060
     aget-wide v13, v12, v18
 
     double-to-float v3, v13
@@ -6943,12 +7039,12 @@
 
     move-result-object v3
 
-    .line 1040
+    .line 1061
     iget v4, v6, Lcom/motorola/camera/custom/CompassSolarHelper$OrientationReading;->headingDeg:F
 
     float-to-double v4, v4
 
-    .line 1041
+    .line 1062
     if-eqz v3, :cond_11
 
     invoke-virtual {v3}, Ljava/lang/Double;->doubleValue()D
@@ -6961,7 +7057,7 @@
 
     if-eqz v11, :cond_11
 
-    .line 1042
+    .line 1063
     invoke-virtual {v3}, Ljava/lang/Double;->floatValue()F
 
     move-result v4
@@ -6970,7 +7066,7 @@
 
     move-result-object v4
 
-    .line 1043
+    .line 1064
     iget v5, v6, Lcom/motorola/camera/custom/CompassSolarHelper$OrientationReading;->headingDeg:F
 
     float-to-double v11, v5
@@ -6985,7 +7081,7 @@
 
     rem-double/2addr v11, v13
 
-    .line 1044
+    .line 1065
     const-wide/16 v16, 0x0
 
     cmpg-double v3, v11, v16
@@ -6994,7 +7090,7 @@
 
     add-double/2addr v11, v13
 
-    .line 1045
+    .line 1066
     :cond_10
     double-to-float v3, v11
 
@@ -7002,12 +7098,12 @@
 
     move-result-object v3
 
-    .line 1046
+    .line 1067
     move-wide/from16 v23, v11
 
     goto :goto_c
 
-    .line 1048
+    .line 1069
     :cond_11
     move-wide/from16 v23, v4
 
@@ -7040,7 +7136,7 @@
 
     move-result-object v8
 
-    .line 1050
+    .line 1071
     iget-wide v11, v0, Lcom/motorola/camera/custom/CompassSolarHelper$SolarPosition;->elevationDeg:D
 
     invoke-virtual {v8}, Ljava/lang/Double;->doubleValue()D
@@ -7053,7 +7149,7 @@
 
     move-result v0
 
-    .line 1051
+    .line 1072
     move/from16 v21, v0
 
     move-object/from16 v17, v1
@@ -7070,7 +7166,7 @@
 
     goto :goto_e
 
-    .line 1052
+    .line 1073
     :cond_12
     invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->isSaveLocationAllowed()Z
 
@@ -7100,7 +7196,7 @@
 
     const/16 v19, 0x0
 
-    .line 1054
+    .line 1075
     :goto_e
     if-eqz v11, :cond_14
 
@@ -7122,7 +7218,7 @@
 
     move-result-object v16
 
-    .line 1055
+    .line 1076
     new-instance v9, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;
 
     iget v0, v6, Lcom/motorola/camera/custom/CompassSolarHelper$OrientationReading;->pitchDeg:F
@@ -7149,7 +7245,7 @@
 
     return-object v9
 
-    .line 1020
+    .line 1041
     :cond_15
     :goto_10
     new-instance v9, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;
@@ -7186,7 +7282,7 @@
 
     return-object v9
 
-    .line 1010
+    .line 1031
     :cond_16
     :goto_11
     iget-object v0, v11, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->reason:Ljava/lang/String;
@@ -7203,7 +7299,7 @@
     :goto_12
     move-object/from16 v22, v0
 
-    .line 1011
+    .line 1032
     new-instance v9, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;
 
     const/16 v19, 0x0
@@ -7320,14 +7416,14 @@
         }
     .end annotation
 
-    .line 783
+    .line 804
     move-object/from16 v0, p0
 
     invoke-virtual {v0}, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->json()Ljava/util/Map;
 
     move-result-object v1
 
-    .line 784
+    .line 805
     const/4 v2, 0x5
 
     new-array v3, v2, [Ljava/lang/String;
@@ -7362,10 +7458,10 @@
 
     aput-object v4, v3, v9
 
-    .line 785
+    .line 806
     new-array v4, v2, [Ljava/lang/Float;
 
-    .line 786
+    .line 807
     move v10, v5
 
     :goto_0
@@ -7373,7 +7469,7 @@
 
     if-ge v10, v2, :cond_1
 
-    .line 787
+    .line 808
     if-nez p1, :cond_0
 
     goto :goto_1
@@ -7392,19 +7488,19 @@
     :goto_1
     aput-object v11, v4, v10
 
-    .line 788
+    .line 809
     aget-object v11, v3, v10
 
     aget-object v12, v4, v10
 
     invoke-interface {v1, v11, v12}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 786
+    .line 807
     add-int/lit8 v10, v10, 0x1
 
     goto :goto_0
 
-    .line 790
+    .line 811
     :cond_1
     iget-object v3, v0, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->values:[F
 
@@ -7418,11 +7514,11 @@
 
     invoke-interface {v1, v10, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 791
+    .line 812
     :cond_2
     nop
 
-    .line 792
+    .line 813
     aget-object v3, v4, v5
 
     if-eqz v3, :cond_3
@@ -7443,7 +7539,7 @@
 
     if-eqz v3, :cond_3
 
-    .line 793
+    .line 814
     aget-object v3, v4, v5
 
     invoke-virtual {v3}, Ljava/lang/Float;->floatValue()F
@@ -7482,11 +7578,11 @@
 
     goto :goto_2
 
-    .line 792
+    .line 813
     :cond_3
     move/from16 v19, v2
 
-    .line 795
+    .line 816
     move-object v2, v11
 
     :goto_2
@@ -7496,7 +7592,7 @@
 
     check-cast v3, Ljava/lang/String;
 
-    .line 796
+    .line 817
     const/high16 v10, 0x42c80000    # 100.0f
 
     if-nez v2, :cond_a
@@ -7509,7 +7605,7 @@
 
     if-ltz v12, :cond_a
 
-    .line 797
+    .line 818
     invoke-static/range {p1 .. p1}, Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;->-$$Nest$fgetdriverCctChannel(Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)I
 
     move-result v12
@@ -7518,7 +7614,7 @@
 
     move-result-object v12
 
-    .line 798
+    .line 819
     invoke-static/range {p1 .. p1}, Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;->-$$Nest$fgetdriverLuxChannel(Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)I
 
     move-result v13
@@ -7538,18 +7634,18 @@
     :cond_4
     move-object v13, v11
 
-    .line 799
+    .line 820
     :goto_3
     aget-object v8, v4, v8
 
-    .line 800
+    .line 821
     if-eqz v13, :cond_5
 
     const-string v14, "driverLux"
 
     invoke-interface {v1, v14, v13}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 801
+    .line 822
     :cond_5
     const/16 v14, 0x8
 
@@ -7557,14 +7653,14 @@
 
     move-result-object v14
 
-    .line 802
+    .line 823
     const/16 v15, 0x9
 
     invoke-virtual {v0, v15}, Lcom/motorola/camera/custom/TelemetryCollector$Observation;->channel(I)Ljava/lang/Float;
 
     move-result-object v15
 
-    .line 803
+    .line 824
     const/16 v16, 0x0
 
     if-eqz v14, :cond_6
@@ -7588,7 +7684,7 @@
     :cond_6
     move/from16 v17, v5
 
-    .line 804
+    .line 825
     :goto_4
     if-eqz v15, :cond_7
 
@@ -7604,7 +7700,7 @@
 
     invoke-interface {v1, v5, v15}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 805
+    .line 826
     :cond_7
     if-eqz v12, :cond_9
 
@@ -7630,7 +7726,7 @@
 
     if-eqz v13, :cond_9
 
-    .line 806
+    .line 827
     invoke-virtual {v13}, Ljava/lang/Float;->floatValue()F
 
     move-result v5
@@ -7651,10 +7747,10 @@
 
     if-ltz v5, :cond_9
 
-    .line 807
+    .line 828
     nop
 
-    .line 808
+    .line 829
     invoke-virtual {v12}, Ljava/lang/Float;->floatValue()F
 
     move-result v20
@@ -7675,41 +7771,41 @@
 
     move-result v26
 
-    .line 807
+    .line 828
     invoke-static/range {v20 .. v26}, Lcom/motorola/camera/custom/TelemetryCollector;->estimateIrCompensatedCctK(FLjava/lang/Float;Ljava/lang/Float;Ljava/lang/Float;FLjava/lang/Float;F)F
 
     move-result v2
 
-    .line 809
+    .line 830
     float-to-double v4, v2
 
     invoke-static {v4, v5}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v2
 
-    .line 810
+    .line 831
     :cond_8
     goto :goto_5
 
     :cond_9
     if-nez v3, :cond_8
 
-    .line 811
+    .line 832
     const-string v3, "lowLightNoise"
 
-    .line 814
+    .line 835
     :cond_a
     :goto_5
     const-string v4, "cctK"
 
     invoke-interface {v1, v4, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 815
+    .line 836
     if-nez v2, :cond_d
 
     if-nez v3, :cond_d
 
-    .line 816
+    .line 837
     if-eqz p1, :cond_c
 
     invoke-static/range {p1 .. p1}, Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;->-$$Nest$fgetxyzMatrix(Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)[D
@@ -7732,13 +7828,13 @@
     :goto_7
     move-object v3, v2
 
-    .line 818
+    .line 839
     :cond_d
     const-string v2, "cctReason"
 
     invoke-interface {v1, v2, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 819
+    .line 840
     if-nez p1, :cond_e
 
     move-object v0, v11
@@ -7756,11 +7852,11 @@
 
     move-result-object v0
 
-    .line 820
+    .line 841
     :goto_8
     nop
 
-    .line 821
+    .line 842
     if-eqz v0, :cond_10
 
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
@@ -7790,7 +7886,7 @@
 
     goto :goto_9
 
-    .line 822
+    .line 843
     :cond_10
     move-object v2, v11
 
@@ -7824,18 +7920,18 @@
 
     move-result-object v2
 
-    .line 823
+    .line 844
     :cond_12
     const-string v4, "reportedFlickerHz"
 
     invoke-interface {v1, v4, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 824
+    .line 845
     const-string v4, "mainsClassHz"
 
     invoke-interface {v1, v4, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 825
+    .line 846
     if-nez v2, :cond_13
 
     move-object v2, v11
@@ -7858,7 +7954,7 @@
 
     invoke-interface {v1, v4, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 827
+    .line 848
     if-eqz v0, :cond_15
 
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
@@ -7885,19 +7981,19 @@
 
     invoke-interface {v1, v0, v11}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 828
+    .line 849
     return-object v1
 .end method
 
 .method private static streamReason(Lcom/motorola/camera/custom/TelemetryCollector$Session;Lcom/motorola/camera/custom/TelemetryCollector$Stream;Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
-    .line 738
+    .line 759
     if-eqz p2, :cond_0
 
     return-object p2
 
-    .line 739
+    .line 760
     :cond_0
     iget-object p0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->status:Ljava/util/EnumMap;
 
@@ -7913,7 +8009,7 @@
 .method private static validTriplet([F)Z
     .locals 3
 
-    .line 487
+    .line 508
     const/4 v0, 0x0
 
     if-eqz p0, :cond_0
@@ -7961,7 +8057,7 @@
 .method private static vendorStream(Landroid/hardware/Sensor;)Lcom/motorola/camera/custom/TelemetryCollector$Stream;
     .locals 3
 
-    .line 388
+    .line 409
     invoke-virtual {p0}, Landroid/hardware/Sensor;->getStringType()Ljava/lang/String;
 
     move-result-object v0
@@ -7976,7 +8072,7 @@
 
     move-result-object v0
 
-    .line 389
+    .line 410
     invoke-virtual {p0}, Landroid/hardware/Sensor;->getName()Ljava/lang/String;
 
     move-result-object p0
@@ -8017,7 +8113,7 @@
 
     move-result-object p0
 
-    .line 390
+    .line 411
     const-string v1, "com.motorola.sensor.tof"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -8030,7 +8126,7 @@
 
     return-object p0
 
-    .line 391
+    .line 412
     :cond_0
     const-string v0, "front"
 
@@ -8044,7 +8140,7 @@
 
     return-object v1
 
-    .line 392
+    .line 413
     :cond_1
     const-string v0, "tcs3408"
 
@@ -8081,13 +8177,13 @@
     :goto_0
     const/4 v0, 0x1
 
-    .line 393
+    .line 414
     :goto_1
     if-nez v0, :cond_4
 
     return-object v1
 
-    .line 394
+    .line 415
     :cond_4
     const-string v0, "rgb"
 
@@ -8101,7 +8197,7 @@
 
     return-object p0
 
-    .line 395
+    .line 416
     :cond_5
     const-string v0, "light"
 
@@ -8121,11 +8217,11 @@
 
     goto :goto_2
 
-    .line 396
+    .line 417
     :cond_6
     return-object v1
 
-    .line 395
+    .line 416
     :cond_7
     :goto_2
     sget-object p0, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->ALS:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
@@ -8136,7 +8232,7 @@
 .method public static writeSidecarJsonIfEnabled(Ljava/io/File;Ljava/lang/String;)Z
     .locals 6
 
-    .line 1191
+    .line 1212
     const/4 v0, 0x0
 
     if-eqz p0, :cond_6
@@ -8151,11 +8247,11 @@
 
     goto/16 :goto_6
 
-    .line 1192
+    .line 1213
     :cond_0
     nop
 
-    .line 1194
+    .line 1215
     const/4 v1, 0x0
 
     :try_start_0
@@ -8167,7 +8263,7 @@
 
     move-result-object p0
 
-    .line 1195
+    .line 1216
     invoke-interface {p0}, Ljava/nio/file/Path;->getParent()Ljava/nio/file/Path;
 
     move-result-object v2
@@ -8182,7 +8278,7 @@
 
     move-result-object v1
 
-    .line 1196
+    .line 1217
     sget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
     invoke-virtual {p1, v2}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
@@ -8193,7 +8289,7 @@
 
     invoke-static {v1, p1, v2}, Ljava/nio/file/Files;->write(Ljava/nio/file/Path;[B[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path;
 
-    .line 1197
+    .line 1218
     sget-object p1, Lcom/motorola/camera/custom/TelemetryCollector;->SIDECAR_MOVE_LOCK:Ljava/lang/Object;
 
     monitor-enter p1
@@ -8202,7 +8298,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_4
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 1199
+    .line 1220
     const/4 v2, 0x2
 
     const/4 v3, 0x1
@@ -8223,20 +8319,20 @@
     .catch Ljava/nio/file/AtomicMoveNotSupportedException; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 1203
+    .line 1224
     goto :goto_1
 
-    .line 1204
+    .line 1225
     :catchall_0
     move-exception p0
 
     goto :goto_3
 
-    .line 1200
+    .line 1221
     :catch_0
     move-exception v2
 
-    .line 1202
+    .line 1223
     :try_start_2
     invoke-interface {v1}, Ljava/nio/file/Path;->toFile()Ljava/io/File;
 
@@ -8256,10 +8352,10 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 1209
+    .line 1230
     if-eqz v1, :cond_1
 
-    .line 1210
+    .line 1231
     :try_start_3
     invoke-static {v1}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
     :try_end_3
@@ -8271,12 +8367,12 @@
     :catch_1
     move-exception p0
 
-    .line 1202
+    .line 1223
     :cond_1
     :goto_0
     return v0
 
-    .line 1204
+    .line 1225
     :cond_2
     :goto_1
     :try_start_4
@@ -8284,13 +8380,13 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_0
 
-    .line 1205
+    .line 1226
     nop
 
-    .line 1209
+    .line 1230
     if-eqz v1, :cond_3
 
-    .line 1210
+    .line 1231
     :try_start_5
     invoke-static {v1}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
     :try_end_5
@@ -8302,12 +8398,12 @@
     :catch_2
     move-exception p0
 
-    .line 1205
+    .line 1226
     :cond_3
     :goto_2
     return v3
 
-    .line 1204
+    .line 1225
     :goto_3
     :try_start_6
     monitor-exit p1
@@ -8321,13 +8417,13 @@
     .catch Ljava/lang/RuntimeException; {:try_start_7 .. :try_end_7} :catch_4
     .catchall {:try_start_7 .. :try_end_7} :catchall_1
 
-    .line 1209
+    .line 1230
     :catchall_1
     move-exception p0
 
     if-eqz v1, :cond_4
 
-    .line 1210
+    .line 1231
     :try_start_8
     invoke-static {v1}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
     :try_end_8
@@ -8339,22 +8435,22 @@
     :catch_3
     move-exception p1
 
-    .line 1212
+    .line 1233
     :cond_4
     :goto_4
     throw p0
 
-    .line 1206
+    .line 1227
     :catch_4
     move-exception p0
 
-    .line 1207
+    .line 1228
     nop
 
-    .line 1209
+    .line 1230
     if-eqz v1, :cond_5
 
-    .line 1210
+    .line 1231
     :try_start_9
     invoke-static {v1}, Ljava/nio/file/Files;->deleteIfExists(Ljava/nio/file/Path;)Z
     :try_end_9
@@ -8366,12 +8462,12 @@
     :catch_5
     move-exception p0
 
-    .line 1207
+    .line 1228
     :cond_5
     :goto_5
     return v0
 
-    .line 1191
+    .line 1212
     :cond_6
     :goto_6
     return v0

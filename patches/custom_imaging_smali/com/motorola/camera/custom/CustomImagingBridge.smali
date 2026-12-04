@@ -80,7 +80,7 @@
 
 .field private static final MAX_SHOT_CACHE:I = 0x200
 
-.field private static final MOD_VERSION:Ljava/lang/String; = "2.1.0"
+.field private static final MOD_VERSION:Ljava/lang/String; = "2.1.1"
 
 .field public static final PREF_KEY:Ljava/lang/String; = "com.motorola.camera.post_processing_profile"
 
@@ -170,6 +170,10 @@
 
 .field private static volatile lastDevelopUsedGpu:Z
 
+.field private static volatile lastTelemetryCameraId:Ljava/lang/String;
+
+.field private static volatile lastTelemetryFront:Z
+
 .field private static loadedLook:I
 
 
@@ -186,17 +190,17 @@
 
     sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
-    .line 138
+    .line 140
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->checkAdspRpcReadable()Z
 
     move-result v0
 
     sput-boolean v0, Lcom/motorola/camera/custom/CustomImagingBridge;->HTP_RPC_AVAILABLE:Z
 
-    .line 156
+    .line 158
     nop
 
-    .line 157
+    .line 159
     invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
 
     move-result-object v0
@@ -225,14 +229,14 @@
 
     invoke-direct {v4, v5}, Lcom/motorola/camera/custom/CustomImagingBridge$DaemonThreadFactory;-><init>(Ljava/lang/String;)V
 
-    .line 156
+    .line 158
     invoke-static {v0, v4}, Ljava/util/concurrent/Executors;->newFixedThreadPool(ILjava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ExecutorService;
 
     move-result-object v0
 
     sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->LUT_POOL:Ljava/util/concurrent/ExecutorService;
 
-    .line 159
+    .line 161
     new-instance v4, Ljava/util/concurrent/ThreadPoolExecutor;
 
     sget-object v9, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
@@ -261,21 +265,21 @@
 
     sput-object v4, Lcom/motorola/camera/custom/CustomImagingBridge;->RAW_EXPORT_POOL:Ljava/util/concurrent/ExecutorService;
 
-    .line 164
+    .line 166
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->RAW_EXPORT_SERIAL_LOCK:Ljava/lang/Object;
 
-    .line 209
+    .line 211
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->RECORD_DECISIONS:Ljava/util/Map;
 
-    .line 210
+    .line 212
     new-instance v0, Lcom/motorola/camera/custom/CustomImagingBridge$1;
 
     const/16 v4, 0x40
@@ -286,7 +290,7 @@
 
     sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->SHOT_CACHE:Ljava/util/Map;
 
-    .line 217
+    .line 219
     const/16 v0, 0x8
 
     new-array v4, v0, [Ljava/lang/CharSequence;
@@ -335,7 +339,7 @@
 
     sput-object v4, Lcom/motorola/camera/custom/CustomImagingBridge;->PROFILE_LABELS:[Ljava/lang/CharSequence;
 
-    .line 228
+    .line 230
     const/16 v4, 0xe
 
     new-array v6, v4, [Ljava/lang/String;
@@ -408,7 +412,7 @@
 
     sput-object v6, Lcom/motorola/camera/custom/CustomImagingBridge;->LOOK_DISPLAY_NAMES:[Ljava/lang/String;
 
-    .line 235
+    .line 237
     new-array v6, v10, [Ljava/lang/String;
 
     const-string v12, "Stock"
@@ -437,7 +441,7 @@
 
     sput-object v6, Lcom/motorola/camera/custom/CustomImagingBridge;->BOKEH_DISPLAY_NAMES:[Ljava/lang/String;
 
-    .line 239
+    .line 241
     new-array v6, v0, [Ljava/lang/CharSequence;
 
     const-string v12, "0"
@@ -474,7 +478,7 @@
 
     sput-object v6, Lcom/motorola/camera/custom/CustomImagingBridge;->PROFILE_VALUES:[Ljava/lang/CharSequence;
 
-    .line 534
+    .line 536
     new-instance v6, Ljava/util/HashSet;
 
     new-array v4, v4, [Ljava/lang/String;
@@ -547,18 +551,6 @@
 
     sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->KNOWN_SESSION_KEYS:Ljava/util/Set;
 
-    .line 551
-    new-instance v0, Ljava/util/WeakHashMap;
-
-    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
-
-    .line 552
-    invoke-static {v0}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->REQ_KEY_CACHE:Ljava/util/Map;
-
     .line 553
     new-instance v0, Ljava/util/WeakHashMap;
 
@@ -569,9 +561,21 @@
 
     move-result-object v0
 
+    sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->REQ_KEY_CACHE:Ljava/util/Map;
+
+    .line 555
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    .line 556
+    invoke-static {v0}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v0
+
     sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->SES_KEY_CACHE:Ljava/util/Map;
 
-    .line 2546
+    .line 2571
     new-instance v0, Lcom/motorola/camera/custom/CustomImagingBridge$5;
 
     const/16 v2, 0x10
@@ -584,26 +588,26 @@
 
     sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->TELEMETRY_NOTE_CACHE:Ljava/util/Map;
 
-    .line 2618
+    .line 2643
     new-instance v0, Lcom/motorola/camera/custom/CustomImagingBridge$6;
 
     invoke-direct {v0, v2, v5, v1}, Lcom/motorola/camera/custom/CustomImagingBridge$6;-><init>(IFZ)V
 
-    .line 2619
+    .line 2644
     invoke-static {v0}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
 
     move-result-object v0
 
     sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->TELEMETRY_COMPASS_CACHE:Ljava/util/Map;
 
-    .line 2618
+    .line 2643
     return-void
 .end method
 
 .method private constructor <init>()V
     .locals 0
 
-    .line 243
+    .line 245
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -612,14 +616,14 @@
 .method private static adaptGainmap(Landroid/graphics/Gainmap;II)V
     .locals 13
 
-    .line 1230
+    .line 1242
     int-to-float p2, p2
 
     const/high16 v0, 0x42c80000    # 100.0f
 
     div-float/2addr p2, v0
 
-    .line 1231
+    .line 1243
     if-eqz p0, :cond_7
 
     const/4 v0, 0x0
@@ -630,7 +634,7 @@
 
     goto/16 :goto_5
 
-    .line 1232
+    .line 1244
     :cond_0
     const/4 v0, 0x3
 
@@ -642,12 +646,12 @@
 
     if-ne p1, v0, :cond_3
 
-    .line 1233
+    .line 1245
     invoke-virtual {p0}, Landroid/graphics/Gainmap;->getGainmapContents()Landroid/graphics/Bitmap;
 
     move-result-object v4
 
-    .line 1234
+    .line 1246
     invoke-virtual {v4}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v7
@@ -656,7 +660,7 @@
 
     move-result v11
 
-    .line 1235
+    .line 1247
     invoke-virtual {v4}, Landroid/graphics/Bitmap;->getConfig()Landroid/graphics/Bitmap$Config;
 
     move-result-object p1
@@ -677,12 +681,12 @@
 
     if-gtz p1, :cond_2
 
-    .line 1236
+    .line 1248
     mul-int p1, v7, v11
 
     new-array v5, p1, [I
 
-    .line 1237
+    .line 1249
     const/4 v8, 0x0
 
     const/4 v9, 0x0
@@ -693,13 +697,13 @@
 
     invoke-virtual/range {v4 .. v11}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
 
-    .line 1238
+    .line 1250
     move v0, v2
 
     :goto_0
     if-ge v0, p1, :cond_1
 
-    .line 1239
+    .line 1251
     aget v4, v5, v0
 
     ushr-int/lit8 v6, v4, 0x10
@@ -712,7 +716,7 @@
 
     and-int/lit16 v9, v4, 0xff
 
-    .line 1240
+    .line 1252
     int-to-float v6, v6
 
     const v10, 0x3e59b3d0    # 0.2126f
@@ -735,7 +739,7 @@
 
     add-float/2addr v10, v12
 
-    .line 1241
+    .line 1253
     const/high16 v12, -0x1000000
 
     and-int/2addr v4, v12
@@ -760,7 +764,7 @@
 
     add-float/2addr v8, v6
 
-    .line 1242
+    .line 1254
     invoke-static {v8}, Ljava/lang/Math;->round(F)I
 
     move-result v6
@@ -783,12 +787,12 @@
 
     aput v4, v5, v0
 
-    .line 1238
+    .line 1250
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 1244
+    .line 1256
     :cond_1
     sget-object p1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
@@ -798,7 +802,7 @@
 
     invoke-virtual {p0, p1}, Landroid/graphics/Gainmap;->setGainmapContents(Landroid/graphics/Bitmap;)V
 
-    .line 1246
+    .line 1258
     :cond_2
     invoke-virtual {p0}, Landroid/graphics/Gainmap;->getRatioMin()[F
 
@@ -812,7 +816,7 @@
 
     move-result-object v4
 
-    .line 1247
+    .line 1259
     invoke-virtual {p0}, Landroid/graphics/Gainmap;->getEpsilonSdr()[F
 
     move-result-object v5
@@ -821,19 +825,19 @@
 
     move-result-object v6
 
-    .line 1248
+    .line 1260
     invoke-static {p1, p2}, Lcom/motorola/camera/custom/CustomImagingBridge;->neutralize([FF)V
 
     invoke-static {v0, p2}, Lcom/motorola/camera/custom/CustomImagingBridge;->neutralize([FF)V
 
     invoke-static {v4, p2}, Lcom/motorola/camera/custom/CustomImagingBridge;->neutralize([FF)V
 
-    .line 1249
+    .line 1261
     invoke-static {v5, p2}, Lcom/motorola/camera/custom/CustomImagingBridge;->neutralize([FF)V
 
     invoke-static {v6, p2}, Lcom/motorola/camera/custom/CustomImagingBridge;->neutralize([FF)V
 
-    .line 1250
+    .line 1262
     aget p2, p1, v2
 
     aget v7, p1, v3
@@ -842,7 +846,7 @@
 
     invoke-virtual {p0, p2, v7, p1}, Landroid/graphics/Gainmap;->setRatioMin(FFF)V
 
-    .line 1251
+    .line 1263
     aget p1, v0, v2
 
     aget p2, v0, v3
@@ -851,7 +855,7 @@
 
     invoke-virtual {p0, p1, p2, v0}, Landroid/graphics/Gainmap;->setRatioMax(FFF)V
 
-    .line 1252
+    .line 1264
     aget p1, v4, v2
 
     aget p2, v4, v3
@@ -860,7 +864,7 @@
 
     invoke-virtual {p0, p1, p2, v0}, Landroid/graphics/Gainmap;->setGamma(FFF)V
 
-    .line 1253
+    .line 1265
     aget p1, v5, v2
 
     aget p2, v5, v3
@@ -869,7 +873,7 @@
 
     invoke-virtual {p0, p1, p2, v0}, Landroid/graphics/Gainmap;->setEpsilonSdr(FFF)V
 
-    .line 1254
+    .line 1266
     aget p1, v6, v2
 
     aget p2, v6, v3
@@ -880,7 +884,7 @@
 
     goto :goto_1
 
-    .line 1255
+    .line 1267
     :cond_3
     const/4 v0, 0x6
 
@@ -894,19 +898,19 @@
     :goto_1
     goto :goto_4
 
-    .line 1256
+    .line 1268
     :cond_5
     :goto_2
     invoke-virtual {p0}, Landroid/graphics/Gainmap;->getRatioMax()[F
 
     move-result-object v4
 
-    .line 1257
+    .line 1269
     invoke-virtual {p0}, Landroid/graphics/Gainmap;->getRatioMin()[F
 
     move-result-object v5
 
-    .line 1258
+    .line 1270
     const/high16 v6, 0x3f800000    # 1.0f
 
     if-ne p1, v0, :cond_6
@@ -926,7 +930,7 @@
 
     sub-float p2, v6, p2
 
-    .line 1259
+    .line 1271
     :goto_3
     aget p1, v5, v2
 
@@ -952,7 +956,7 @@
 
     add-float/2addr v2, v6
 
-    .line 1260
+    .line 1272
     invoke-static {v0, v2}, Ljava/lang/Math;->max(FF)F
 
     move-result v0
@@ -967,19 +971,19 @@
 
     add-float/2addr v1, v6
 
-    .line 1261
+    .line 1273
     invoke-static {v2, v1}, Ljava/lang/Math;->max(FF)F
 
     move-result p2
 
-    .line 1259
+    .line 1271
     invoke-virtual {p0, p1, v0, p2}, Landroid/graphics/Gainmap;->setRatioMax(FFF)V
 
-    .line 1263
+    .line 1275
     :goto_4
     return-void
 
-    .line 1231
+    .line 1243
     :cond_7
     :goto_5
     return-void
@@ -988,19 +992,19 @@
 .method public static applyCaptureRequestOverrides(Ljava/lang/String;Landroid/hardware/camera2/CaptureRequest$Builder;)V
     .locals 1
 
-    .line 640
+    .line 644
     const/4 v0, 0x0
 
     invoke-static {p0, p1, v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->applyCaptureRequestOverrides(Ljava/lang/String;Landroid/hardware/camera2/CaptureRequest$Builder;Lcom/motorola/camera/fsm/camera/record/CaptureRecord;)V
 
-    .line 641
+    .line 645
     return-void
 .end method
 
 .method public static applyCaptureRequestOverrides(Ljava/lang/String;Landroid/hardware/camera2/CaptureRequest$Builder;Lcom/motorola/camera/fsm/camera/record/CaptureRecord;)V
     .locals 20
 
-    .line 645
+    .line 649
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -1009,139 +1013,185 @@
 
     const-string v3, "com.lenovo.moto.extension.is_mfnr_night"
 
-    if-eqz v1, :cond_25
+    if-eqz v1, :cond_27
 
     if-nez v0, :cond_0
 
-    goto/16 :goto_11
+    goto/16 :goto_12
 
-    .line 647
+    .line 651
     :cond_0
     :try_start_0
+    sget-object v4, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
+
+    const/4 v5, 0x0
+
+    if-eqz v4, :cond_2
+
+    invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->isActive()Z
+
+    move-result v4
+
+    if-nez v4, :cond_2
+
+    .line 652
+    invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFrontCameraId(Ljava/lang/String;)Z
+
+    move-result v4
+
+    .line 653
+    sput-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->lastTelemetryCameraId:Ljava/lang/String;
+
+    .line 654
+    sput-boolean v4, Lcom/motorola/camera/custom/CustomImagingBridge;->lastTelemetryFront:Z
+
+    .line 655
+    sget-object v6, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
+
+    .line 656
+    if-eqz v4, :cond_1
+
+    move-object v7, v5
+
+    goto :goto_0
+
+    :cond_1
+    invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->ctwoRearTcs3408Layout()Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
+
+    move-result-object v7
+
+    .line 655
+    :goto_0
+    invoke-static {v6, v0, v4, v7}, Lcom/motorola/camera/custom/TelemetryCollector;->ensureCameraActive(Landroid/content/Context;Ljava/lang/String;ZLcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)V
+
+    .line 658
+    :cond_2
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFlashExpectedSafe()Z
 
     move-result v4
 
-    .line 648
-    sget-object v5, Landroid/hardware/camera2/CaptureRequest;->FLASH_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
+    .line 659
+    sget-object v6, Landroid/hardware/camera2/CaptureRequest;->FLASH_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
-    invoke-virtual {v1, v5}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
+    invoke-virtual {v1, v6}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
 
-    move-result-object v5
+    move-result-object v6
 
-    check-cast v5, Ljava/lang/Integer;
+    check-cast v6, Ljava/lang/Integer;
 
-    .line 649
-    const/4 v6, 0x3
+    .line 660
+    const/4 v7, 0x3
 
-    const/4 v7, 0x1
+    const/4 v8, 0x1
 
-    if-eqz v5, :cond_1
+    if-eqz v6, :cond_3
 
-    invoke-virtual {v5}, Ljava/lang/Integer;->intValue()I
+    invoke-virtual {v6}, Ljava/lang/Integer;->intValue()I
 
-    move-result v5
+    move-result v6
 
-    if-eqz v5, :cond_1
+    if-eqz v6, :cond_3
 
-    .line 650
-    move v4, v7
+    .line 661
+    move v4, v8
 
-    goto :goto_0
+    goto :goto_1
 
-    .line 652
-    :cond_1
-    sget-object v5, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
+    .line 663
+    :cond_3
+    sget-object v6, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
-    invoke-virtual {v1, v5}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
+    invoke-virtual {v1, v6}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
 
-    move-result-object v5
+    move-result-object v6
 
-    check-cast v5, Ljava/lang/Integer;
+    check-cast v6, Ljava/lang/Integer;
 
-    .line 653
-    if-eqz v5, :cond_2
+    .line 664
+    if-eqz v6, :cond_4
 
-    invoke-virtual {v5}, Ljava/lang/Integer;->intValue()I
+    invoke-virtual {v6}, Ljava/lang/Integer;->intValue()I
 
-    move-result v5
+    move-result v6
 
-    if-ne v5, v6, :cond_2
+    if-ne v6, v7, :cond_4
 
-    .line 654
-    move v4, v7
+    .line 665
+    move v4, v8
 
-    .line 657
-    :cond_2
-    :goto_0
+    .line 668
+    :cond_4
+    :goto_1
     nop
 
-    .line 658
-    instance-of v5, v2, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;
+    .line 669
+    instance-of v6, v2, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;
 
-    if-eqz v5, :cond_3
+    if-eqz v6, :cond_6
 
-    .line 659
+    .line 670
     move-object v5, v2
 
     check-cast v5, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;
 
-    .line 660
-    iget-object v8, v5, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mSceneMode:Lcom/motorola/camera/mcf/Mcf$SceneMode;
+    .line 671
+    iget-object v6, v5, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mSceneMode:Lcom/motorola/camera/mcf/Mcf$SceneMode;
 
-    .line 661
+    .line 672
     iget-boolean v5, v5, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mIsFlash:Z
 
-    if-eqz v5, :cond_4
+    if-eqz v5, :cond_5
 
-    .line 662
-    move v4, v7
+    .line 673
+    move-object v5, v6
 
-    goto :goto_1
+    move v4, v8
 
-    .line 658
-    :cond_3
-    const/4 v8, 0x0
+    goto :goto_2
 
-    .line 666
-    :cond_4
-    :goto_1
+    .line 672
+    :cond_5
+    move-object v5, v6
+
+    .line 677
+    :cond_6
+    :goto_2
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->isUiSpecialModeSafe()Z
 
-    move-result v5
+    move-result v6
 
-    invoke-static {v2, v8, v4, v5}, Lcom/motorola/camera/custom/CustomImagingBridge;->getOrComputeDecision(Lcom/motorola/camera/fsm/camera/record/CaptureRecord;Lcom/motorola/camera/mcf/Mcf$SceneMode;ZZ)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
+    invoke-static {v2, v5, v4, v6}, Lcom/motorola/camera/custom/CustomImagingBridge;->getOrComputeDecision(Lcom/motorola/camera/fsm/camera/record/CaptureRecord;Lcom/motorola/camera/mcf/Mcf$SceneMode;ZZ)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
 
     move-result-object v2
 
-    .line 667
-    iget-object v5, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->resolved:[I
+    .line 678
+    iget-object v6, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->resolved:[I
 
-    .line 668
-    aget v9, v5, v7
+    .line 679
+    aget v9, v6, v8
 
-    .line 669
+    .line 680
     const/4 v10, 0x2
 
-    aget v11, v5, v10
+    aget v11, v6, v10
 
-    .line 670
-    aget v6, v5, v6
+    .line 681
+    aget v7, v6, v7
 
-    .line 672
+    .line 683
     invoke-static {v0}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object v12
 
-    .line 673
+    .line 684
     const/4 v13, 0x0
 
-    if-eqz v12, :cond_22
+    if-eqz v12, :cond_24
 
-    .line 674
-    if-ltz v9, :cond_5
+    .line 685
+    if-ltz v9, :cond_7
 
-    .line 675
+    .line 686
     sget-object v14, Landroid/hardware/camera2/CameraCharacteristics;->NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v12, v14}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -1150,14 +1200,14 @@
 
     check-cast v14, [I
 
-    .line 676
+    .line 687
     invoke-static {v14, v9}, Lcom/motorola/camera/settings/SettingsHelper;->isContainedInArray([II)Z
 
     move-result v14
 
-    if-eqz v14, :cond_5
+    if-eqz v14, :cond_7
 
-    .line 677
+    .line 688
     sget-object v14, Landroid/hardware/camera2/CaptureRequest;->NOISE_REDUCTION_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1166,11 +1216,11 @@
 
     invoke-virtual {v1, v14, v9}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 680
-    :cond_5
-    if-ltz v11, :cond_6
+    .line 691
+    :cond_7
+    if-ltz v11, :cond_8
 
-    .line 681
+    .line 692
     sget-object v9, Landroid/hardware/camera2/CameraCharacteristics;->EDGE_AVAILABLE_EDGE_MODES:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v12, v9}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -1179,14 +1229,14 @@
 
     check-cast v9, [I
 
-    .line 682
+    .line 693
     invoke-static {v9, v11}, Lcom/motorola/camera/settings/SettingsHelper;->isContainedInArray([II)Z
 
     move-result v9
 
-    if-eqz v9, :cond_6
+    if-eqz v9, :cond_8
 
-    .line 683
+    .line 694
     sget-object v9, Landroid/hardware/camera2/CaptureRequest;->EDGE_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1195,103 +1245,103 @@
 
     invoke-virtual {v1, v9, v11}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 691
-    :cond_6
+    .line 702
+    :cond_8
     invoke-static {v12, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->getKeyNames(Landroid/hardware/camera2/CameraCharacteristics;Z)Ljava/util/Set;
 
     move-result-object v9
 
-    .line 692
-    invoke-static {v12, v7}, Lcom/motorola/camera/custom/CustomImagingBridge;->getKeyNames(Landroid/hardware/camera2/CameraCharacteristics;Z)Ljava/util/Set;
+    .line 703
+    invoke-static {v12, v8}, Lcom/motorola/camera/custom/CustomImagingBridge;->getKeyNames(Landroid/hardware/camera2/CameraCharacteristics;Z)Ljava/util/Set;
 
     move-result-object v11
 
-    .line 694
+    .line 705
     invoke-interface {v9}, Ljava/util/Set;->isEmpty()Z
 
     move-result v14
 
-    if-eqz v14, :cond_7
+    if-eqz v14, :cond_9
 
-    .line 695
+    .line 706
     invoke-static {}, Ljava/util/Collections;->emptySet()Ljava/util/Set;
 
     move-result-object v9
 
-    goto :goto_2
+    goto :goto_3
 
-    .line 697
-    :cond_7
+    .line 708
+    :cond_9
     new-instance v14, Ljava/util/HashSet;
 
     invoke-direct {v14, v9}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
 
-    .line 698
+    .line 709
     invoke-interface {v14, v11}, Ljava/util/Set;->removeAll(Ljava/util/Collection;)Z
 
-    .line 700
+    .line 711
     invoke-interface {v11}, Ljava/util/Set;->isEmpty()Z
 
     move-result v9
 
-    if-eqz v9, :cond_8
+    if-eqz v9, :cond_a
 
-    .line 701
+    .line 712
     sget-object v9, Lcom/motorola/camera/custom/CustomImagingBridge;->KNOWN_SESSION_KEYS:Ljava/util/Set;
 
     invoke-interface {v14, v9}, Ljava/util/Set;->removeAll(Ljava/util/Collection;)Z
 
-    .line 704
-    :cond_8
+    .line 715
+    :cond_a
     move-object v9, v14
 
-    :goto_2
+    :goto_3
     invoke-interface {v9}, Ljava/util/Set;->isEmpty()Z
 
     move-result v11
 
-    if-nez v11, :cond_18
+    if-nez v11, :cond_1a
 
-    array-length v11, v5
+    array-length v11, v6
 
     const/16 v14, 0xd
 
-    if-lt v11, v14, :cond_18
+    if-lt v11, v14, :cond_1a
 
-    .line 705
+    .line 716
     const/4 v11, 0x7
 
-    aget v11, v5, v11
+    aget v11, v6, v11
 
-    .line 706
+    .line 717
     const/16 v14, 0x8
 
-    aget v14, v5, v14
+    aget v14, v6, v14
 
-    .line 707
+    .line 718
     const/16 v15, 0x9
 
-    aget v16, v5, v15
+    aget v16, v6, v15
 
-    .line 708
+    .line 719
     const/16 v17, 0xa
 
-    aget v17, v5, v17
+    aget v17, v6, v17
 
-    .line 709
+    .line 720
     const/16 v18, 0xb
 
-    aget v10, v5, v18
+    aget v10, v6, v18
 
-    .line 710
+    .line 721
     const/16 v18, 0xc
 
-    aget v5, v5, v18
+    aget v6, v6, v18
 
-    .line 712
-    if-ltz v11, :cond_9
+    .line 723
+    if-ltz v11, :cond_b
 
-    .line 713
+    .line 724
     move/from16 v18, v13
 
     const-string v13, "org.codeaurora.qcamera3.sessionParameters.EnableSnapshotOnlyInsensorZoom"
@@ -1300,12 +1350,12 @@
 
     invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v7
+    move-result-object v8
 
-    invoke-static {v1, v9, v13, v15, v7}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v13, v15, v8}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 714
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization"
+    .line 725
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.EnableXCFAOptimization"
 
     const-class v13, Ljava/lang/Byte;
 
@@ -1315,13 +1365,13 @@
 
     move-result-object v15
 
-    invoke-static {v1, v9, v7, v13, v15}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v13, v15}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 715
-    if-nez v11, :cond_a
+    .line 726
+    if-nez v11, :cond_c
 
-    .line 716
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom"
+    .line 727
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.EnableInsensorZoom"
 
     const-class v11, Ljava/lang/Integer;
 
@@ -1329,21 +1379,21 @@
 
     move-result-object v13
 
-    invoke-static {v1, v9, v7, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    goto :goto_3
+    goto :goto_4
 
-    .line 712
-    :cond_9
+    .line 723
+    :cond_b
     move/from16 v18, v13
 
-    .line 719
-    :cond_a
-    :goto_3
-    if-ltz v14, :cond_b
+    .line 730
+    :cond_c
+    :goto_4
+    if-ltz v14, :cond_d
 
-    .line 720
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.enableMFNRAIDEMode"
+    .line 731
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.enableMFNRAIDEMode"
 
     const-class v11, Ljava/lang/Byte;
 
@@ -1353,14 +1403,14 @@
 
     move-result-object v13
 
-    invoke-static {v1, v9, v7, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 722
-    :cond_b
-    if-ltz v16, :cond_c
+    .line 733
+    :cond_d
+    if-ltz v16, :cond_e
 
-    .line 723
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.EnableVSR"
+    .line 734
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.EnableVSR"
 
     const-class v11, Ljava/lang/Integer;
 
@@ -1368,58 +1418,58 @@
 
     move-result-object v13
 
-    invoke-static {v1, v9, v7, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 725
-    :cond_c
-    if-ltz v17, :cond_f
+    .line 736
+    :cond_e
+    if-ltz v17, :cond_11
 
-    .line 726
-    if-lez v17, :cond_d
+    .line 737
+    if-lez v17, :cond_f
 
-    const/4 v7, 0x1
-
-    goto :goto_4
-
-    :cond_d
-    move/from16 v7, v18
-
-    .line 727
-    :goto_4
-    if-lez v17, :cond_e
-
-    const/4 v11, 0x2
+    const/4 v8, 0x1
 
     goto :goto_5
 
-    :cond_e
+    :cond_f
+    move/from16 v8, v18
+
+    .line 738
+    :goto_5
+    if-lez v17, :cond_10
+
+    const/4 v11, 0x2
+
+    goto :goto_6
+
+    :cond_10
     move/from16 v11, v18
 
-    .line 728
-    :goto_5
+    .line 739
+    :goto_6
     const-string v13, "org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR"
 
     const-class v14, Ljava/lang/Integer;
 
-    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v15
 
     invoke-static {v1, v9, v13, v14, v15}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 729
+    .line 740
     const-string v13, "org.codeaurora.qcamera3.sessionParameters.EnableMFHDR"
 
     const-class v14, Ljava/lang/Integer;
 
-    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v7
+    move-result-object v8
 
-    invoke-static {v1, v9, v13, v14, v7}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v13, v14, v8}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 730
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.HDRMode"
+    .line 741
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.HDRMode"
 
     const-class v13, Ljava/lang/Integer;
 
@@ -1427,10 +1477,10 @@
 
     move-result-object v14
 
-    invoke-static {v1, v9, v7, v13, v14}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v13, v14}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 731
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode"
+    .line 742
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.SnapshotHDRMode"
 
     const-class v13, Ljava/lang/Integer;
 
@@ -1438,10 +1488,10 @@
 
     move-result-object v14
 
-    invoke-static {v1, v9, v7, v13, v14}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v13, v14}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 732
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.HDRModePreference"
+    .line 743
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.HDRModePreference"
 
     const-class v13, Ljava/lang/Integer;
 
@@ -1449,21 +1499,10 @@
 
     move-result-object v11
 
-    invoke-static {v1, v9, v7, v13, v11}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v13, v11}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 733
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.EnableSHDR"
-
-    const-class v11, Ljava/lang/Integer;
-
-    invoke-static/range {v18 .. v18}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object v13
-
-    invoke-static {v1, v9, v7, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
-
-    .line 734
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.EnableQHDR"
+    .line 744
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.EnableSHDR"
 
     const-class v11, Ljava/lang/Integer;
 
@@ -1471,16 +1510,27 @@
 
     move-result-object v13
 
-    invoke-static {v1, v9, v7, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 736
-    :cond_f
-    const/4 v7, 0x1
+    .line 745
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.EnableQHDR"
 
-    if-ne v10, v7, :cond_10
+    const-class v11, Ljava/lang/Integer;
 
-    .line 737
-    const-string v7, "com.lenovo.moto.SATFallback.T2W"
+    invoke-static/range {v18 .. v18}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v13
+
+    invoke-static {v1, v9, v8, v11, v13}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+
+    .line 747
+    :cond_11
+    const/4 v8, 0x1
+
+    if-ne v10, v8, :cond_12
+
+    .line 748
+    const-string v8, "com.lenovo.moto.SATFallback.T2W"
 
     const-class v10, Ljava/lang/Byte;
 
@@ -1488,178 +1538,178 @@
 
     move-result-object v11
 
-    invoke-static {v1, v9, v7, v10, v11}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v10, v11}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 739
-    :cond_10
-    if-ltz v5, :cond_11
+    .line 750
+    :cond_12
+    if-ltz v6, :cond_13
 
-    .line 740
-    const-string v7, "org.codeaurora.qcamera3.sessionParameters.enableQLL"
+    .line 751
+    const-string v8, "org.codeaurora.qcamera3.sessionParameters.enableQLL"
 
     const-class v10, Ljava/lang/Integer;
 
-    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v5
+    move-result-object v6
 
-    invoke-static {v1, v9, v7, v10, v5}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v8, v10, v6}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 743
-    :cond_11
+    .line 754
+    :cond_13
     invoke-interface {v9, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
-    move-result v5
+    move-result v6
 
-    if-eqz v5, :cond_19
+    if-eqz v6, :cond_1b
 
-    .line 744
-    if-eqz v8, :cond_12
+    .line 755
+    if-eqz v5, :cond_14
 
-    invoke-virtual {v8}, Lcom/motorola/camera/mcf/Mcf$SceneMode;->name()Ljava/lang/String;
+    invoke-virtual {v5}, Lcom/motorola/camera/mcf/Mcf$SceneMode;->name()Ljava/lang/String;
 
     move-result-object v5
-
-    goto :goto_6
-
-    :cond_12
-    const-string v5, ""
-
-    .line 745
-    :goto_6
-    const-string v7, "NIGHT"
-
-    invoke-virtual {v5, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v7
-
-    if-nez v7, :cond_14
-
-    const-string v7, "LOW_LIGHT"
-
-    invoke-virtual {v5, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_13
 
     goto :goto_7
 
-    :cond_13
-    move/from16 v5, v18
+    :cond_14
+    const-string v5, ""
+
+    .line 756
+    :goto_7
+    const-string v6, "NIGHT"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_16
+
+    const-string v6, "LOW_LIGHT"
+
+    invoke-virtual {v5, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_15
 
     goto :goto_8
 
-    :cond_14
-    :goto_7
-    const/4 v5, 0x1
-
-    .line 746
-    :goto_8
-    iget v7, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->profile:I
-
-    const/4 v8, 0x4
-
-    if-eq v7, v8, :cond_17
-
-    iget v7, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->profile:I
-
-    const/16 v8, 0x9
-
-    if-ne v7, v8, :cond_15
+    :cond_15
+    move/from16 v5, v18
 
     goto :goto_9
 
-    .line 749
-    :cond_15
-    if-nez v4, :cond_19
-
-    iget v7, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->lux:F
-
-    const/high16 v8, 0x438c0000    # 280.0f
-
-    cmpl-float v7, v7, v8
-
-    if-gez v7, :cond_16
-
-    if-eqz v5, :cond_19
-
-    .line 750
     :cond_16
-    const-class v5, Ljava/lang/Byte;
+    :goto_8
+    const/4 v5, 0x1
 
-    const/4 v7, 0x1
+    .line 757
+    :goto_9
+    iget v6, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->profile:I
 
-    invoke-static {v7}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+    const/4 v8, 0x4
 
-    move-result-object v8
+    if-eq v6, v8, :cond_19
 
-    invoke-static {v1, v9, v3, v5, v8}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    iget v6, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->profile:I
 
-    .line 751
-    iput-boolean v7, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->wroteMfnrNight:Z
+    const/16 v8, 0x9
+
+    if-ne v6, v8, :cond_17
 
     goto :goto_a
 
-    .line 748
+    .line 760
     :cond_17
-    :goto_9
+    if-nez v4, :cond_1b
+
+    iget v6, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->lux:F
+
+    const/high16 v8, 0x438c0000    # 280.0f
+
+    cmpl-float v6, v6, v8
+
+    if-gez v6, :cond_18
+
+    if-eqz v5, :cond_1b
+
+    .line 761
+    :cond_18
+    const-class v5, Ljava/lang/Byte;
+
+    const/4 v8, 0x1
+
+    invoke-static {v8}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+
+    move-result-object v6
+
+    invoke-static {v1, v9, v3, v5, v6}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+
+    .line 762
+    iput-boolean v8, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->wroteMfnrNight:Z
+
+    goto :goto_b
+
+    .line 759
+    :cond_19
+    :goto_a
     const-class v5, Ljava/lang/Byte;
 
     invoke-static/range {v18 .. v18}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
 
-    move-result-object v7
+    move-result-object v6
 
-    invoke-static {v1, v9, v3, v5, v7}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v1, v9, v3, v5, v6}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    goto :goto_a
+    goto :goto_b
 
-    .line 704
-    :cond_18
+    .line 715
+    :cond_1a
     move/from16 v18, v13
 
-    .line 757
-    :cond_19
-    :goto_a
+    .line 768
+    :cond_1b
+    :goto_b
     iget v3, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->lux:F
 
     const/high16 v5, 0x435c0000    # 220.0f
 
     cmpl-float v3, v3, v5
 
-    if-ltz v3, :cond_1c
+    if-ltz v3, :cond_1e
 
-    .line 758
+    .line 769
     invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->latestSceneMainsHz()I
 
     move-result v3
 
-    .line 759
+    .line 770
     const/16 v5, 0x32
 
-    if-ne v3, v5, :cond_1a
+    if-ne v3, v5, :cond_1c
 
     const/4 v10, 0x1
 
-    goto :goto_b
+    goto :goto_c
 
-    :cond_1a
+    :cond_1c
     const/16 v5, 0x3c
 
-    if-ne v3, v5, :cond_1b
+    if-ne v3, v5, :cond_1d
 
     const/4 v10, 0x2
 
-    goto :goto_b
+    goto :goto_c
 
-    :cond_1b
+    :cond_1d
     move/from16 v10, v18
 
-    .line 760
-    :goto_b
-    if-lez v10, :cond_1c
+    .line 771
+    :goto_c
+    if-lez v10, :cond_1e
 
-    .line 761
+    .line 772
     sget-object v5, Landroid/hardware/camera2/CameraCharacteristics;->CONTROL_AE_AVAILABLE_ANTIBANDING_MODES:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v12, v5}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -1668,40 +1718,40 @@
 
     check-cast v5, [I
 
-    .line 762
+    .line 773
     invoke-static {v5, v10}, Lcom/motorola/camera/settings/SettingsHelper;->isContainedInArray([II)Z
 
     move-result v5
 
-    if-eqz v5, :cond_1c
+    if-eqz v5, :cond_1e
 
-    .line 763
+    .line 774
     sget-object v5, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_ANTIBANDING_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v7
+    move-result-object v6
 
-    invoke-virtual {v1, v5, v7}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
+    invoke-virtual {v1, v5, v6}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 764
+    .line 775
     iput v3, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->appliedAntibandingHz:I
 
-    .line 771
-    :cond_1c
+    .line 782
+    :cond_1e
     invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFrontCameraId(Ljava/lang/String;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_23
+    if-eqz v3, :cond_25
 
     invoke-static {}, Lcom/motorola/camera/settings/SettingsHelper;->isVideoMode()Z
 
     move-result v3
 
-    if-nez v3, :cond_23
+    if-nez v3, :cond_25
 
-    .line 772
+    .line 783
     sget-object v3, Landroid/hardware/camera2/CameraCharacteristics;->CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v12, v3}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -1710,7 +1760,7 @@
 
     check-cast v3, [Landroid/util/Range;
 
-    .line 773
+    .line 784
     sget-object v5, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_TARGET_FPS_RANGE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-virtual {v1, v5}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
@@ -1719,60 +1769,60 @@
 
     check-cast v5, Landroid/util/Range;
 
-    .line 774
-    if-eqz v3, :cond_23
+    .line 785
+    if-eqz v3, :cond_25
 
-    array-length v7, v3
+    array-length v6, v3
 
-    if-lez v7, :cond_23
+    if-lez v6, :cond_25
 
-    if-eqz v5, :cond_23
+    if-eqz v5, :cond_25
 
-    .line 775
+    .line 786
     invoke-virtual {v5}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
-    move-result-object v7
+    move-result-object v6
 
-    if-eqz v7, :cond_23
+    if-eqz v6, :cond_25
 
     invoke-virtual {v5}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
-    move-result-object v7
+    move-result-object v6
 
-    if-eqz v7, :cond_23
+    if-eqz v6, :cond_25
 
-    .line 776
-    array-length v7, v3
+    .line 787
+    array-length v6, v3
 
-    new-array v7, v7, [[I
+    new-array v6, v6, [[I
 
-    .line 777
+    .line 788
     move/from16 v8, v18
 
-    :goto_c
+    :goto_d
     array-length v9, v3
 
-    if-ge v8, v9, :cond_1e
+    if-ge v8, v9, :cond_20
 
-    .line 778
+    .line 789
     aget-object v9, v3, v8
 
-    .line 779
-    if-eqz v9, :cond_1d
+    .line 790
+    if-eqz v9, :cond_1f
 
     invoke-virtual {v9}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
     move-result-object v10
 
-    if-eqz v10, :cond_1d
+    if-eqz v10, :cond_1f
 
     invoke-virtual {v9}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
     move-result-object v10
 
-    if-eqz v10, :cond_1d
+    if-eqz v10, :cond_1f
 
-    .line 780
+    .line 791
     invoke-virtual {v9}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
     move-result-object v10
@@ -1797,19 +1847,19 @@
 
     move-result-object v9
 
-    aput-object v9, v7, v8
+    aput-object v9, v6, v8
 
-    .line 777
-    :cond_1d
+    .line 788
+    :cond_1f
     add-int/lit8 v8, v8, 0x1
 
-    goto :goto_c
+    goto :goto_d
 
-    .line 783
-    :cond_1e
+    .line 794
+    :cond_20
     nop
 
-    .line 784
+    .line 795
     invoke-virtual {v5}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
     move-result-object v8
@@ -1832,40 +1882,40 @@
 
     iget v2, v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->lux:F
 
-    .line 783
-    invoke-static {v7, v8, v5, v2}, Lcom/motorola/camera/custom/FrontAfHelper;->resolveFrontPhotoAeFpsRange([[IIIF)[I
+    .line 794
+    invoke-static {v6, v8, v5, v2}, Lcom/motorola/camera/custom/FrontAfHelper;->resolveFrontPhotoAeFpsRange([[IIIF)[I
 
     move-result-object v2
 
-    .line 785
-    if-eqz v2, :cond_23
+    .line 796
+    if-eqz v2, :cond_25
 
-    .line 786
+    .line 797
     array-length v5, v3
 
-    move/from16 v7, v18
+    move/from16 v6, v18
 
-    :goto_d
-    if-ge v7, v5, :cond_23
+    :goto_e
+    if-ge v6, v5, :cond_25
 
-    aget-object v8, v3, v7
+    aget-object v8, v3, v6
 
-    .line 787
-    if-eqz v8, :cond_20
+    .line 798
+    if-eqz v8, :cond_22
 
     invoke-virtual {v8}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
     move-result-object v9
 
-    if-eqz v9, :cond_20
+    if-eqz v9, :cond_22
 
     invoke-virtual {v8}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
     move-result-object v9
 
-    if-eqz v9, :cond_20
+    if-eqz v9, :cond_22
 
-    .line 788
+    .line 799
     invoke-virtual {v8}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
     move-result-object v9
@@ -1878,9 +1928,9 @@
 
     aget v10, v2, v18
 
-    if-ne v9, v10, :cond_1f
+    if-ne v9, v10, :cond_21
 
-    .line 789
+    .line 800
     invoke-virtual {v8}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
     move-result-object v9
@@ -1895,87 +1945,87 @@
 
     aget v10, v2, v19
 
-    if-ne v9, v10, :cond_21
+    if-ne v9, v10, :cond_23
 
-    .line 790
+    .line 801
     sget-object v2, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_TARGET_FPS_RANGE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-virtual {v1, v2, v8}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 791
+    .line 802
+    goto :goto_10
+
+    .line 799
+    :cond_21
+    const/16 v19, 0x1
+
     goto :goto_f
 
-    .line 788
-    :cond_1f
+    .line 798
+    :cond_22
     const/16 v19, 0x1
+
+    .line 797
+    :cond_23
+    :goto_f
+    add-int/lit8 v6, v6, 0x1
 
     goto :goto_e
 
-    .line 787
-    :cond_20
-    const/16 v19, 0x1
-
-    .line 786
-    :cond_21
-    :goto_e
-    add-int/lit8 v7, v7, 0x1
-
-    goto :goto_d
-
-    .line 673
-    :cond_22
+    .line 684
+    :cond_24
     move/from16 v18, v13
 
-    .line 798
-    :cond_23
-    :goto_f
-    if-nez v6, :cond_24
+    .line 809
+    :cond_25
+    :goto_10
+    if-nez v7, :cond_26
 
-    .line 799
+    .line 810
     move/from16 v2, v18
 
     invoke-static {v0, v1, v2, v4}, Lcom/motorola/camera/fsm/camera/modes/RequestBuilderHelper;->setMfnr(Ljava/lang/String;Landroid/hardware/camera2/CaptureRequest$Builder;ZZ)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 803
-    :cond_24
-    goto :goto_10
+    .line 814
+    :cond_26
+    goto :goto_11
 
-    .line 801
+    .line 812
     :catchall_0
     move-exception v0
 
-    .line 802
+    .line 813
     const-string v1, "CustomImagingBridge"
 
     const-string v2, "applyCaptureRequestOverrides failed"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 804
-    :goto_10
+    .line 815
+    :goto_11
     return-void
 
-    .line 645
-    :cond_25
-    :goto_11
+    .line 649
+    :cond_27
+    :goto_12
     return-void
 .end method
 
 .method public static applyCustomLutIfEnabled(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)V
-    .locals 63
+    .locals 64
 
-    .line 909
+    .line 920
     move-object/from16 v1, p0
 
     const-string v7, "CustomImagingBridge"
 
-    if-eqz v1, :cond_60
+    if-eqz v1, :cond_62
 
     iget-object v0, v1, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
-    if-eqz v0, :cond_60
+    if-eqz v0, :cond_62
 
     iget-object v0, v1, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
@@ -1985,15 +2035,15 @@
 
     if-eqz v0, :cond_0
 
-    goto/16 :goto_3c
+    goto/16 :goto_41
 
-    .line 912
+    .line 923
     :cond_0
     invoke-static {v1}, Lcom/motorola/camera/custom/CustomImagingBridge;->getOrResolveForContainer(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
 
     move-result-object v2
 
-    .line 913
+    .line 924
     const-string v5, "vendor"
 
     const/4 v6, 0x0
@@ -2008,7 +2058,7 @@
 
     move-result-object v0
 
-    .line 914
+    .line 925
     const-string v2, "vendor"
 
     const/4 v8, 0x0
@@ -2017,23 +2067,23 @@
 
     move-result-object v9
 
-    .line 915
+    .line 926
     iget v2, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->profile:I
 
     const/16 v3, 0x9
 
     if-ne v2, v3, :cond_1
 
-    .line 916
+    .line 927
     return-void
 
-    .line 918
+    .line 929
     :cond_1
     iget-object v2, v1, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
     iget-object v2, v2, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->mCaptureRecord:Lcom/motorola/camera/fsm/camera/record/CaptureRecord;
 
-    .line 919
+    .line 930
     instance-of v3, v2, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;
 
     if-eqz v3, :cond_2
@@ -2053,7 +2103,7 @@
     :cond_2
     const/4 v12, 0x0
 
-    .line 920
+    .line 931
     :goto_0
     if-eqz v12, :cond_3
 
@@ -2066,11 +2116,11 @@
     :cond_3
     move-object v15, v8
 
-    .line 921
+    .line 932
     :goto_1
     iget-object v2, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->summary:Ljava/lang/String;
 
-    .line 922
+    .line 933
     iget-boolean v3, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->wroteMfnrNight:Z
 
     const-string v20, ""
@@ -2084,7 +2134,7 @@
     :cond_4
     move-object/from16 v3, v20
 
-    .line 923
+    .line 934
     :goto_2
     iget v5, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->appliedAntibandingHz:I
 
@@ -2115,7 +2165,7 @@
     :cond_5
     move-object/from16 v5, v20
 
-    .line 924
+    .line 935
     :goto_3
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
@@ -2171,33 +2221,33 @@
 
     move-result-object v2
 
-    .line 925
+    .line 936
     iget-object v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->resolved:[I
 
     const/4 v3, 0x5
 
     aget v5, v0, v3
 
-    .line 926
+    .line 937
     iget v6, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->profile:I
 
-    .line 927
+    .line 938
     iget v14, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->zoom:F
 
-    .line 928
+    .line 939
     invoke-static {v6}, Lcom/motorola/camera/custom/ScenePostProcSelector;->isProtectedProfile(I)Z
 
     move-result v16
 
-    .line 929
+    .line 940
     invoke-static {}, Lcom/motorola/camera/custom/EffectsUiController;->dismiss()V
 
-    .line 930
+    .line 941
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->acquireUninterruptibly()V
 
-    .line 932
+    .line 943
     :try_start_0
     iget-object v0, v1, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
@@ -2205,48 +2255,48 @@
 
     move-result-object v0
     :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_f
+    .catchall {:try_start_0 .. :try_end_0} :catchall_11
 
-    .line 933
+    .line 944
     if-nez v0, :cond_7
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 933
+    .line 944
     return-void
 
-    .line 934
+    .line 945
     :cond_7
     :try_start_1
     invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->toByteArray(Ljava/nio/ByteBuffer;)[B
 
     move-result-object v8
 
-    .line 935
+    .line 946
     array-length v0, v8
     :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_f
+    .catchall {:try_start_1 .. :try_end_1} :catchall_11
 
     const/16 v11, 0x10
 
     if-ge v0, v11, :cond_8
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 935
+    .line 946
     return-void
 
-    .line 937
+    .line 948
     :cond_8
     nop
 
-    .line 939
+    .line 950
     :try_start_2
     new-instance v0, Lcom/motorola/camera/photometadata/PhotoMetadata;
 
@@ -2258,7 +2308,7 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 940
+    .line 951
     move-object v11, v0
 
     goto :goto_5
@@ -2268,7 +2318,7 @@
 
     const/4 v11, 0x0
 
-    .line 943
+    .line 954
     :goto_5
     const-string v10, "ImageDescription"
 
@@ -2284,7 +2334,7 @@
     :cond_9
     const/4 v0, 0x0
 
-    .line 944
+    .line 955
     :goto_6
     if-eqz v0, :cond_a
 
@@ -2294,19 +2344,19 @@
 
     move-result v0
     :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_f
+    .catchall {:try_start_3 .. :try_end_3} :catchall_11
 
     if-eqz v0, :cond_a
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 945
+    .line 956
     return-void
 
-    .line 948
+    .line 959
     :cond_a
     if-nez v16, :cond_b
 
@@ -2319,21 +2369,21 @@
 
     if-lez v0, :cond_b
 
-    .line 949
+    .line 960
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
 
     invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->loadLook(I)Lcom/motorola/camera/custom/LookFilterEngine;
 
     move-result-object v0
 
-    move-object/from16 v35, v0
+    move-object/from16 v36, v0
 
     goto :goto_7
 
     :cond_b
-    const/16 v35, 0x0
+    const/16 v36, 0x0
 
-    .line 950
+    .line 961
     :goto_7
     if-eqz v12, :cond_c
 
@@ -2350,7 +2400,7 @@
     :cond_c
     const/4 v0, 0x0
 
-    .line 951
+    .line 962
     :goto_8
     if-eqz v0, :cond_d
 
@@ -2363,14 +2413,14 @@
     :cond_d
     const/4 v3, 0x0
 
-    .line 952
+    .line 963
     :goto_9
     nop
 
-    .line 953
+    .line 964
     nop
 
-    .line 954
+    .line 965
     if-eqz v0, :cond_11
 
     if-eqz v3, :cond_11
@@ -2388,24 +2438,24 @@
     :cond_e
     move/from16 v16, v0
 
-    move/from16 v23, v5
+    move/from16 v22, v5
 
-    move/from16 v24, v6
+    move/from16 v23, v6
 
     goto :goto_b
 
-    .line 955
+    .line 966
     :cond_f
     :goto_a
     move/from16 v16, v0
 
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->bokeh:I
 
-    move/from16 v23, v5
+    move/from16 v22, v5
 
     iget v5, v1, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mWidth:I
 
-    move/from16 v24, v6
+    move/from16 v23, v6
 
     iget v6, v1, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mHeight:I
 
@@ -2413,76 +2463,76 @@
 
     move-result-object v0
 
-    .line 957
+    .line 968
     if-eqz v0, :cond_10
 
     const-string v5, "orig"
 
-    move-object/from16 v25, v0
+    move-object/from16 v24, v0
 
     goto :goto_c
 
     :cond_10
-    move-object/from16 v25, v0
+    move-object/from16 v24, v0
 
     const/4 v5, 0x0
 
     goto :goto_c
 
-    .line 954
+    .line 965
     :cond_11
     move/from16 v16, v0
 
-    move/from16 v23, v5
+    move/from16 v22, v5
 
-    move/from16 v24, v6
+    move/from16 v23, v6
 
-    .line 959
+    .line 970
     :goto_b
     const/4 v5, 0x0
 
-    const/16 v25, 0x0
+    const/16 v24, 0x0
 
     :goto_c
-    if-nez v24, :cond_12
+    if-nez v23, :cond_12
 
-    if-gtz v23, :cond_12
+    if-gtz v22, :cond_12
 
-    const/16 v36, 0x1
+    const/16 v37, 0x1
 
     goto :goto_d
 
     :cond_12
-    const/16 v36, 0x0
+    const/16 v37, 0x0
 
-    .line 960
+    .line 971
     :goto_d
     invoke-static {v11}, Lcom/motorola/camera/custom/CustomImagingBridge;->readIsoSafe(Lcom/motorola/camera/photometadata/PhotoMetadata;)I
 
     move-result v6
 
-    .line 961
+    .line 972
     nop
 
-    .line 962
+    .line 973
     nop
 
-    .line 963
+    .line 974
     nop
 
-    .line 964
+    .line 975
     nop
 
-    .line 965
+    .line 976
     nop
 
-    .line 966
+    .line 977
     nop
 
-    .line 967
-    if-eqz v36, :cond_28
+    .line 978
+    if-eqz v37, :cond_28
 
-    .line 968
+    .line 979
     const/16 v0, 0x320
 
     if-ge v6, v0, :cond_16
@@ -2491,43 +2541,43 @@
 
     cmpl-float v19, v14, v19
 
-    const v26, 0x3fd9999a    # 1.7f
+    const v25, 0x3fd9999a    # 1.7f
 
     if-ltz v19, :cond_13
 
-    cmpg-float v19, v14, v26
+    cmpg-float v19, v14, v25
 
     if-gez v19, :cond_13
 
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->lux:F
 
-    const/high16 v27, 0x43110000    # 145.0f
+    const/high16 v26, 0x43110000    # 145.0f
 
-    cmpg-float v0, v0, v27
+    cmpg-float v0, v0, v26
 
     if-lez v0, :cond_15
 
     :cond_13
-    cmpl-float v0, v14, v26
+    cmpl-float v0, v14, v25
 
-    const/high16 v26, 0x40b00000    # 5.5f
+    const/high16 v25, 0x40b00000    # 5.5f
 
     if-ltz v0, :cond_14
 
-    cmpg-float v0, v14, v26
+    cmpg-float v0, v14, v25
 
     if-gez v0, :cond_14
 
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->lux:F
 
-    const/high16 v27, 0x435c0000    # 220.0f
+    const/high16 v26, 0x435c0000    # 220.0f
 
-    cmpg-float v0, v0, v27
+    cmpg-float v0, v0, v26
 
     if-ltz v0, :cond_15
 
     :cond_14
-    cmpl-float v0, v14, v26
+    cmpl-float v0, v14, v25
 
     if-ltz v0, :cond_16
 
@@ -2539,9 +2589,9 @@
 
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->lux:F
 
-    const/high16 v26, 0x43700000    # 240.0f
+    const/high16 v25, 0x43700000    # 240.0f
 
-    cmpg-float v0, v0, v26
+    cmpg-float v0, v0, v25
 
     if-gez v0, :cond_16
 
@@ -2553,11 +2603,11 @@
     :cond_16
     const/4 v0, 0x0
 
-    .line 972
+    .line 983
     :goto_e
-    move/from16 v26, v0
+    move/from16 v25, v0
 
-    if-eqz v35, :cond_17
+    if-eqz v36, :cond_17
 
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
 
@@ -2569,22 +2619,22 @@
 
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->intensity:I
 
-    move-object/from16 v28, v3
+    move-object/from16 v27, v3
 
     const/16 v3, 0x28
 
     if-lt v0, v3, :cond_18
 
-    .line 974
-    const/16 v26, 0x0
+    .line 985
+    const/16 v25, 0x0
 
     goto :goto_f
 
-    .line 972
+    .line 983
     :cond_17
-    move-object/from16 v28, v3
+    move-object/from16 v27, v3
 
-    .line 976
+    .line 987
     :cond_18
     :goto_f
     if-eqz v11, :cond_1a
@@ -2602,20 +2652,20 @@
 
     const/16 v19, 0x0
 
-    const/16 v29, 0x0
+    const/16 v28, 0x0
 
-    const/16 v30, 0x0
+    const/16 v29, 0x0
 
     goto/16 :goto_16
 
-    .line 977
+    .line 988
     :cond_1a
     :goto_10
     invoke-static {v8}, Lcom/motorola/camera/custom/CustomImagingBridge;->evaluateAutoPostGates([B)I
 
     move-result v0
 
-    .line 978
+    .line 989
     and-int/lit8 v3, v0, 0x1
 
     if-eqz v3, :cond_1b
@@ -2627,24 +2677,24 @@
     :cond_1b
     const/4 v3, 0x0
 
-    .line 979
+    .line 990
     :goto_11
-    and-int/lit8 v29, v0, 0x2
+    and-int/lit8 v28, v0, 0x2
 
-    if-eqz v29, :cond_1c
+    if-eqz v28, :cond_1c
 
-    const/16 v29, 0x1
+    const/16 v28, 0x1
 
     goto :goto_12
 
     :cond_1c
-    const/16 v29, 0x0
+    const/16 v28, 0x0
 
-    .line 980
+    .line 991
     :goto_12
     if-eqz v9, :cond_1d
 
-    move/from16 v30, v0
+    move/from16 v29, v0
 
     iget-boolean v0, v9, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->physicalOutdoorBacklit:Z
 
@@ -2655,20 +2705,20 @@
     goto :goto_13
 
     :cond_1d
-    move/from16 v30, v0
+    move/from16 v29, v0
 
     :cond_1e
     const/4 v0, 0x0
 
-    .line 981
+    .line 992
     :goto_13
     if-nez v3, :cond_21
 
-    and-int/lit8 v30, v30, 0x4
+    and-int/lit8 v29, v29, 0x4
 
-    if-eqz v30, :cond_21
+    if-eqz v29, :cond_21
 
-    move/from16 v30, v0
+    move/from16 v29, v0
 
     const/16 v0, 0x320
 
@@ -2689,7 +2739,7 @@
     if-ltz v0, :cond_20
 
     :cond_1f
-    if-eqz v30, :cond_21
+    if-eqz v29, :cond_21
 
     :cond_20
     const/4 v0, 0x1
@@ -2699,11 +2749,11 @@
     :cond_21
     const/4 v0, 0x0
 
-    .line 983
+    .line 994
     :goto_14
-    if-eqz v35, :cond_26
+    if-eqz v36, :cond_26
 
-    .line 984
+    .line 995
     move/from16 v19, v0
 
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
@@ -2716,27 +2766,27 @@
 
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->intensity:I
 
-    move/from16 v30, v3
+    move/from16 v29, v3
 
     const/16 v3, 0x28
 
     if-lt v0, v3, :cond_23
 
-    .line 986
+    .line 997
     nop
 
-    .line 987
+    .line 998
     const/16 v19, 0x0
 
-    const/16 v30, 0x0
+    const/16 v29, 0x0
 
     goto :goto_15
 
-    .line 984
+    .line 995
     :cond_22
-    move/from16 v30, v3
+    move/from16 v29, v3
 
-    .line 989
+    .line 1000
     :cond_23
     :goto_15
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
@@ -2745,105 +2795,107 @@
 
     if-ne v0, v3, :cond_25
 
-    .line 990
+    .line 1001
     nop
 
-    .line 991
-    if-eqz v30, :cond_24
+    .line 1002
+    if-eqz v29, :cond_24
 
-    .line 992
+    .line 1003
     const v0, 0x3ecccccd    # 0.4f
 
-    const/16 v29, 0x1
+    const/16 v28, 0x1
 
     goto :goto_16
 
-    .line 991
+    .line 1002
     :cond_24
     const/high16 v0, 0x3f800000    # 1.0f
 
-    const/16 v29, 0x1
+    const/16 v28, 0x1
 
     goto :goto_16
 
-    .line 989
+    .line 1000
     :cond_25
     const/high16 v0, 0x3f800000    # 1.0f
 
     goto :goto_16
 
-    .line 983
+    .line 994
     :cond_26
     move/from16 v19, v0
 
-    move/from16 v30, v3
+    move/from16 v29, v3
 
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 997
+    .line 1008
     :goto_16
-    if-nez v30, :cond_27
-
     if-nez v29, :cond_27
+
+    if-nez v28, :cond_27
 
     if-nez v19, :cond_27
 
-    if-nez v26, :cond_27
+    if-nez v25, :cond_27
 
-    if-nez v35, :cond_27
+    if-nez v36, :cond_27
 
     if-nez v16, :cond_27
 
-    .line 998
+    .line 1009
     invoke-static {v1, v8, v11, v2, v9}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
     :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_f
+    .catchall {:try_start_4 .. :try_end_4} :catchall_11
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 999
+    .line 1010
     return-void
 
-    .line 1005
+    .line 1016
     :cond_27
-    move/from16 v37, v0
+    move/from16 v38, v0
 
     move/from16 v32, v19
 
-    move/from16 v38, v30
+    move/from16 v30, v25
 
-    move/from16 v30, v26
+    move/from16 v39, v29
+
+    move/from16 v29, v28
 
     goto :goto_17
 
-    .line 1001
+    .line 1012
     :cond_28
-    move-object/from16 v28, v3
+    move-object/from16 v27, v3
 
-    if-gtz v23, :cond_29
+    if-gtz v22, :cond_29
 
-    if-nez v35, :cond_29
+    if-nez v36, :cond_29
 
     if-nez v16, :cond_29
 
-    .line 1002
+    .line 1013
     :try_start_5
     invoke-static {v1, v8, v11, v2, v9}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
     :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_f
+    .catchall {:try_start_5 .. :try_end_5} :catchall_11
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1003
+    .line 1014
     return-void
 
-    .line 1005
+    .line 1016
     :cond_29
     const/16 v29, 0x0
 
@@ -2851,12 +2903,12 @@
 
     const/16 v32, 0x0
 
-    const/high16 v37, 0x3f800000    # 1.0f
+    const/high16 v38, 0x3f800000    # 1.0f
 
-    const/16 v38, 0x0
+    const/16 v39, 0x0
 
     :goto_17
-    if-eqz v35, :cond_2a
+    if-eqz v36, :cond_2a
 
     :try_start_6
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
@@ -2867,42 +2919,42 @@
 
     if-eqz v30, :cond_2a
 
-    .line 1006
+    .line 1017
     const/high16 v0, 0x3f000000    # 0.5f
 
-    move/from16 v39, v0
+    move/from16 v40, v0
 
     goto :goto_18
 
-    .line 1009
+    .line 1020
     :cond_2a
-    const/high16 v39, 0x3f800000    # 1.0f
+    const/high16 v40, 0x3f800000    # 1.0f
 
     :goto_18
     new-instance v0, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 1010
+    .line 1021
     const/4 v3, 0x1
 
     iput-boolean v3, v0, Landroid/graphics/BitmapFactory$Options;->inMutable:Z
 
-    .line 1011
+    .line 1022
     sget-object v3, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     iput-object v3, v0, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
 
-    .line 1012
-    if-eqz v25, :cond_2b
+    .line 1023
+    if-eqz v24, :cond_2b
 
     move-object/from16 v17, v5
 
-    move-object/from16 v3, v25
+    move-object/from16 v3, v24
 
     goto :goto_19
 
-    .line 1013
+    .line 1024
     :cond_2b
     array-length v3, v8
 
@@ -2914,48 +2966,48 @@
 
     move-result-object v0
     :try_end_6
-    .catchall {:try_start_6 .. :try_end_6} :catchall_f
+    .catchall {:try_start_6 .. :try_end_6} :catchall_11
 
     move-object v3, v0
 
-    .line 1014
+    .line 1025
     :goto_19
     if-nez v3, :cond_2c
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1014
+    .line 1025
     return-void
 
-    .line 1017
+    .line 1028
     :cond_2c
     :try_start_7
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->isMutable()Z
 
     move-result v0
     :try_end_7
-    .catchall {:try_start_7 .. :try_end_7} :catchall_d
+    .catchall {:try_start_7 .. :try_end_7} :catchall_f
 
     if-nez v0, :cond_2d
 
-    .line 1201
+    .line 1213
     :try_start_8
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
     :try_end_8
-    .catchall {:try_start_8 .. :try_end_8} :catchall_f
+    .catchall {:try_start_8 .. :try_end_8} :catchall_11
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1017
+    .line 1028
     return-void
 
-    .line 1018
+    .line 1029
     :cond_2d
     :try_start_9
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->getColorSpace()Landroid/graphics/ColorSpace;
@@ -2964,9 +3016,9 @@
 
     invoke-static {v3, v0}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->preserveDisplayP3IfWide(Landroid/graphics/Bitmap;Landroid/graphics/ColorSpace;)Z
 
-    move-result v26
+    move-result v25
 
-    .line 1019
+    .line 1030
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->hasGainmap()Z
 
     move-result v0
@@ -2977,16 +3029,16 @@
 
     move-result-object v0
 
-    move-object/from16 v48, v0
+    move-object/from16 v49, v0
 
     goto :goto_1a
 
     :cond_2e
-    const/16 v48, 0x0
+    const/16 v49, 0x0
 
-    .line 1020
+    .line 1031
     :goto_1a
-    if-nez v48, :cond_2f
+    if-nez v49, :cond_2f
 
     if-eqz v11, :cond_2f
 
@@ -2996,76 +3048,79 @@
 
     if-eqz v0, :cond_2f
 
-    .line 1021
+    .line 1032
     invoke-static {v1, v8, v11, v2, v9}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
     :try_end_9
-    .catchall {:try_start_9 .. :try_end_9} :catchall_d
+    .catchall {:try_start_9 .. :try_end_9} :catchall_f
 
-    .line 1201
+    .line 1213
     :try_start_a
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
     :try_end_a
-    .catchall {:try_start_a .. :try_end_a} :catchall_f
+    .catchall {:try_start_a .. :try_end_a} :catchall_11
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1022
+    .line 1033
     return-void
 
-    .line 1024
+    .line 1035
     :cond_2f
     :try_start_b
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->getWidth()I
 
-    move-result v43
+    move-result v44
 
-    .line 1025
+    .line 1036
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
 
-    move-result v47
+    move-result v48
+    :try_end_b
+    .catchall {:try_start_b .. :try_end_b} :catchall_f
 
-    .line 1026
-    if-lez v43, :cond_5f
+    .line 1037
+    if-lez v44, :cond_61
 
-    if-gtz v47, :cond_30
+    if-gtz v48, :cond_30
 
-    move-object/from16 v40, v3
+    move-object v14, v3
 
     move-object v1, v7
 
-    goto/16 :goto_37
+    goto/16 :goto_3c
 
-    .line 1028
+    .line 1039
     :cond_30
     if-eqz v16, :cond_32
 
-    if-nez v25, :cond_32
+    if-nez v24, :cond_32
 
-    .line 1029
+    .line 1040
     const/4 v5, 0x0
 
+    :try_start_c
     invoke-static {v1, v5}, Lcom/motorola/camera/custom/CustomImagingBridge;->extractCameraId(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v16
-    :try_end_b
-    .catchall {:try_start_b .. :try_end_b} :catchall_d
+    :try_end_c
+    .catchall {:try_start_c .. :try_end_c} :catchall_3
 
-    .line 1030
+    .line 1041
     nop
 
-    .line 1031
+    .line 1042
     if-eqz v16, :cond_31
 
-    .line 1032
-    :try_start_c
+    .line 1043
+    :try_start_d
     invoke-static/range {v16 .. v16}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object v0
-    :try_end_c
-    .catchall {:try_start_c .. :try_end_c} :catchall_1
+    :try_end_d
+    .catchall {:try_start_d .. :try_end_d} :catchall_1
 
     move-object/from16 v17, v0
 
@@ -3074,22 +3129,22 @@
     :catchall_1
     move-exception v0
 
-    .line 1034
+    .line 1045
     :cond_31
     move-object/from16 v17, v5
 
     :goto_1b
-    :try_start_d
+    :try_start_e
     invoke-static/range {v16 .. v16}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFrontCameraId(Ljava/lang/String;)Z
 
     move-result v18
 
-    .line 1035
+    .line 1046
     move-object/from16 v16, v13
 
     sget-object v13, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
 
-    .line 1036
+    .line 1047
     move-object/from16 v19, v16
 
     invoke-static {v1}, Lcom/motorola/camera/custom/CustomImagingBridge;->extractCaptureResult(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)Landroid/hardware/camera2/TotalCaptureResult;
@@ -3097,10 +3152,10 @@
     move-result-object v16
 
     iget v0, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->bokeh:I
-    :try_end_d
-    .catchall {:try_start_d .. :try_end_d} :catchall_d
+    :try_end_e
+    .catchall {:try_start_e .. :try_end_e} :catchall_3
 
-    .line 1035
+    .line 1046
     move/from16 v31, v14
 
     move-object v14, v3
@@ -3109,28 +3164,35 @@
 
     move/from16 v19, v0
 
-    :try_start_e
+    :try_start_f
     invoke-static/range {v13 .. v19}, Lcom/motorola/camera/custom/PortraitBokeh;->renderSingleCam(Landroid/content/Context;Landroid/graphics/Bitmap;Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;Landroid/hardware/camera2/TotalCaptureResult;Landroid/hardware/camera2/CameraCharacteristics;ZI)Ljava/lang/String;
 
     move-result-object v0
-    :try_end_e
-    .catchall {:try_start_e .. :try_end_e} :catchall_2
+    :try_end_f
+    .catchall {:try_start_f .. :try_end_f} :catchall_2
 
-    move-object/from16 v40, v14
+    move-object/from16 v41, v14
 
     goto :goto_1c
 
-    .line 1201
+    .line 1213
     :catchall_2
     move-exception v0
 
-    move-object/from16 v40, v14
+    move-object/from16 v41, v14
 
-    goto/16 :goto_38
+    goto/16 :goto_3d
 
-    .line 1028
+    :catchall_3
+    move-exception v0
+
+    move-object/from16 v41, v3
+
+    goto/16 :goto_3a
+
+    .line 1039
     :cond_32
-    move-object/from16 v40, v3
+    move-object/from16 v41, v3
 
     move-object v3, v13
 
@@ -3138,7 +3200,7 @@
 
     const/4 v5, 0x0
 
-    .line 1038
+    .line 1049
     move-object/from16 v0, v17
 
     :goto_1c
@@ -3149,10 +3211,10 @@
     goto :goto_1d
 
     :cond_33
-    :try_start_f
+    :try_start_10
     iget v13, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->bokeh:I
 
-    .line 1039
+    .line 1050
     :goto_1d
     if-lez v13, :cond_34
 
@@ -3162,7 +3224,7 @@
 
     if-ge v13, v14, :cond_34
 
-    .line 1040
+    .line 1051
     sget-object v14, Lcom/motorola/camera/custom/CustomImagingBridge;->BOKEH_DISPLAY_NAMES:[Ljava/lang/String;
 
     aget-object v14, v14, v13
@@ -3189,18 +3251,18 @@
 
     goto :goto_1e
 
-    .line 1039
+    .line 1050
     :cond_34
     move-object/from16 v16, v3
 
-    .line 1040
+    .line 1051
     move-object/from16 v3, v20
 
-    .line 1041
+    .line 1052
     :goto_1e
     if-eqz v12, :cond_36
 
-    .line 1042
+    .line 1053
     if-eqz v0, :cond_35
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -3261,7 +3323,7 @@
 
     goto :goto_20
 
-    .line 1043
+    .line 1054
     :cond_36
     move-object/from16 v0, v20
 
@@ -3282,10 +3344,10 @@
 
     move-result-object v14
 
-    .line 1044
-    if-eqz v36, :cond_37
+    .line 1055
+    if-eqz v37, :cond_37
 
-    if-nez v38, :cond_37
+    if-nez v39, :cond_37
 
     if-nez v29, :cond_37
 
@@ -3293,80 +3355,80 @@
 
     if-nez v30, :cond_37
 
-    if-nez v35, :cond_37
+    if-nez v36, :cond_37
 
     if-nez v13, :cond_37
 
-    .line 1046
+    .line 1057
     invoke-static {v1, v8, v11, v14, v9}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
-    :try_end_f
-    .catchall {:try_start_f .. :try_end_f} :catchall_c
-
-    .line 1201
-    :try_start_10
-    invoke-virtual/range {v40 .. v40}, Landroid/graphics/Bitmap;->recycle()V
     :try_end_10
-    .catchall {:try_start_10 .. :try_end_10} :catchall_f
+    .catchall {:try_start_10 .. :try_end_10} :catchall_e
 
-    .line 1206
+    .line 1213
+    :try_start_11
+    invoke-virtual/range {v41 .. v41}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_11
+    .catchall {:try_start_11 .. :try_end_11} :catchall_11
+
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1047
+    .line 1058
     return-void
 
-    .line 1049
+    .line 1060
     :cond_37
+    if-nez v37, :cond_38
+
+    if-gtz v22, :cond_38
+
     if-nez v36, :cond_38
-
-    if-gtz v23, :cond_38
-
-    if-nez v35, :cond_38
 
     if-nez v13, :cond_38
 
-    .line 1050
-    :try_start_11
-    invoke-static {v1, v8, v11, v14, v9}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
-    :try_end_11
-    .catchall {:try_start_11 .. :try_end_11} :catchall_c
-
-    .line 1201
+    .line 1061
     :try_start_12
-    invoke-virtual/range {v40 .. v40}, Landroid/graphics/Bitmap;->recycle()V
+    invoke-static {v1, v8, v11, v14, v9}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
     :try_end_12
-    .catchall {:try_start_12 .. :try_end_12} :catchall_f
+    .catchall {:try_start_12 .. :try_end_12} :catchall_e
 
-    .line 1206
+    .line 1213
+    :try_start_13
+    invoke-virtual/range {v41 .. v41}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_13
+    .catchall {:try_start_13 .. :try_end_13} :catchall_11
+
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1051
+    .line 1062
     return-void
 
-    .line 1056
+    .line 1067
     :cond_38
     nop
 
-    .line 1057
+    .line 1068
     nop
 
-    .line 1058
+    .line 1069
     nop
 
-    .line 1059
-    if-eqz v36, :cond_3e
+    .line 1070
+    if-eqz v37, :cond_3e
 
     if-nez v12, :cond_3e
 
-    if-nez v48, :cond_3e
+    if-nez v49, :cond_3e
 
-    if-nez v25, :cond_3e
+    if-nez v24, :cond_3e
 
-    .line 1060
-    if-nez v38, :cond_3a
+    .line 1071
+    if-nez v39, :cond_3a
 
     if-eqz v29, :cond_39
 
@@ -3386,32 +3448,32 @@
 
     move/from16 v33, v6
 
-    move-object/from16 v60, v16
+    move-object/from16 v61, v16
 
-    move/from16 v13, v23
+    move/from16 v13, v22
 
-    move/from16 v58, v24
+    move/from16 v59, v23
 
-    move-object/from16 v59, v28
+    move-object/from16 v60, v27
 
     move/from16 v5, v32
 
-    move/from16 v4, v47
+    move/from16 v4, v48
 
-    const/16 v21, 0x0
+    const/16 v34, 0x0
 
     move v6, v3
 
-    move/from16 v3, v43
+    move/from16 v3, v44
 
-    :try_start_13
+    :try_start_14
     invoke-static/range {v1 .. v6}, Lcom/motorola/camera/custom/CustomImagingBridge;->tryProfile0ZslRawUpgrade(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;IIZZ)Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;
 
     move-result-object v0
 
     move-object v4, v2
 
-    .line 1062
+    .line 1073
     if-eqz v0, :cond_3d
 
     iget-object v2, v0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->argb:[I
@@ -3422,167 +3484,167 @@
 
     array-length v2, v2
 
-    mul-int v3, v43, v47
+    mul-int v3, v44, v48
 
     if-ne v2, v3, :cond_3d
 
-    .line 1063
+    .line 1074
     iget-object v2, v0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->argb:[I
-
-    const/16 v44, 0x0
 
     const/16 v45, 0x0
 
-    const/16 v42, 0x0
+    const/16 v46, 0x0
 
-    move/from16 v46, v43
+    const/16 v43, 0x0
 
-    move-object/from16 v41, v2
+    move/from16 v47, v44
 
-    invoke-virtual/range {v40 .. v47}, Landroid/graphics/Bitmap;->setPixels([IIIIIII)V
-    :try_end_13
-    .catchall {:try_start_13 .. :try_end_13} :catchall_4
+    move-object/from16 v42, v2
 
-    move-object/from16 v2, v40
+    invoke-virtual/range {v41 .. v48}, Landroid/graphics/Bitmap;->setPixels([IIIIIII)V
+    :try_end_14
+    .catchall {:try_start_14 .. :try_end_14} :catchall_5
 
-    move/from16 v3, v43
+    move-object/from16 v2, v41
 
-    move/from16 v5, v47
+    move/from16 v3, v44
 
-    .line 1064
-    :try_start_14
+    move/from16 v5, v48
+
+    .line 1075
+    :try_start_15
     iget v6, v0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->acceptedFrames:I
 
-    .line 1065
+    .line 1076
     move/from16 v16, v6
 
     iget-boolean v6, v0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->usedGpu:Z
 
-    .line 1066
+    .line 1077
     move/from16 v17, v6
 
     iget-object v6, v0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->linearPeak:[F
 
-    .line 1067
+    .line 1078
     iget-boolean v0, v0, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;->displayP3:Z
-    :try_end_14
-    .catchall {:try_start_14 .. :try_end_14} :catchall_5
+    :try_end_15
+    .catchall {:try_start_15 .. :try_end_15} :catchall_6
 
     if-eqz v0, :cond_3c
 
-    .line 1069
-    :try_start_15
+    .line 1080
+    :try_start_16
     sget-object v0, Landroid/graphics/ColorSpace$Named;->DISPLAY_P3:Landroid/graphics/ColorSpace$Named;
 
     invoke-static {v0}, Landroid/graphics/ColorSpace;->get(Landroid/graphics/ColorSpace$Named;)Landroid/graphics/ColorSpace;
 
     move-result-object v0
 
-    .line 1070
+    .line 1081
     if-eqz v0, :cond_3b
 
-    .line 1071
+    .line 1082
     invoke-virtual {v2, v0}, Landroid/graphics/Bitmap;->setColorSpace(Landroid/graphics/ColorSpace;)V
-    :try_end_15
-    .catchall {:try_start_15 .. :try_end_15} :catchall_3
+    :try_end_16
+    .catchall {:try_start_16 .. :try_end_16} :catchall_4
 
-    .line 1072
-    const/16 v26, 0x1
+    .line 1083
+    const/16 v25, 0x1
 
-    .line 1074
+    .line 1085
     :cond_3b
     move/from16 v0, v16
 
-    move/from16 v61, v17
+    move/from16 v62, v17
 
-    move/from16 v62, v26
-
-    goto :goto_24
-
-    :catchall_3
-    move-exception v0
-
-    .line 1081
-    :cond_3c
-    move/from16 v0, v16
-
-    move/from16 v61, v17
-
-    move/from16 v62, v26
+    move/from16 v63, v25
 
     goto :goto_24
 
-    .line 1062
-    :cond_3d
-    move-object/from16 v2, v40
-
-    move/from16 v3, v43
-
-    move/from16 v5, v47
-
-    goto :goto_23
-
-    .line 1201
     :catchall_4
     move-exception v0
 
-    move-object/from16 v2, v40
+    .line 1092
+    :cond_3c
+    move/from16 v0, v16
 
-    goto/16 :goto_38
+    move/from16 v62, v17
 
-    .line 1059
+    move/from16 v63, v25
+
+    goto :goto_24
+
+    .line 1073
+    :cond_3d
+    move-object/from16 v2, v41
+
+    move/from16 v3, v44
+
+    move/from16 v5, v48
+
+    goto :goto_23
+
+    .line 1213
+    :catchall_5
+    move-exception v0
+
+    move-object/from16 v2, v41
+
+    goto :goto_26
+
+    .line 1070
     :cond_3e
     move/from16 v33, v6
 
-    move-object/from16 v60, v16
+    move-object/from16 v61, v16
 
-    move/from16 v13, v23
+    move/from16 v13, v22
 
-    move/from16 v58, v24
+    move/from16 v59, v23
 
-    move-object/from16 v59, v28
+    move-object/from16 v60, v27
 
-    move-object/from16 v2, v40
+    move-object/from16 v2, v41
 
-    move/from16 v3, v43
+    move/from16 v3, v44
 
-    move/from16 v5, v47
+    move/from16 v5, v48
 
-    const/16 v21, 0x0
+    const/16 v34, 0x0
 
-    .line 1081
+    .line 1092
     :goto_23
-    move-object/from16 v6, v21
+    move/from16 v63, v25
 
-    move/from16 v62, v26
+    move-object/from16 v6, v34
 
     const/4 v0, 0x0
 
-    const/16 v61, 0x0
+    const/16 v62, 0x0
 
     :goto_24
-    if-nez v48, :cond_41
+    if-nez v49, :cond_41
 
     if-nez v12, :cond_41
 
     if-nez v6, :cond_41
 
-    if-eqz v36, :cond_3f
+    if-eqz v37, :cond_3f
 
     if-nez v29, :cond_40
 
-    if-nez v38, :cond_40
+    if-nez v39, :cond_40
 
     if-nez v32, :cond_40
 
     if-nez v30, :cond_40
 
-    if-nez v35, :cond_40
+    if-nez v36, :cond_40
 
     :cond_3f
     if-gtz v13, :cond_40
 
-    if-eqz v35, :cond_41
+    if-eqz v36, :cond_41
 
     :cond_40
     const/4 v12, 0x1
@@ -3592,56 +3654,59 @@
     :cond_41
     const/4 v12, 0x0
 
-    .line 1084
+    .line 1095
     :goto_25
     if-eqz v12, :cond_42
 
-    :try_start_16
+    :try_start_17
     invoke-static {v2}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->sampleQuarterPeakStats(Landroid/graphics/Bitmap;)[B
 
     move-result-object v12
 
-    goto :goto_26
+    goto :goto_27
 
-    .line 1201
-    :catchall_5
+    .line 1213
+    :catchall_6
     move-exception v0
 
-    move-object/from16 v40, v2
-
-    goto/16 :goto_38
-
-    .line 1084
-    :cond_42
-    move-object/from16 v12, v21
-
-    .line 1086
     :goto_26
+    move-object v14, v2
+
+    goto/16 :goto_3d
+
+    .line 1095
+    :cond_42
+    move-object/from16 v12, v34
+
+    .line 1097
+    :goto_27
     move-object/from16 v16, v12
 
     invoke-static {v2, v3}, Lcom/motorola/camera/custom/CustomImagingBridge;->bitmapSurface(Landroid/graphics/Bitmap;I)Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;
 
     move-result-object v12
+    :try_end_17
+    .catchall {:try_start_17 .. :try_end_17} :catchall_6
 
-    .line 1089
+    .line 1100
     move-object/from16 v17, v15
 
-    if-eqz v36, :cond_48
+    if-eqz v37, :cond_48
 
-    .line 1090
+    .line 1101
     nop
 
-    .line 1091
+    .line 1102
     nop
 
-    .line 1092
+    .line 1103
     nop
 
-    .line 1093
+    .line 1104
     nop
 
-    .line 1094
-    if-eqz v38, :cond_44
+    .line 1105
+    if-eqz v39, :cond_44
 
     const/16 v15, 0x10
 
@@ -3649,126 +3714,127 @@
 
     if-lt v5, v15, :cond_44
 
-    .line 1095
+    .line 1106
+    :try_start_18
     invoke-static {}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->autoLtmGridStep()I
 
     move-result v15
-    :try_end_16
-    .catchall {:try_start_16 .. :try_end_16} :catchall_5
+    :try_end_18
+    .catchall {:try_start_18 .. :try_end_18} :catchall_7
 
-    .line 1096
-    add-int v43, v3, v15
+    .line 1107
+    add-int v44, v3, v15
 
-    const/16 v34, 0x1
+    const/16 v35, 0x1
 
-    add-int/lit8 v43, v43, -0x1
+    add-int/lit8 v44, v44, -0x1
 
-    move-object/from16 v40, v2
+    move-object/from16 v41, v2
 
-    :try_start_17
-    div-int v2, v43, v15
+    :try_start_19
+    div-int v2, v44, v15
 
-    move/from16 v43, v3
+    move/from16 v44, v3
 
     const/4 v3, 0x2
 
     invoke-static {v3, v2}, Ljava/lang/Math;->max(II)I
 
-    move-result v56
+    move-result v57
 
-    .line 1097
-    add-int v47, v5, v15
+    .line 1108
+    add-int v48, v5, v15
 
-    add-int/lit8 v47, v47, -0x1
+    add-int/lit8 v48, v48, -0x1
 
-    div-int v2, v47, v15
+    div-int v2, v48, v15
 
     invoke-static {v3, v2}, Ljava/lang/Math;->max(II)I
 
-    move-result v57
+    move-result v58
 
-    .line 1098
-    mul-int v2, v56, v57
+    .line 1109
+    mul-int v2, v57, v58
 
     new-array v3, v2, [F
 
-    .line 1099
+    .line 1110
     new-array v2, v2, [F
 
-    .line 1100
-    move-object/from16 v55, v2
+    .line 1111
+    move-object/from16 v56, v2
 
-    mul-int v2, v43, v15
+    mul-int v2, v44, v15
 
     new-array v2, v2, [I
 
-    .line 1101
-    move-object/from16 v41, v2
+    .line 1112
+    move-object/from16 v42, v2
 
     const/4 v2, 0x0
 
-    :goto_27
+    :goto_28
     if-ge v2, v5, :cond_43
 
-    .line 1102
-    move/from16 v45, v2
+    .line 1113
+    move/from16 v46, v2
 
-    sub-int v2, v5, v45
+    sub-int v2, v5, v46
 
     invoke-static {v15, v2}, Ljava/lang/Math;->min(II)I
 
-    move-result v47
+    move-result v48
 
-    .line 1103
-    const/16 v42, 0x0
+    .line 1114
+    const/16 v43, 0x0
 
-    const/16 v44, 0x0
+    const/16 v45, 0x0
 
-    move/from16 v46, v43
+    move/from16 v47, v44
 
-    invoke-virtual/range {v40 .. v47}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
+    invoke-virtual/range {v41 .. v48}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
 
-    .line 1104
-    move-object/from16 v54, v3
+    .line 1115
+    move-object/from16 v55, v3
 
-    move/from16 v53, v5
+    move/from16 v54, v5
 
-    move-object/from16 v49, v41
+    move-object/from16 v50, v42
 
-    move/from16 v50, v43
+    move/from16 v51, v44
 
-    move/from16 v52, v45
+    move/from16 v53, v46
 
-    move/from16 v51, v47
+    move/from16 v52, v48
 
-    invoke-static/range {v49 .. v57}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->accumulateAutoLtmBand([IIIII[F[FII)V
+    invoke-static/range {v50 .. v58}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->accumulateAutoLtmBand([IIIII[F[FII)V
 
-    move/from16 v47, v53
+    move/from16 v48, v54
 
-    move/from16 v5, v56
+    move/from16 v5, v57
 
-    move/from16 v2, v57
+    move/from16 v2, v58
 
-    .line 1101
-    add-int v19, v45, v15
+    .line 1112
+    add-int v19, v46, v15
 
-    move/from16 v57, v2
+    move/from16 v58, v2
 
-    move/from16 v56, v5
+    move/from16 v57, v5
 
     move/from16 v2, v19
 
-    move/from16 v5, v47
+    move/from16 v5, v48
 
-    goto :goto_27
+    goto :goto_28
 
-    .line 1106
+    .line 1117
     :cond_43
-    move/from16 v47, v5
+    move/from16 v48, v5
 
-    move/from16 v5, v56
+    move/from16 v5, v57
 
-    move/from16 v2, v57
+    move/from16 v2, v58
 
     invoke-static {v3, v5, v2}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->finalizeAutoLtmBaseGrid([FII)[F
 
@@ -3776,72 +3842,76 @@
 
     move/from16 v27, v2
 
-    move-object/from16 v24, v3
-
     move/from16 v26, v5
 
-    move-object/from16 v21, v25
+    move-object/from16 v25, v56
 
-    move-object/from16 v25, v55
+    move-object v5, v3
 
-    goto :goto_28
+    goto :goto_29
 
-    .line 1094
+    .line 1213
+    :catchall_7
+    move-exception v0
+
+    move-object/from16 v41, v2
+
+    goto/16 :goto_3a
+
+    .line 1105
     :cond_44
-    move-object/from16 v40, v2
+    move-object/from16 v41, v2
 
-    move/from16 v43, v3
+    move/from16 v44, v3
 
-    move/from16 v47, v5
+    move/from16 v48, v5
 
-    const/16 v34, 0x1
+    const/16 v35, 0x1
 
-    .line 1108
-    move-object/from16 v24, v21
+    .line 1119
+    move-object/from16 v5, v34
+
+    move-object/from16 v25, v5
 
     const/16 v26, 0x0
 
     const/16 v27, 0x0
 
-    move-object/from16 v21, v25
-
-    move-object/from16 v25, v24
-
-    :goto_28
+    :goto_29
     nop
 
-    .line 1109
+    .line 1120
     nop
 
-    .line 1110
+    .line 1121
     nop
 
-    .line 1111
+    .line 1122
     nop
 
-    .line 1112
-    if-eqz v38, :cond_45
+    .line 1123
+    if-eqz v39, :cond_45
 
-    if-eqz v24, :cond_45
+    if-eqz v5, :cond_45
 
-    move/from16 v28, v34
+    move/from16 v28, v35
 
-    goto :goto_29
+    goto :goto_2a
 
     :cond_45
     const/16 v28, 0x0
 
-    .line 1113
-    :goto_29
+    .line 1124
+    :goto_2a
     nop
 
-    .line 1114
+    .line 1125
     nop
 
-    .line 1115
+    .line 1126
     nop
 
-    .line 1116
+    .line 1127
     if-nez v28, :cond_46
 
     if-nez v29, :cond_46
@@ -3850,30 +3920,30 @@
 
     if-nez v30, :cond_46
 
-    if-nez v35, :cond_46
+    if-nez v36, :cond_46
 
-    if-nez v21, :cond_46
+    if-nez v24, :cond_46
 
-    .line 1117
+    .line 1128
     invoke-static {v1, v8, v11, v14, v9}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
-    :try_end_17
-    .catchall {:try_start_17 .. :try_end_17} :catchall_c
+    :try_end_19
+    .catchall {:try_start_19 .. :try_end_19} :catchall_e
 
-    .line 1201
-    :try_start_18
-    invoke-virtual/range {v40 .. v40}, Landroid/graphics/Bitmap;->recycle()V
-    :try_end_18
-    .catchall {:try_start_18 .. :try_end_18} :catchall_f
+    .line 1213
+    :try_start_1a
+    invoke-virtual/range {v41 .. v41}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_1a
+    .catchall {:try_start_1a .. :try_end_1a} :catchall_11
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1118
+    .line 1129
     return-void
 
-    .line 1120
+    .line 1131
     :cond_46
     if-nez v28, :cond_47
 
@@ -3887,34 +3957,40 @@
 
     move v3, v13
 
-    move-object v5, v14
+    move-object v7, v14
 
-    move-object/from16 v7, v16
+    move-object/from16 v1, v16
 
-    move-object/from16 v2, v17
+    move-object/from16 v22, v17
 
-    move/from16 v15, v34
+    move/from16 v5, v32
 
-    move/from16 v13, v43
+    move/from16 v15, v35
 
-    move/from16 v14, v47
+    move/from16 v13, v44
 
-    const/4 v1, 0x2
+    move/from16 v14, v48
 
-    goto :goto_2a
+    const/4 v2, 0x2
 
-    .line 1121
+    goto :goto_2b
+
+    .line 1132
     :cond_47
-    :try_start_19
+    :try_start_1b
     new-instance v21, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda2;
 
-    move/from16 v22, v43
+    move-object/from16 v24, v5
 
-    move/from16 v23, v47
+    move/from16 v22, v44
+
+    move/from16 v23, v48
 
     invoke-direct/range {v21 .. v33}, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda2;-><init>(II[F[FIIZZZFZI)V
-    :try_end_19
-    .catchall {:try_start_19 .. :try_end_19} :catchall_6
+    :try_end_1b
+    .catchall {:try_start_1b .. :try_end_1b} :catchall_8
+
+    move/from16 v5, v32
 
     const/16 v15, 0x200
 
@@ -3922,48 +3998,46 @@
 
     const/16 v16, 0x18
 
-    move-object v1, v7
-
-    move-object v7, v2
-
-    move-object/from16 v2, v17
-
-    move-object/from16 v17, v21
-
-    move-object/from16 v21, v1
+    move-object v1, v2
 
     move v3, v13
 
-    move-object v5, v14
+    move-object/from16 v22, v17
 
-    move/from16 v13, v43
+    move-object/from16 v17, v21
 
-    move/from16 v14, v47
+    move/from16 v13, v44
 
-    const/4 v1, 0x2
+    const/4 v2, 0x2
 
-    :try_start_1a
+    move-object/from16 v21, v7
+
+    move-object v7, v14
+
+    move/from16 v14, v48
+
+    :try_start_1c
     invoke-static/range {v12 .. v17}, Lcom/motorola/camera/custom/CustomImagingBridge;->gradeSurfaceInBatches(Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;IIIILcom/motorola/camera/custom/CustomImagingBridge$StripPixelProcessor;)Z
 
     move-result v15
 
-    .line 1125
-    :goto_2a
-    move/from16 v43, v13
+    .line 1136
+    :goto_2b
+    move/from16 v44, v13
 
-    move/from16 v47, v14
+    move/from16 v48, v14
 
-    goto :goto_2c
+    goto :goto_2d
 
-    .line 1201
-    :catchall_6
+    .line 1213
+    :catchall_8
     move-exception v0
 
     move-object/from16 v21, v7
 
-    goto :goto_2b
+    goto :goto_2c
 
-    .line 1125
+    .line 1136
     :cond_48
     move v1, v13
 
@@ -3971,27 +4045,27 @@
 
     move v3, v1
 
-    move-object v1, v14
-
-    move v14, v5
-
-    move-object v5, v1
-
-    move-object/from16 v40, v2
+    move-object/from16 v41, v2
 
     move-object/from16 v21, v7
 
-    move-object/from16 v7, v16
+    move-object v7, v14
 
-    move-object/from16 v2, v17
+    move-object/from16 v1, v16
 
-    const/4 v1, 0x2
+    move-object/from16 v22, v17
 
-    const/16 v34, 0x1
+    const/4 v2, 0x2
+
+    const/16 v35, 0x1
+
+    move v14, v5
+
+    move/from16 v5, v32
 
     if-lez v3, :cond_49
 
-    .line 1126
+    .line 1137
     new-instance v15, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda3;
 
     invoke-direct {v15, v3, v13, v14}, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda3;-><init>(III)V
@@ -4005,63 +4079,63 @@
     invoke-static/range {v12 .. v17}, Lcom/motorola/camera/custom/CustomImagingBridge;->gradeSurfaceInBatches(Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;IIIILcom/motorola/camera/custom/CustomImagingBridge$StripPixelProcessor;)Z
 
     move-result v15
-    :try_end_1a
-    .catchall {:try_start_1a .. :try_end_1a} :catchall_7
+    :try_end_1c
+    .catchall {:try_start_1c .. :try_end_1c} :catchall_9
 
-    move/from16 v43, v13
+    move/from16 v44, v13
 
-    move/from16 v47, v14
+    move/from16 v48, v14
 
-    goto :goto_2c
+    goto :goto_2d
 
-    .line 1201
-    :catchall_7
+    .line 1213
+    :catchall_9
     move-exception v0
 
-    :goto_2b
+    :goto_2c
     move-object/from16 v1, v21
 
-    goto/16 :goto_39
+    goto/16 :goto_3b
 
-    .line 1130
+    .line 1141
     :cond_49
-    move/from16 v43, v13
+    move/from16 v44, v13
 
-    move/from16 v47, v14
+    move/from16 v48, v14
 
-    move/from16 v15, v34
+    move/from16 v15, v35
 
-    .line 1132
-    :goto_2c
+    .line 1143
+    :goto_2d
     if-nez v15, :cond_4a
 
-    .line 1201
-    :try_start_1b
-    invoke-virtual/range {v40 .. v40}, Landroid/graphics/Bitmap;->recycle()V
-    :try_end_1b
-    .catchall {:try_start_1b .. :try_end_1b} :catchall_8
+    .line 1213
+    :try_start_1d
+    invoke-virtual/range {v41 .. v41}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_1d
+    .catchall {:try_start_1d .. :try_end_1d} :catchall_a
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1132
+    .line 1143
     return-void
 
-    .line 1203
-    :catchall_8
+    .line 1215
+    :catchall_a
     move-exception v0
 
     move-object/from16 v1, v21
 
-    goto/16 :goto_3a
+    goto/16 :goto_3f
 
-    .line 1133
+    .line 1144
     :cond_4a
-    if-eqz v35, :cond_4b
+    if-eqz v36, :cond_4b
 
-    :try_start_1c
+    :try_start_1e
     iget v13, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
 
     iget v14, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->intensity:I
@@ -4070,150 +4144,88 @@
 
     move/from16 v17, v14
 
-    move-object/from16 v15, v35
+    move-object/from16 v15, v36
 
-    move/from16 v19, v37
+    move/from16 v19, v38
 
-    move/from16 v18, v39
+    move/from16 v18, v40
 
-    move/from16 v13, v43
+    move/from16 v13, v44
 
-    move/from16 v14, v47
+    move/from16 v14, v48
 
     invoke-static/range {v12 .. v19}, Lcom/motorola/camera/custom/CustomImagingBridge;->applyLook(Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;IILcom/motorola/camera/custom/LookFilterEngine;IIFF)Z
 
     move-result v12
-    :try_end_1c
-    .catchall {:try_start_1c .. :try_end_1c} :catchall_7
+    :try_end_1e
+    .catchall {:try_start_1e .. :try_end_1e} :catchall_9
 
     if-nez v12, :cond_4c
 
-    .line 1201
-    :try_start_1d
-    invoke-virtual/range {v40 .. v40}, Landroid/graphics/Bitmap;->recycle()V
-    :try_end_1d
-    .catchall {:try_start_1d .. :try_end_1d} :catchall_8
+    .line 1213
+    :try_start_1f
+    invoke-virtual/range {v41 .. v41}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_1f
+    .catchall {:try_start_1f .. :try_end_1f} :catchall_a
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1135
+    .line 1146
     return-void
 
-    .line 1133
+    .line 1144
     :cond_4b
-    move-object/from16 v15, v35
+    move-object/from16 v15, v36
 
-    .line 1138
+    .line 1149
     :cond_4c
     nop
 
-    .line 1139
+    .line 1150
     if-eqz v6, :cond_4e
 
-    if-nez v48, :cond_4e
-
-    .line 1140
-    mul-int v7, v43, v47
-
-    :try_start_1e
-    new-array v7, v7, [I
-
-    .line 1141
-    const/16 v44, 0x0
-
-    const/16 v45, 0x0
-
-    const/16 v42, 0x0
-
-    move/from16 v46, v43
-
-    move-object/from16 v41, v7
-
-    invoke-virtual/range {v40 .. v47}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
-    :try_end_1e
-    .catchall {:try_start_1e .. :try_end_1e} :catchall_9
-
-    move-object/from16 v14, v40
-
-    move/from16 v13, v43
-
-    move/from16 v12, v47
-
-    .line 1142
-    const v1, 0x404ccccd    # 3.2f
-
-    :try_start_1f
-    invoke-static {v6, v7, v13, v12, v1}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->computeFromLinearAndSdr([F[IIIF)Lcom/motorola/camera/custom/UltraHdrSynthesizer$PlaneResult;
-
-    move-result-object v1
-
-    .line 1144
-    nop
-
-    .line 1145
-    invoke-static {v1}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->toAndroidGainmap(Lcom/motorola/camera/custom/UltraHdrSynthesizer$PlaneResult;)Landroid/graphics/Gainmap;
-
-    move-result-object v1
-
-    .line 1146
-    if-eqz v1, :cond_4d
-
-    .line 1147
-    nop
-
-    .line 1148
-    invoke-virtual {v14, v1}, Landroid/graphics/Bitmap;->setGainmap(Landroid/graphics/Gainmap;)V
-
-    .line 1149
-    move-object/from16 v48, v1
-
-    goto :goto_2d
-
-    .line 1146
-    :cond_4d
-    const/16 v34, 0x0
+    if-nez v49, :cond_4e
 
     .line 1151
-    :goto_2d
-    move-object/from16 v1, v48
+    mul-int v1, v44, v48
 
-    goto :goto_2e
-
-    .line 1201
-    :catchall_9
-    move-exception v0
-
-    move-object/from16 v14, v40
-
-    goto :goto_2b
-
-    .line 1139
-    :cond_4e
-    move-object/from16 v14, v40
-
-    move/from16 v13, v43
-
-    move/from16 v12, v47
-
-    .line 1151
-    if-eqz v7, :cond_4f
-
-    if-nez v48, :cond_4f
+    :try_start_20
+    new-array v1, v1, [I
 
     .line 1152
-    invoke-static {v14}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->sampleQuarterPeakStats(Landroid/graphics/Bitmap;)[B
+    const/16 v45, 0x0
 
-    move-result-object v1
+    const/16 v46, 0x0
+
+    const/16 v43, 0x0
+
+    move/from16 v47, v44
+
+    move-object/from16 v42, v1
+
+    invoke-virtual/range {v41 .. v48}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
+    :try_end_20
+    .catchall {:try_start_20 .. :try_end_20} :catchall_b
+
+    move-object/from16 v14, v41
+
+    move/from16 v13, v44
+
+    move/from16 v12, v48
 
     .line 1153
-    const v6, 0x40366666    # 2.85f
+    const v2, 0x404ccccd    # 3.2f
 
-    invoke-static {v7, v1, v13, v12, v6}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->computeFromQuarterPeakStats([B[BIIF)Lcom/motorola/camera/custom/UltraHdrSynthesizer$PlaneResult;
+    :try_start_21
+    invoke-static {v6, v1, v13, v12, v2}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->computeFromLinearAndSdr([F[IIIF)Lcom/motorola/camera/custom/UltraHdrSynthesizer$PlaneResult;
 
     move-result-object v1
+
+    .line 1155
+    nop
 
     .line 1156
     invoke-static {v1}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->toAndroidGainmap(Lcom/motorola/camera/custom/UltraHdrSynthesizer$PlaneResult;)Landroid/graphics/Gainmap;
@@ -4221,7 +4233,7 @@
     move-result-object v1
 
     .line 1157
-    if-eqz v1, :cond_4f
+    if-eqz v1, :cond_4d
 
     .line 1158
     nop
@@ -4230,238 +4242,251 @@
     invoke-virtual {v14, v1}, Landroid/graphics/Bitmap;->setGainmap(Landroid/graphics/Gainmap;)V
 
     .line 1160
+    move-object/from16 v49, v1
+
     goto :goto_2e
 
-    .line 1164
-    :cond_4f
-    move-object/from16 v1, v48
+    .line 1157
+    :cond_4d
+    const/16 v35, 0x0
 
-    const/16 v34, 0x0
-
+    .line 1162
     :goto_2e
-    new-instance v6, Ljava/io/ByteArrayOutputStream;
+    move/from16 v16, v3
 
-    array-length v7, v8
+    move-object/from16 v1, v49
 
-    invoke-direct {v6, v7}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
+    goto :goto_30
 
-    .line 1165
-    if-eqz v15, :cond_50
+    .line 1213
+    :catchall_b
+    move-exception v0
 
+    move-object/from16 v14, v41
+
+    goto/16 :goto_39
+
+    .line 1150
+    :cond_4e
+    move-object/from16 v14, v41
+
+    move/from16 v13, v44
+
+    move/from16 v12, v48
+
+    .line 1162
     if-eqz v1, :cond_50
 
+    if-nez v49, :cond_50
+
+    .line 1163
+    invoke-static {v14}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->sampleQuarterPeakStats(Landroid/graphics/Bitmap;)[B
+
+    move-result-object v2
+
+    .line 1164
+    iget v6, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->lux:F
+
+    .line 1165
+    if-eqz v9, :cond_4f
+
+    move/from16 v16, v3
+
+    iget-object v3, v9, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->ev100:Ljava/lang/Float;
+
+    goto :goto_2f
+
+    :cond_4f
+    move/from16 v16, v3
+
+    move-object/from16 v3, v34
+
+    .line 1164
+    :goto_2f
+    invoke-static {v6, v5, v3}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->resolveSynthUhdrHeadroom(FZLjava/lang/Float;)F
+
+    move-result v3
+
     .line 1166
-    iget v7, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
+    invoke-static {v1, v2, v13, v12, v3}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->computeFromQuarterPeakStats([B[BIIF)Lcom/motorola/camera/custom/UltraHdrSynthesizer$PlaneResult;
 
-    iget v8, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->intensity:I
+    move-result-object v1
 
-    invoke-static {v1, v7, v8}, Lcom/motorola/camera/custom/CustomImagingBridge;->adaptGainmap(Landroid/graphics/Gainmap;II)V
+    .line 1168
+    invoke-static {v1}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->toAndroidGainmap(Lcom/motorola/camera/custom/UltraHdrSynthesizer$PlaneResult;)Landroid/graphics/Gainmap;
 
-    .line 1167
-    invoke-virtual {v14, v1}, Landroid/graphics/Bitmap;->setGainmap(Landroid/graphics/Gainmap;)V
+    move-result-object v1
 
     .line 1169
+    if-eqz v1, :cond_51
+
+    .line 1170
+    nop
+
+    .line 1171
+    invoke-virtual {v14, v1}, Landroid/graphics/Bitmap;->setGainmap(Landroid/graphics/Gainmap;)V
+
+    .line 1172
+    goto :goto_30
+
+    .line 1162
     :cond_50
-    sget-object v7, Landroid/graphics/Bitmap$CompressFormat;->JPEG:Landroid/graphics/Bitmap$CompressFormat;
+    move/from16 v16, v3
 
-    const/16 v8, 0x62
+    .line 1176
+    :cond_51
+    move-object/from16 v1, v49
 
-    invoke-virtual {v14, v7, v8, v6}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+    const/16 v35, 0x0
 
-    move-result v7
-    :try_end_1f
-    .catchall {:try_start_1f .. :try_end_1f} :catchall_b
+    :goto_30
+    new-instance v2, Ljava/io/ByteArrayOutputStream;
 
-    if-nez v7, :cond_51
+    array-length v3, v8
 
-    .line 1201
-    :try_start_20
+    invoke-direct {v2, v3}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
+
+    .line 1177
+    if-eqz v15, :cond_52
+
+    if-eqz v1, :cond_52
+
+    .line 1178
+    iget v3, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
+
+    iget v6, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->intensity:I
+
+    invoke-static {v1, v3, v6}, Lcom/motorola/camera/custom/CustomImagingBridge;->adaptGainmap(Landroid/graphics/Gainmap;II)V
+
+    .line 1179
+    invoke-virtual {v14, v1}, Landroid/graphics/Bitmap;->setGainmap(Landroid/graphics/Gainmap;)V
+
+    .line 1181
+    :cond_52
+    sget-object v3, Landroid/graphics/Bitmap$CompressFormat;->JPEG:Landroid/graphics/Bitmap$CompressFormat;
+
+    const/16 v6, 0x62
+
+    invoke-virtual {v14, v3, v6, v2}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+
+    move-result v3
+    :try_end_21
+    .catchall {:try_start_21 .. :try_end_21} :catchall_d
+
+    if-nez v3, :cond_53
+
+    .line 1213
+    :try_start_22
     invoke-virtual {v14}, Landroid/graphics/Bitmap;->recycle()V
-    :try_end_20
-    .catchall {:try_start_20 .. :try_end_20} :catchall_8
+    :try_end_22
+    .catchall {:try_start_22 .. :try_end_22} :catchall_a
 
-    .line 1206
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1170
+    .line 1182
     return-void
 
-    .line 1172
-    :cond_51
-    :try_start_21
-    invoke-virtual {v6}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+    .line 1184
+    :cond_53
+    :try_start_23
+    invoke-virtual {v2}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
-    move-result-object v6
+    move-result-object v2
 
-    .line 1173
+    .line 1185
     nop
 
-    .line 1174
-    if-eqz v36, :cond_52
+    .line 1186
+    if-eqz v37, :cond_54
 
-    if-eqz v38, :cond_52
+    if-eqz v39, :cond_54
 
-    const-string v7, " ltm=1"
-
-    goto :goto_2f
-
-    :cond_52
-    move-object/from16 v7, v20
-
-    .line 1175
-    :goto_2f
-    if-eqz v36, :cond_53
-
-    if-eqz v32, :cond_53
-
-    if-nez v38, :cond_53
-
-    const-string v8, " backlit=1"
-
-    goto :goto_30
-
-    :cond_53
-    move-object/from16 v8, v20
-
-    .line 1176
-    :goto_30
-    if-eqz v36, :cond_54
-
-    if-eqz v29, :cond_54
-
-    if-nez v38, :cond_54
-
-    const-string v12, " hl=1"
+    const-string v3, " ltm=1"
 
     goto :goto_31
 
     :cond_54
-    move-object/from16 v12, v20
+    move-object/from16 v3, v20
 
-    .line 1177
+    .line 1187
     :goto_31
-    if-eqz v36, :cond_55
+    if-eqz v37, :cond_55
 
-    if-eqz v30, :cond_55
+    if-eqz v5, :cond_55
 
-    const-string v13, " zsharp=1"
+    if-nez v39, :cond_55
+
+    const-string v5, " backlit=1"
 
     goto :goto_32
 
     :cond_55
-    move-object/from16 v13, v20
+    move-object/from16 v5, v20
 
-    .line 1178
+    .line 1188
     :goto_32
-    move-object/from16 v16, v1
+    if-eqz v37, :cond_56
 
-    const/4 v1, 0x2
+    if-eqz v29, :cond_56
 
-    if-lt v0, v1, :cond_57
+    if-nez v39, :cond_56
 
-    if-eqz v61, :cond_56
-
-    const-string v1, " gpuRaw=1"
-    :try_end_21
-    .catchall {:try_start_21 .. :try_end_21} :catchall_b
+    const-string v6, " hl=1"
 
     goto :goto_33
 
     :cond_56
-    move-object/from16 v1, v20
+    move-object/from16 v6, v20
 
+    .line 1189
     :goto_33
-    move-object/from16 v40, v14
+    if-eqz v37, :cond_57
 
-    :try_start_22
-    new-instance v14, Ljava/lang/StringBuilder;
+    if-eqz v30, :cond_57
 
-    invoke-direct {v14}, Ljava/lang/StringBuilder;-><init>()V
-
-    move/from16 v23, v3
-
-    const-string v3, " zslRaw="
-
-    invoke-virtual {v14, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
+    const-string v8, " zsharp=1"
 
     goto :goto_34
 
     :cond_57
-    move/from16 v23, v3
+    move-object/from16 v8, v20
 
-    move-object/from16 v40, v14
-
-    move-object/from16 v0, v20
-
-    .line 1179
+    .line 1190
     :goto_34
-    if-eqz v34, :cond_58
+    const/4 v12, 0x2
 
-    const-string v1, " uhdr=synth"
+    if-lt v0, v12, :cond_59
+
+    if-eqz v62, :cond_58
+
+    const-string v12, " gpuRaw=1"
 
     goto :goto_35
 
     :cond_58
-    move-object/from16 v1, v20
+    move-object/from16 v12, v20
 
-    .line 1180
     :goto_35
-    if-eqz v62, :cond_59
+    new-instance v13, Ljava/lang/StringBuilder;
 
-    const-string v20, " p3=1"
+    invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
 
-    :cond_59
-    move-object/from16 v3, v20
+    move-object/from16 v17, v1
 
-    new-instance v14, Ljava/lang/StringBuilder;
+    const-string v1, " zslRaw="
 
-    invoke-direct {v14}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v13, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v14, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v1
 
-    move-result-object v5
-
-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -4469,34 +4494,101 @@
 
     move-result-object v0
 
-    .line 1181
-    if-eqz v11, :cond_5c
+    goto :goto_36
 
-    .line 1182
-    if-eqz v0, :cond_5a
+    :cond_59
+    move-object/from16 v17, v1
+
+    move-object/from16 v0, v20
+
+    .line 1191
+    :goto_36
+    if-eqz v35, :cond_5a
+
+    const-string v1, " uhdr=synth"
+
+    goto :goto_37
+
+    :cond_5a
+    move-object/from16 v1, v20
+
+    .line 1192
+    :goto_37
+    if-eqz v63, :cond_5b
+
+    const-string v20, " p3=1"
+
+    :cond_5b
+    move-object/from16 v12, v20
+
+    new-instance v13, Ljava/lang/StringBuilder;
+
+    invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v13, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 1193
+    if-eqz v11, :cond_5e
+
+    .line 1194
+    if-eqz v0, :cond_5c
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
-    if-nez v1, :cond_5a
+    if-nez v1, :cond_5c
 
-    .line 1183
+    .line 1195
     invoke-virtual {v11, v10, v0}, Lcom/motorola/camera/photometadata/PhotoMetadata;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1184
+    .line 1196
     const-string v1, "UserComment"
 
     invoke-virtual {v11, v1, v0}, Lcom/motorola/camera/photometadata/PhotoMetadata;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1186
-    :cond_5a
+    .line 1198
+    :cond_5c
     invoke-static {v11, v9}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampCompassExif(Lcom/motorola/camera/photometadata/PhotoMetadata;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
 
-    .line 1187
+    .line 1199
     new-instance v1, Ljava/io/ByteArrayOutputStream;
 
-    array-length v3, v6
+    array-length v3, v2
 
     const/high16 v5, 0x10000
 
@@ -4504,42 +4596,42 @@
 
     invoke-direct {v1, v3}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
 
-    .line 1188
+    .line 1200
     new-instance v3, Ljava/io/ByteArrayInputStream;
 
-    invoke-direct {v3, v6}, Ljava/io/ByteArrayInputStream;-><init>([B)V
+    invoke-direct {v3, v2}, Ljava/io/ByteArrayInputStream;-><init>([B)V
 
     const/4 v5, 0x0
 
     invoke-virtual {v11, v3, v1, v5}, Lcom/motorola/camera/photometadata/PhotoMetadata;->saveJpegAttributes(Ljava/io/InputStream;Ljava/io/OutputStream;Z)V
 
-    .line 1189
+    .line 1201
     invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v1
 
-    .line 1190
-    if-nez v16, :cond_5b
+    .line 1202
+    if-nez v17, :cond_5d
 
-    goto :goto_36
+    goto :goto_38
 
-    :cond_5b
-    invoke-static {v6, v1}, Lcom/motorola/camera/custom/CustomImagingBridge;->preserveGainmapExifSafe([B[B)[B
+    :cond_5d
+    invoke-static {v2, v1}, Lcom/motorola/camera/custom/CustomImagingBridge;->preserveGainmapExifSafe([B[B)[B
 
     move-result-object v1
 
-    :goto_36
-    move-object v6, v1
+    :goto_38
+    move-object v2, v1
 
-    .line 1192
-    :cond_5c
-    move-object/from16 v3, v59
+    .line 1204
+    :cond_5e
+    move-object/from16 v3, v60
 
-    if-eqz v3, :cond_5e
+    if-eqz v3, :cond_60
 
-    if-eqz v15, :cond_5e
+    if-eqz v15, :cond_60
 
-    .line 1193
+    .line 1205
     iget v1, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
 
     iget v4, v4, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->intensity:I
@@ -4547,55 +4639,57 @@
     invoke-static {v3, v15, v1, v4}, Lcom/motorola/camera/custom/CustomImagingBridge;->gradeDepthOriginal(Ljava/nio/ByteBuffer;Lcom/motorola/camera/custom/LookFilterEngine;II)[B
 
     move-result-object v1
-    :try_end_22
-    .catchall {:try_start_22 .. :try_end_22} :catchall_7
-
-    .line 1194
-    if-nez v1, :cond_5d
-
-    .line 1201
-    :try_start_23
-    invoke-virtual/range {v40 .. v40}, Landroid/graphics/Bitmap;->recycle()V
     :try_end_23
-    .catchall {:try_start_23 .. :try_end_23} :catchall_8
+    .catchall {:try_start_23 .. :try_end_23} :catchall_d
 
     .line 1206
+    if-nez v1, :cond_5f
+
+    .line 1213
+    :try_start_24
+    invoke-virtual {v14}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_24
+    .catchall {:try_start_24 .. :try_end_24} :catchall_a
+
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1194
+    .line 1206
     return-void
 
-    .line 1195
-    :cond_5d
-    :try_start_24
-    iget-object v2, v2, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mAuxImages:Ljava/util/HashMap;
+    .line 1207
+    :cond_5f
+    move-object/from16 v15, v22
 
-    sget-object v3, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord$AuxiliaryImage;->DEPTH_RENDER_ORIGINAL:Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord$AuxiliaryImage;
+    :try_start_25
+    iget-object v3, v15, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mAuxImages:Ljava/util/HashMap;
 
-    .line 1196
+    sget-object v4, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord$AuxiliaryImage;->DEPTH_RENDER_ORIGINAL:Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord$AuxiliaryImage;
+
+    .line 1208
     invoke-static {v1}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
 
     move-result-object v1
 
-    .line 1195
-    invoke-virtual {v2, v3, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .line 1207
+    invoke-virtual {v3, v4, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1198
-    :cond_5e
+    .line 1210
+    :cond_60
     move-object/from16 v1, p0
 
     iget-object v1, v1, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
-    invoke-static {v6}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
+    invoke-static {v2}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-virtual {v1, v2}, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->setByteBuffer(Ljava/nio/ByteBuffer;)V
+    invoke-virtual {v1, v3}, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->setByteBuffer(Ljava/nio/ByteBuffer;)V
 
-    .line 1199
-    array-length v1, v6
+    .line 1211
+    array-length v1, v2
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -4607,7 +4701,7 @@
 
     move-result-object v2
 
-    move/from16 v3, v58
+    move/from16 v3, v59
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -4619,7 +4713,7 @@
 
     move-result-object v2
 
-    move/from16 v3, v23
+    move/from16 v3, v16
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -4635,7 +4729,7 @@
 
     move-result-object v1
 
-    move-object/from16 v3, v60
+    move-object/from16 v3, v61
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4648,132 +4742,139 @@
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
-    :try_end_24
-    .catchall {:try_start_24 .. :try_end_24} :catchall_7
+    :try_end_25
+    .catchall {:try_start_25 .. :try_end_25} :catchall_d
 
     move-object/from16 v1, v21
 
-    :try_start_25
-    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_25
-    .catchall {:try_start_25 .. :try_end_25} :catchall_a
-
-    .line 1201
     :try_start_26
-    invoke-virtual/range {v40 .. v40}, Landroid/graphics/Bitmap;->recycle()V
+    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_26
+    .catchall {:try_start_26 .. :try_end_26} :catchall_c
 
-    .line 1202
-    goto :goto_3b
+    .line 1213
+    :try_start_27
+    invoke-virtual {v14}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1201
-    :catchall_a
-    move-exception v0
+    .line 1214
+    goto :goto_40
 
-    goto :goto_39
-
-    :catchall_b
-    move-exception v0
-
-    move-object/from16 v40, v14
-
-    goto/16 :goto_2b
-
+    .line 1213
     :catchall_c
     move-exception v0
 
-    goto :goto_38
+    goto :goto_3e
 
-    .line 1026
-    :cond_5f
-    move-object/from16 v40, v3
-
-    move-object v1, v7
-
-    .line 1201
-    :goto_37
-    invoke-virtual/range {v40 .. v40}, Landroid/graphics/Bitmap;->recycle()V
-    :try_end_26
-    .catchall {:try_start_26 .. :try_end_26} :catchall_e
-
-    .line 1206
-    sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
-
-    invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
-
-    .line 1026
-    return-void
-
-    .line 1201
     :catchall_d
     move-exception v0
 
-    move-object/from16 v40, v3
-
-    :goto_38
-    move-object v1, v7
-
     :goto_39
-    :try_start_27
-    invoke-virtual/range {v40 .. v40}, Landroid/graphics/Bitmap;->recycle()V
+    move-object/from16 v1, v21
 
-    .line 1202
-    throw v0
-    :try_end_27
-    .catchall {:try_start_27 .. :try_end_27} :catchall_e
+    goto :goto_3e
 
-    .line 1203
     :catchall_e
     move-exception v0
 
-    goto :goto_3a
+    :goto_3a
+    move-object v1, v7
 
-    :catchall_f
-    move-exception v0
+    :goto_3b
+    move-object/from16 v14, v41
+
+    goto :goto_3e
+
+    .line 1037
+    :cond_61
+    move-object v14, v3
 
     move-object v1, v7
 
-    .line 1204
-    :goto_3a
-    :try_start_28
-    const-string v2, "applyCustomLutIfEnabled failed, keeping original JPEG"
+    .line 1213
+    :goto_3c
+    invoke-virtual {v14}, Landroid/graphics/Bitmap;->recycle()V
+    :try_end_27
+    .catchall {:try_start_27 .. :try_end_27} :catchall_10
 
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-    :try_end_28
-    .catchall {:try_start_28 .. :try_end_28} :catchall_10
-
-    .line 1206
-    :goto_3b
+    .line 1218
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1207
-    nop
-
-    .line 1208
+    .line 1037
     return-void
 
-    .line 1206
+    .line 1213
+    :catchall_f
+    move-exception v0
+
+    move-object v14, v3
+
+    :goto_3d
+    move-object v1, v7
+
+    :goto_3e
+    :try_start_28
+    invoke-virtual {v14}, Landroid/graphics/Bitmap;->recycle()V
+
+    .line 1214
+    throw v0
+    :try_end_28
+    .catchall {:try_start_28 .. :try_end_28} :catchall_10
+
+    .line 1215
     :catchall_10
+    move-exception v0
+
+    goto :goto_3f
+
+    :catchall_11
+    move-exception v0
+
+    move-object v1, v7
+
+    .line 1216
+    :goto_3f
+    :try_start_29
+    const-string v2, "applyCustomLutIfEnabled failed, keeping original JPEG"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :try_end_29
+    .catchall {:try_start_29 .. :try_end_29} :catchall_12
+
+    .line 1218
+    :goto_40
+    sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/Semaphore;->release()V
+
+    .line 1219
+    nop
+
+    .line 1220
+    return-void
+
+    .line 1218
+    :catchall_12
     move-exception v0
 
     sget-object v1, Lcom/motorola/camera/custom/CustomImagingBridge;->JPEG_GRADING:Ljava/util/concurrent/Semaphore;
 
     invoke-virtual {v1}, Ljava/util/concurrent/Semaphore;->release()V
 
-    .line 1207
+    .line 1219
     throw v0
 
-    .line 910
-    :cond_60
-    :goto_3c
+    .line 921
+    :cond_62
+    :goto_41
     return-void
 .end method
 
 .method private static applyLook(Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;IILcom/motorola/camera/custom/LookFilterEngine;IIFF)Z
     .locals 6
 
-    .line 1304
+    .line 1316
     new-instance v5, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda5;
 
     invoke-direct {v5, p3, p5}, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda5;-><init>(Lcom/motorola/camera/custom/LookFilterEngine;I)V
@@ -4800,12 +4901,12 @@
 
     if-nez p0, :cond_0
 
-    .line 1306
+    .line 1318
     const/4 p0, 0x0
 
     return p0
 
-    .line 1308
+    .line 1320
     :cond_0
     invoke-static {p4}, Lcom/motorola/camera/custom/LookOptics;->needsPass(I)Z
 
@@ -4813,18 +4914,18 @@
 
     if-nez p0, :cond_1
 
-    .line 1309
+    .line 1321
     const/4 p0, 0x1
 
     return p0
 
-    .line 1311
+    .line 1323
     :cond_1
     invoke-static/range {p1 .. p7}, Lcom/motorola/camera/custom/LookOptics;->prepare(Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;IIIIFF)Lcom/motorola/camera/custom/LookOptics;
 
     move-result-object p0
 
-    .line 1312
+    .line 1324
     new-instance p6, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda6;
 
     invoke-direct {p6, p0}, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda6;-><init>(Lcom/motorola/camera/custom/LookOptics;)V
@@ -4843,7 +4944,7 @@
 .method public static applySessionParameterOverrides(Ljava/lang/String;Landroid/hardware/camera2/CaptureRequest$Builder;)V
     .locals 5
 
-    .line 601
+    .line 603
     const-string v0, "CustomImagingBridge"
 
     :try_start_0
@@ -4851,10 +4952,16 @@
 
     move-result v1
 
-    .line 602
+    .line 604
+    sput-object p0, Lcom/motorola/camera/custom/CustomImagingBridge;->lastTelemetryCameraId:Ljava/lang/String;
+
+    .line 605
+    sput-boolean v1, Lcom/motorola/camera/custom/CustomImagingBridge;->lastTelemetryFront:Z
+
+    .line 606
     sget-object v2, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
 
-    .line 603
+    .line 607
     if-eqz v1, :cond_0
 
     const/4 v3, 0x0
@@ -4866,28 +4973,28 @@
 
     move-result-object v3
 
-    .line 602
+    .line 606
     :goto_0
     invoke-static {v2, p0, v1, v3}, Lcom/motorola/camera/custom/TelemetryCollector;->onCameraActive(Landroid/content/Context;Ljava/lang/String;ZLcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)V
 
-    .line 604
+    .line 608
     invoke-static {}, Lcom/motorola/camera/custom/CompassHudController;->onModeChanged()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 607
+    .line 611
     goto :goto_1
 
-    .line 605
+    .line 609
     :catchall_0
     move-exception v1
 
-    .line 606
+    .line 610
     const-string v2, "TelemetryCollector.onCameraActive skipped"
 
     invoke-static {v0, v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 608
+    .line 612
     :goto_1
     if-eqz p1, :cond_5
 
@@ -4895,20 +5002,20 @@
 
     goto :goto_3
 
-    .line 610
+    .line 614
     :cond_1
     :try_start_1
     invoke-static {p0}, Lcom/motorola/camera/custom/MultiFrameBurstController;->beginSession(Ljava/lang/String;)I
 
-    .line 611
+    .line 615
     invoke-static {}, Lcom/motorola/camera/custom/VideoConfigHelper;->resetAwbSwitchTracker()V
 
-    .line 613
+    .line 617
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->getSelectedProfile()I
 
     move-result v1
 
-    .line 614
+    .line 618
     const/16 v2, 0x9
 
     if-eq v1, v2, :cond_2
@@ -4917,21 +5024,21 @@
 
     if-eq v1, v2, :cond_2
 
-    .line 620
+    .line 624
     return-void
 
-    .line 623
+    .line 627
     :cond_2
     invoke-static {p0}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object p0
 
-    .line 624
+    .line 628
     if-nez p0, :cond_3
 
     return-void
 
-    .line 625
+    .line 629
     :cond_3
     const/4 v1, 0x1
 
@@ -4939,7 +5046,7 @@
 
     move-result-object p0
 
-    .line 626
+    .line 630
     invoke-interface {p0}, Ljava/util/Set;->isEmpty()Z
 
     move-result v1
@@ -4948,7 +5055,7 @@
 
     return-void
 
-    .line 628
+    .line 632
     :cond_4
     const-string v1, "org.codeaurora.qcamera3.sessionParameters.EnableAutoHDR"
 
@@ -4962,7 +5069,7 @@
 
     invoke-static {p1, p0, v1, v2, v4}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 629
+    .line 633
     const-string v1, "org.codeaurora.qcamera3.sessionParameters.EnableMFHDR"
 
     const-class v2, Ljava/lang/Integer;
@@ -4973,7 +5080,7 @@
 
     invoke-static {p1, p0, v1, v2, v4}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 630
+    .line 634
     const-string v1, "org.codeaurora.qcamera3.sessionParameters.EnableVSR"
 
     const-class v2, Ljava/lang/Integer;
@@ -4984,7 +5091,7 @@
 
     invoke-static {p1, p0, v1, v2, v4}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 631
+    .line 635
     const-string v1, "org.codeaurora.qcamera3.sessionParameters.enableMFNRAIDEMode"
 
     const-class v2, Ljava/lang/Byte;
@@ -4995,7 +5102,7 @@
 
     invoke-static {p1, p0, v1, v2, v4}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 632
+    .line 636
     const-string v1, "org.codeaurora.qcamera3.sessionParameters.enableMCTFwithReferenceFrame"
 
     const-class v2, Ljava/lang/Byte;
@@ -5006,7 +5113,7 @@
 
     invoke-static {p1, p0, v1, v2, v4}, Lcom/motorola/camera/custom/CustomImagingBridge;->setVendorKeyIfSupported(Landroid/hardware/camera2/CaptureRequest$Builder;Ljava/util/Set;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 633
+    .line 637
     const-string v1, "org.codeaurora.qcamera3.sessionParameters.enableQLL"
 
     const-class v2, Ljava/lang/Integer;
@@ -5019,23 +5126,23 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 636
+    .line 640
     goto :goto_2
 
-    .line 634
+    .line 638
     :catchall_1
     move-exception p0
 
-    .line 635
+    .line 639
     const-string p1, "applySessionParameterOverrides failed"
 
     invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 637
+    .line 641
     :goto_2
     return-void
 
-    .line 608
+    .line 612
     :cond_5
     :goto_3
     return-void
@@ -5044,30 +5151,30 @@
 .method public static applyVideoRequestOverrides(Ljava/lang/String;Landroid/hardware/camera2/CaptureRequest$Builder;I)V
     .locals 3
 
-    .line 2440
+    .line 2465
     if-eqz p1, :cond_a
 
     if-nez p0, :cond_0
 
     goto/16 :goto_4
 
-    .line 2442
+    .line 2467
     :cond_0
     :try_start_0
     invoke-static {p0}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object p0
 
-    .line 2443
+    .line 2468
     if-nez p0, :cond_1
 
     return-void
 
-    .line 2445
+    .line 2470
     :cond_1
     nop
 
-    .line 2446
+    .line 2471
     sget-object v0, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_TARGET_FPS_RANGE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-virtual {p1, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
@@ -5076,7 +5183,7 @@
 
     check-cast v0, Landroid/util/Range;
 
-    .line 2447
+    .line 2472
     if-eqz v0, :cond_2
 
     invoke-virtual {v0}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
@@ -5085,7 +5192,7 @@
 
     if-eqz v1, :cond_2
 
-    .line 2448
+    .line 2473
     invoke-virtual {v0}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
     move-result-object v0
@@ -5098,7 +5205,7 @@
 
     goto :goto_0
 
-    .line 2449
+    .line 2474
     :cond_2
     invoke-static {}, Lcom/motorola/camera/custom/VideoConfigHelper;->latestVideoAeUpperFps()I
 
@@ -5106,24 +5213,24 @@
 
     if-lez v0, :cond_3
 
-    .line 2450
+    .line 2475
     invoke-static {}, Lcom/motorola/camera/custom/VideoConfigHelper;->latestVideoAeUpperFps()I
 
     move-result v0
 
     goto :goto_0
 
-    .line 2449
+    .line 2474
     :cond_3
     const/16 v0, 0x1e
 
-    .line 2453
+    .line 2478
     :goto_0
     invoke-static {}, Lcom/motorola/camera/custom/VideoConfigHelper;->resolveVideoEdgeMode()I
 
     move-result v1
 
-    .line 2454
+    .line 2479
     sget-object v2, Landroid/hardware/camera2/CameraCharacteristics;->EDGE_AVAILABLE_EDGE_MODES:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {p0, v2}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -5132,14 +5239,14 @@
 
     check-cast v2, [I
 
-    .line 2455
+    .line 2480
     invoke-static {v2, v1}, Lcom/motorola/camera/settings/SettingsHelper;->isContainedInArray([II)Z
 
     move-result v2
 
     if-eqz v2, :cond_4
 
-    .line 2456
+    .line 2481
     sget-object v2, Landroid/hardware/camera2/CaptureRequest;->EDGE_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -5148,13 +5255,13 @@
 
     invoke-virtual {p1, v2, v1}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 2459
+    .line 2484
     :cond_4
     invoke-static {v0}, Lcom/motorola/camera/custom/VideoConfigHelper;->resolveVideoNoiseReductionMode(I)I
 
     move-result v0
 
-    .line 2460
+    .line 2485
     sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {p0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -5163,14 +5270,14 @@
 
     check-cast v1, [I
 
-    .line 2461
+    .line 2486
     invoke-static {v1, v0}, Lcom/motorola/camera/settings/SettingsHelper;->isContainedInArray([II)Z
 
     move-result v1
 
     if-eqz v1, :cond_5
 
-    .line 2462
+    .line 2487
     sget-object v1, Landroid/hardware/camera2/CaptureRequest;->NOISE_REDUCTION_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -5179,7 +5286,7 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 2465
+    .line 2490
     :cond_5
     sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
@@ -5189,7 +5296,7 @@
 
     check-cast p0, [I
 
-    .line 2466
+    .line 2491
     sget-object v0, Landroid/hardware/camera2/CaptureRequest;->LENS_OPTICAL_STABILIZATION_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-virtual {p1, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
@@ -5198,7 +5305,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 2467
+    .line 2492
     invoke-static {}, Lcom/motorola/camera/settings/SettingsHelper;->isDualCaptureMode()Z
 
     move-result v1
@@ -5224,7 +5331,7 @@
     :goto_1
     move v1, v2
 
-    .line 2468
+    .line 2493
     :goto_2
     invoke-static {p0, v0, v1}, Lcom/motorola/camera/custom/VideoConfigHelper;->shouldSetVideoOis([ILjava/lang/Integer;Z)Z
 
@@ -5232,7 +5339,7 @@
 
     if-eqz p0, :cond_8
 
-    .line 2469
+    .line 2494
     sget-object p0, Landroid/hardware/camera2/CaptureRequest;->LENS_OPTICAL_STABILIZATION_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -5241,47 +5348,47 @@
 
     invoke-virtual {p1, p0, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 2472
+    .line 2497
     :cond_8
     const/4 p0, 0x3
 
     if-ne p2, p0, :cond_9
 
-    .line 2473
+    .line 2498
     invoke-static {}, Lcom/motorola/camera/custom/VideoConfigHelper;->nextVideoAwbLockOverride()Ljava/lang/Boolean;
 
     move-result-object p0
 
-    .line 2474
+    .line 2499
     if-eqz p0, :cond_9
 
-    .line 2475
+    .line 2500
     sget-object p2, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AWB_LOCK:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-virtual {p1, p2, p0}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2480
+    .line 2505
     :cond_9
     goto :goto_3
 
-    .line 2478
+    .line 2503
     :catchall_0
     move-exception p0
 
-    .line 2479
+    .line 2504
     const-string p1, "CustomImagingBridge"
 
     const-string p2, "applyVideoRequestOverrides failed"
 
     invoke-static {p1, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2481
+    .line 2506
     :goto_3
     return-void
 
-    .line 2440
+    .line 2465
     :cond_a
     :goto_4
     return-void
@@ -5290,30 +5397,30 @@
 .method public static applyVideoSnapshotOverrides(Ljava/lang/String;Landroid/hardware/camera2/CaptureRequest$Builder;)V
     .locals 3
 
-    .line 2484
+    .line 2509
     if-eqz p1, :cond_6
 
     if-nez p0, :cond_0
 
     goto :goto_2
 
-    .line 2486
+    .line 2511
     :cond_0
     :try_start_0
     invoke-static {p0}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object p0
 
-    .line 2487
+    .line 2512
     if-nez p0, :cond_1
 
     return-void
 
-    .line 2489
+    .line 2514
     :cond_1
     nop
 
-    .line 2490
+    .line 2515
     sget-object v0, Landroid/hardware/camera2/CaptureRequest;->CONTROL_AE_TARGET_FPS_RANGE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-virtual {p1, v0}, Landroid/hardware/camera2/CaptureRequest$Builder;->get(Landroid/hardware/camera2/CaptureRequest$Key;)Ljava/lang/Object;
@@ -5322,7 +5429,7 @@
 
     check-cast v0, Landroid/util/Range;
 
-    .line 2491
+    .line 2516
     if-eqz v0, :cond_2
 
     invoke-virtual {v0}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
@@ -5331,7 +5438,7 @@
 
     if-eqz v1, :cond_2
 
-    .line 2492
+    .line 2517
     invoke-virtual {v0}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
     move-result-object v0
@@ -5344,7 +5451,7 @@
 
     goto :goto_0
 
-    .line 2493
+    .line 2518
     :cond_2
     invoke-static {}, Lcom/motorola/camera/custom/VideoConfigHelper;->latestVideoAeUpperFps()I
 
@@ -5352,24 +5459,24 @@
 
     if-lez v0, :cond_3
 
-    .line 2494
+    .line 2519
     invoke-static {}, Lcom/motorola/camera/custom/VideoConfigHelper;->latestVideoAeUpperFps()I
 
     move-result v0
 
     goto :goto_0
 
-    .line 2493
+    .line 2518
     :cond_3
     const/16 v0, 0x1e
 
-    .line 2497
+    .line 2522
     :goto_0
     invoke-static {}, Lcom/motorola/camera/custom/VideoConfigHelper;->resolveVideoEdgeMode()I
 
     move-result v1
 
-    .line 2498
+    .line 2523
     sget-object v2, Landroid/hardware/camera2/CameraCharacteristics;->EDGE_AVAILABLE_EDGE_MODES:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {p0, v2}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -5378,14 +5485,14 @@
 
     check-cast v2, [I
 
-    .line 2499
+    .line 2524
     invoke-static {v2, v1}, Lcom/motorola/camera/settings/SettingsHelper;->isContainedInArray([II)Z
 
     move-result v2
 
     if-eqz v2, :cond_4
 
-    .line 2500
+    .line 2525
     sget-object v2, Landroid/hardware/camera2/CaptureRequest;->EDGE_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -5394,13 +5501,13 @@
 
     invoke-virtual {p1, v2, v1}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 
-    .line 2503
+    .line 2528
     :cond_4
     invoke-static {v0}, Lcom/motorola/camera/custom/VideoConfigHelper;->resolveVideoNoiseReductionMode(I)I
 
     move-result v0
 
-    .line 2504
+    .line 2529
     sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {p0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -5409,14 +5516,14 @@
 
     check-cast p0, [I
 
-    .line 2505
+    .line 2530
     invoke-static {p0, v0}, Lcom/motorola/camera/settings/SettingsHelper;->isContainedInArray([II)Z
 
     move-result p0
 
     if-eqz p0, :cond_5
 
-    .line 2506
+    .line 2531
     sget-object p0, Landroid/hardware/camera2/CaptureRequest;->NOISE_REDUCTION_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -5427,26 +5534,26 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2510
+    .line 2535
     :cond_5
     goto :goto_1
 
-    .line 2508
+    .line 2533
     :catchall_0
     move-exception p0
 
-    .line 2509
+    .line 2534
     const-string p1, "CustomImagingBridge"
 
     const-string v0, "applyVideoSnapshotOverrides failed"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2511
+    .line 2536
     :goto_1
     return-void
 
-    .line 2484
+    .line 2509
     :cond_6
     :goto_2
     return-void
@@ -5455,7 +5562,7 @@
 .method private static arraySurface([II)Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;
     .locals 1
 
-    .line 1328
+    .line 1340
     new-instance v0, Lcom/motorola/camera/custom/CustomImagingBridge$3;
 
     invoke-direct {v0, p0, p1}, Lcom/motorola/camera/custom/CustomImagingBridge$3;-><init>([II)V
@@ -5466,12 +5573,12 @@
 .method public static awaitCameraDataReadyForGallery(Lcom/motorola/camera/CameraData;)V
     .locals 11
 
-    .line 2205
+    .line 2217
     if-nez p0, :cond_0
 
     return-void
 
-    .line 2208
+    .line 2220
     :cond_0
     :try_start_0
     invoke-virtual {p0}, Lcom/motorola/camera/CameraData;->getId()J
@@ -5480,10 +5587,10 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 2211
+    .line 2223
     nop
 
-    .line 2212
+    .line 2224
     const-wide/16 v2, 0x0
 
     cmp-long p0, v0, v2
@@ -5492,11 +5599,11 @@
 
     return-void
 
-    .line 2216
+    .line 2228
     :cond_1
     move-wide v4, v2
 
-    .line 2220
+    .line 2232
     :goto_0
     :try_start_1
     invoke-static {v0, v1}, Lcom/motorola/camera/saving/SaveImageService;->getProcessingCameraData(J)Lcom/motorola/camera/CameraData;
@@ -5514,21 +5621,21 @@
     :cond_2
     const/4 p0, 0x0
 
-    .line 2223
+    .line 2235
     :goto_1
     nop
 
-    .line 2224
+    .line 2236
     const-string v6, "CustomImagingBridge"
 
     if-nez p0, :cond_4
 
-    .line 2225
+    .line 2237
     cmp-long p0, v4, v2
 
     if-eqz p0, :cond_3
 
-    .line 2226
+    .line 2238
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v2
@@ -5539,7 +5646,7 @@
 
     div-long/2addr v2, v4
 
-    .line 2227
+    .line 2239
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5570,24 +5677,24 @@
 
     invoke-static {v6, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 2229
+    .line 2241
     :cond_3
     return-void
 
-    .line 2231
+    .line 2243
     :cond_4
     cmp-long p0, v4, v2
 
     if-nez p0, :cond_5
 
-    .line 2232
+    .line 2244
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v4
 
     goto :goto_2
 
-    .line 2233
+    .line 2245
     :cond_5
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
@@ -5601,7 +5708,7 @@
 
     if-ltz p0, :cond_6
 
-    .line 2234
+    .line 2246
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5622,10 +5729,10 @@
 
     invoke-static {v6, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 2235
+    .line 2247
     return-void
 
-    .line 2238
+    .line 2250
     :cond_6
     :goto_2
     const-wide/16 v6, 0x23
@@ -5635,45 +5742,45 @@
     :try_end_2
     .catch Ljava/lang/InterruptedException; {:try_start_2 .. :try_end_2} :catch_0
 
-    .line 2242
+    .line 2254
     nop
 
-    .line 2243
+    .line 2255
     goto :goto_0
 
-    .line 2239
+    .line 2251
     :catch_0
     move-exception p0
 
-    .line 2240
+    .line 2252
     invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
 
     move-result-object p0
 
     invoke-virtual {p0}, Ljava/lang/Thread;->interrupt()V
 
-    .line 2241
+    .line 2253
     return-void
 
-    .line 2221
+    .line 2233
     :catchall_0
     move-exception p0
 
-    .line 2222
+    .line 2234
     return-void
 
-    .line 2209
+    .line 2221
     :catchall_1
     move-exception p0
 
-    .line 2210
+    .line 2222
     return-void
 .end method
 
 .method private static bitmapSurface(Landroid/graphics/Bitmap;I)Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;
     .locals 1
 
-    .line 1317
+    .line 1329
     new-instance v0, Lcom/motorola/camera/custom/CustomImagingBridge$2;
 
     invoke-direct {v0, p0, p1}, Lcom/motorola/camera/custom/CustomImagingBridge$2;-><init>(Landroid/graphics/Bitmap;I)V
@@ -5684,7 +5791,7 @@
 .method private static calibratedFocalLengthPx(Ljava/lang/String;F)F
     .locals 3
 
-    .line 1447
+    .line 1459
     invoke-static {p1}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result v0
@@ -5699,20 +5806,20 @@
 
     goto :goto_0
 
-    .line 1449
+    .line 1461
     :cond_0
     if-eqz p0, :cond_1
 
-    .line 1450
+    .line 1462
     :try_start_0
     invoke-static {p0}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object p0
 
-    .line 1451
+    .line 1463
     if-eqz p0, :cond_1
 
-    .line 1452
+    .line 1464
     sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_ACTIVE_ARRAY_SIZE:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {p0, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -5721,7 +5828,7 @@
 
     check-cast v0, Landroid/graphics/Rect;
 
-    .line 1453
+    .line 1465
     sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_PHYSICAL_SIZE:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {p0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -5730,7 +5837,7 @@
 
     check-cast p0, Landroid/util/SizeF;
 
-    .line 1454
+    .line 1466
     if-eqz v0, :cond_1
 
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
@@ -5741,7 +5848,7 @@
 
     if-eqz p0, :cond_1
 
-    .line 1455
+    .line 1467
     invoke-virtual {p0}, Landroid/util/SizeF;->getWidth()F
 
     move-result v1
@@ -5762,7 +5869,7 @@
 
     if-lez v1, :cond_1
 
-    .line 1456
+    .line 1468
     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
 
     move-result v0
@@ -5781,21 +5888,21 @@
 
     return p1
 
-    .line 1460
+    .line 1472
     :catchall_0
     move-exception p0
 
     :cond_1
     nop
 
-    .line 1461
+    .line 1473
     const/high16 p0, 0x43fa0000    # 500.0f
 
     mul-float/2addr p1, p0
 
     return p1
 
-    .line 1447
+    .line 1459
     :cond_2
     :goto_0
     return v1
@@ -5804,14 +5911,14 @@
 .method private static captureKey(Lcom/motorola/camera/fsm/camera/record/CaptureRecord;)J
     .locals 10
 
-    .line 327
+    .line 329
     const-wide/16 v0, 0x0
 
     if-nez p0, :cond_0
 
     return-wide v0
 
-    .line 328
+    .line 330
     :cond_0
     iget-object v2, p0, Lcom/motorola/camera/fsm/camera/record/CaptureRecord;->mSeqId:Lcom/motorola/camera/fsm/camera/record/SequenceIdentifier;
 
@@ -5823,7 +5930,7 @@
 
     if-eqz v2, :cond_2
 
-    .line 329
+    .line 331
     iget-object v2, p0, Lcom/motorola/camera/fsm/camera/record/CaptureRecord;->mSeqId:Lcom/motorola/camera/fsm/camera/record/SequenceIdentifier;
 
     iget v2, v2, Lcom/motorola/camera/fsm/camera/record/SequenceIdentifier;->mSeqId:I
@@ -5832,17 +5939,17 @@
 
     and-long/2addr v6, v8
 
-    .line 330
+    .line 332
     iget-wide v8, p0, Lcom/motorola/camera/fsm/camera/record/CaptureRecord;->mUUID:J
 
     and-long/2addr v4, v8
 
     shl-long v2, v4, v3
 
-    .line 331
+    .line 333
     or-long/2addr v2, v6
 
-    .line 332
+    .line 334
     cmp-long p0, v2, v0
 
     if-eqz p0, :cond_1
@@ -5855,7 +5962,7 @@
     :goto_0
     return-wide v2
 
-    .line 334
+    .line 336
     :cond_2
     invoke-static {p0}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 
@@ -5865,7 +5972,7 @@
 
     and-long/2addr v6, v8
 
-    .line 335
+    .line 337
     iget-wide v8, p0, Lcom/motorola/camera/fsm/camera/record/CaptureRecord;->mUUID:J
 
     and-long/2addr v4, v8
@@ -5878,7 +5985,7 @@
 
     or-long/2addr v2, v4
 
-    .line 336
+    .line 338
     cmp-long p0, v2, v0
 
     if-eqz p0, :cond_3
@@ -5895,7 +6002,7 @@
 .method private static checkAdspRpcReadable()Z
     .locals 3
 
-    .line 142
+    .line 144
     const/4 v0, 0x0
 
     :try_start_0
@@ -5905,7 +6012,7 @@
 
     invoke-direct {v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 143
+    .line 145
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
     move-result v2
@@ -5914,52 +6021,52 @@
 
     if-nez v2, :cond_0
 
-    .line 144
+    .line 146
     return v0
 
-    .line 146
+    .line 148
     :cond_0
     :try_start_1
     new-instance v2, Ljava/io/FileInputStream;
 
     invoke-direct {v2, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 147
+    .line 149
     nop
 
-    .line 148
+    .line 150
     invoke-virtual {v2}, Ljava/io/FileInputStream;->close()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 147
+    .line 149
     const/4 v0, 0x1
 
     return v0
 
-    .line 148
+    .line 150
     :catchall_0
     move-exception v1
 
-    .line 149
+    .line 151
     return v0
 
-    .line 151
+    .line 153
     :catchall_1
     move-exception v1
 
-    .line 152
+    .line 154
     return v0
 .end method
 
 .method public static clearStockMeishePhotoFilter()V
     .locals 8
 
-    .line 2320
+    .line 2345
     :try_start_0
     const-class v0, Lcom/motorola/camera/settings/SettingsManager;
 
-    .line 2321
+    .line 2346
     const-string v1, "MEISHE_PHOTO_LUT_FILE_NAME"
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -5972,7 +6079,7 @@
 
     move-result-object v1
 
-    .line 2322
+    .line 2347
     const-string v3, "MCF_MEISHE_EFFECTS_MODE_PHOTO"
 
     invoke-virtual {v0, v3}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
@@ -5983,7 +6090,7 @@
 
     move-result-object v3
 
-    .line 2323
+    .line 2348
     const-string v4, "set"
 
     const/4 v5, 0x2
@@ -6008,7 +6115,7 @@
 
     move-result-object v0
 
-    .line 2324
+    .line 2349
     const-string v4, "Original"
 
     filled-new-array {v1, v4}, [Ljava/lang/Object;
@@ -6017,7 +6124,7 @@
 
     invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2325
+    .line 2350
     sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
     filled-new-array {v3, v1}, [Ljava/lang/Object;
@@ -6030,28 +6137,28 @@
 
     goto :goto_0
 
-    .line 2326
+    .line 2351
     :catchall_0
     move-exception v0
 
     :goto_0
     nop
 
-    .line 2327
+    .line 2352
     return-void
 .end method
 
 .method public static configureGalleryIntent(Landroid/content/Intent;Z)V
     .locals 1
 
-    .line 2251
+    .line 2263
     if-eqz p0, :cond_1
 
     if-eqz p1, :cond_0
 
     goto :goto_0
 
-    .line 2252
+    .line 2264
     :cond_0
     const-string p1, "exit_on_swipe"
 
@@ -6059,10 +6166,10 @@
 
     invoke-virtual {p0, p1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    .line 2253
+    .line 2265
     return-void
 
-    .line 2251
+    .line 2263
     :cond_1
     :goto_0
     return-void
@@ -6071,22 +6178,22 @@
 .method private static decodeMutable([B)Landroid/graphics/Bitmap;
     .locals 3
 
-    .line 1271
+    .line 1283
     new-instance v0, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 1272
+    .line 1284
     const/4 v1, 0x1
 
     iput-boolean v1, v0, Landroid/graphics/BitmapFactory$Options;->inMutable:Z
 
-    .line 1273
+    .line 1285
     sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     iput-object v1, v0, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
 
-    .line 1274
+    .line 1286
     const/4 v1, 0x0
 
     array-length v2, p0
@@ -6101,12 +6208,12 @@
 .method private static developRawWideGamutGpuOrCpu([IIII[FF[F[FZF[FIII[F)[I
     .locals 15
 
-    .line 1674
+    .line 1686
     const/4 v0, 0x0
 
     sput-boolean v0, Lcom/motorola/camera/custom/CustomImagingBridge;->lastDevelopUsedGpu:Z
 
-    .line 1675
+    .line 1687
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/custom/GpuComputeContext;->acquire()Lcom/motorola/camera/custom/GpuComputeContext$Scope;
 
@@ -6114,7 +6221,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 1676
+    .line 1688
     if-eqz v1, :cond_2
 
     :try_start_1
@@ -6126,17 +6233,17 @@
 
     if-eqz v0, :cond_2
 
-    .line 1677
+    .line 1689
     invoke-static/range {p7 .. p8}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->sensorCcmToProPhoto([FZ)[F
 
     move-result-object v9
 
-    .line 1678
+    .line 1690
     invoke-static/range {p8 .. p8}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->proPhotoToOutputMatrix(Z)[F
 
     move-result-object v10
 
-    .line 1679
+    .line 1691
     move-object v2, p0
 
     move/from16 v3, p1
@@ -6163,7 +6270,7 @@
 
     move-result-object v0
 
-    .line 1682
+    .line 1694
     if-eqz v0, :cond_2
 
     array-length v2, v0
@@ -6172,17 +6279,17 @@
 
     if-ne v2, v3, :cond_2
 
-    .line 1683
+    .line 1695
     const/4 v2, 0x1
 
     sput-boolean v2, Lcom/motorola/camera/custom/CustomImagingBridge;->lastDevelopUsedGpu:Z
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 1684
+    .line 1696
     nop
 
-    .line 1687
+    .line 1699
     if-eqz v1, :cond_0
 
     :try_start_2
@@ -6190,11 +6297,11 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 1684
+    .line 1696
     :cond_0
     return-object v0
 
-    .line 1675
+    .line 1687
     :catchall_0
     move-exception v0
 
@@ -6219,7 +6326,7 @@
     :goto_0
     throw v2
 
-    .line 1687
+    .line 1699
     :cond_2
     if-eqz v1, :cond_3
 
@@ -6232,7 +6339,7 @@
     :catchall_2
     move-exception v0
 
-    .line 1688
+    .line 1700
     :cond_3
     :goto_1
     invoke-static/range {p0 .. p14}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->processRawToWideGamutArgb([IIII[FF[F[FZF[FIII[F)[I
@@ -6245,13 +6352,13 @@
 .method static effectPreference(Ljava/lang/String;II)I
     .locals 2
 
-    .line 114
+    .line 116
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/settings/PersistBehavior;->getPreferences()Landroid/content/SharedPreferences;
 
     move-result-object v0
 
-    .line 115
+    .line 117
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v1
@@ -6266,7 +6373,7 @@
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 116
+    .line 118
     if-ltz p0, :cond_0
 
     if-gt p0, p2, :cond_0
@@ -6276,33 +6383,33 @@
     :cond_0
     return p1
 
-    .line 117
+    .line 119
     :catch_0
     move-exception p0
 
-    .line 118
+    .line 120
     return p1
 .end method
 
 .method private static evaluateAutoPostGates([B)I
     .locals 11
 
-    .line 881
+    .line 892
     new-instance v0, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 882
+    .line 893
     const/4 v1, 0x4
 
     iput v1, v0, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
-    .line 883
+    .line 894
     sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     iput-object v1, v0, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
 
-    .line 884
+    .line 895
     array-length v1, p0
 
     const/4 v2, 0x0
@@ -6311,24 +6418,24 @@
 
     move-result-object v3
 
-    .line 885
+    .line 896
     if-nez v3, :cond_0
 
     return v2
 
-    .line 887
+    .line 898
     :cond_0
     :try_start_0
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v6
 
-    .line 888
+    .line 899
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v10
 
-    .line 889
+    .line 900
     const/16 p0, 0x10
 
     if-lt v6, p0, :cond_5
@@ -6337,13 +6444,13 @@
 
     goto :goto_0
 
-    .line 890
+    .line 901
     :cond_1
     mul-int p0, v6, v10
 
     new-array v4, p0, [I
 
-    .line 891
+    .line 902
     const/4 v7, 0x0
 
     const/4 v8, 0x0
@@ -6354,20 +6461,20 @@
 
     invoke-virtual/range {v3 .. v10}, Landroid/graphics/Bitmap;->getPixels([IIIIIII)V
 
-    .line 892
+    .line 903
     nop
 
-    .line 893
+    .line 904
     invoke-static {v4, p0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->evaluateAutoLtmGate([II)Z
 
     move-result v0
 
     if-eqz v0, :cond_2
 
-    .line 894
+    .line 905
     const/4 v2, 0x1
 
-    .line 896
+    .line 907
     :cond_2
     invoke-static {v4, p0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->evaluateAutoHighlightGate([II)Z
 
@@ -6375,10 +6482,10 @@
 
     if-eqz v0, :cond_3
 
-    .line 897
+    .line 908
     or-int/lit8 v2, v2, 0x2
 
-    .line 899
+    .line 910
     :cond_3
     invoke-static {v4, p0}, Lcom/motorola/camera/custom/AppleStyleToneEngine;->evaluateAutoBacklitSubjectGate([II)Z
 
@@ -6388,28 +6495,28 @@
 
     if-eqz p0, :cond_4
 
-    .line 900
+    .line 911
     or-int/lit8 v2, v2, 0x4
 
-    .line 902
+    .line 913
     :cond_4
     nop
 
-    .line 904
+    .line 915
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 902
+    .line 913
     return v2
 
-    .line 904
+    .line 915
     :cond_5
     :goto_0
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 889
+    .line 900
     return v2
 
-    .line 904
+    .line 915
     :catchall_0
     move-exception v0
 
@@ -6417,14 +6524,14 @@
 
     invoke-virtual {v3}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 905
+    .line 916
     throw p0
 .end method
 
 .method public static evaluateFrontAfTimeout(Ljava/lang/String;Landroid/hardware/camera2/TotalCaptureResult;)I
     .locals 3
 
-    .line 2344
+    .line 2369
     const/4 p0, 0x0
 
     :try_start_0
@@ -6432,14 +6539,14 @@
 
     move-result v0
 
-    .line 2345
+    .line 2370
     if-eqz v0, :cond_7
 
     if-nez p1, :cond_0
 
     goto :goto_4
 
-    .line 2346
+    .line 2371
     :cond_0
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->CONTROL_AF_MODE:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -6449,7 +6556,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 2347
+    .line 2372
     sget-object v1, Landroid/hardware/camera2/CaptureResult;->CONTROL_AF_STATE:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {p1, v1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -6458,7 +6565,7 @@
 
     check-cast p1, Ljava/lang/Integer;
 
-    .line 2348
+    .line 2373
     if-eqz v0, :cond_1
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
@@ -6470,7 +6577,7 @@
     :cond_1
     move v0, p0
 
-    .line 2349
+    .line 2374
     :goto_0
     if-eqz p1, :cond_2
 
@@ -6483,7 +6590,7 @@
     :cond_2
     move p1, p0
 
-    .line 2350
+    .line 2375
     :goto_1
     const/4 v1, 0x1
 
@@ -6495,11 +6602,11 @@
 
     return p0
 
-    .line 2351
+    .line 2376
     :cond_3
     invoke-static {v1, v0}, Lcom/motorola/camera/custom/FrontAfHelper;->noteResult(ZI)I
 
-    .line 2352
+    .line 2377
     invoke-static {v1, v0, p1}, Lcom/motorola/camera/custom/FrontAfHelper;->shouldCompleteCurrent(ZII)Z
 
     move-result v0
@@ -6508,10 +6615,10 @@
 
     if-nez v0, :cond_4
 
-    .line 2353
+    .line 2378
     return v1
 
-    .line 2355
+    .line 2380
     :cond_4
     const/4 v0, 0x2
 
@@ -6523,7 +6630,7 @@
 
     goto :goto_2
 
-    .line 2356
+    .line 2381
     :cond_5
     goto :goto_3
 
@@ -6531,27 +6638,27 @@
     :goto_2
     move p0, v0
 
-    .line 2355
+    .line 2380
     :goto_3
     return p0
 
-    .line 2345
+    .line 2370
     :cond_7
     :goto_4
     return p0
 
-    .line 2357
+    .line 2382
     :catchall_0
     move-exception p1
 
-    .line 2358
+    .line 2383
     return p0
 .end method
 
 .method public static exportCleanBayerJpeg(Ljava/nio/ByteBuffer;Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)V
     .locals 10
 
-    .line 1835
+    .line 1847
     if-eqz p0, :cond_b
 
     if-eqz p1, :cond_b
@@ -6562,19 +6669,19 @@
 
     goto/16 :goto_6
 
-    .line 1836
+    .line 1848
     :cond_0
     iget v2, p3, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mWidth:I
 
-    .line 1837
+    .line 1849
     iget v3, p3, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mHeight:I
 
-    .line 1838
+    .line 1850
     invoke-static {p3}, Lcom/motorola/camera/custom/CustomImagingBridge;->getOrResolveForContainer(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
 
     move-result-object v6
 
-    .line 1839
+    .line 1851
     iget-object v0, v6, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->resolved:[I
 
     const/4 v1, 0x6
@@ -6585,7 +6692,7 @@
 
     return-void
 
-    .line 1840
+    .line 1852
     :cond_1
     const-string v9, "CustomImagingBridge"
 
@@ -6607,7 +6714,7 @@
 
     goto/16 :goto_5
 
-    .line 1845
+    .line 1857
     :cond_2
     const-wide/16 v4, 0x5
 
@@ -6618,7 +6725,7 @@
     :try_start_0
     div-long/2addr v0, v4
 
-    .line 1846
+    .line 1858
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->remaining()I
 
     move-result v4
@@ -6639,7 +6746,7 @@
 
     if-gez v0, :cond_3
 
-    .line 1847
+    .line 1859
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->remaining()I
 
     move-result p0
@@ -6664,14 +6771,14 @@
 
     invoke-static {v9, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1848
+    .line 1860
     return-void
 
-    .line 1850
+    .line 1862
     :cond_3
     iget-object v0, p3, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
-    .line 1851
+    .line 1863
     if-eqz v0, :cond_9
 
     iget-object v1, v0, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->mCaptureRecord:Lcom/motorola/camera/fsm/camera/record/CaptureRecord;
@@ -6686,7 +6793,7 @@
 
     goto/16 :goto_3
 
-    .line 1852
+    .line 1864
     :cond_4
     iget-object v0, v0, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->mCaptureRecord:Lcom/motorola/camera/fsm/camera/record/CaptureRecord;
 
@@ -6696,7 +6803,7 @@
 
     move-result-object v0
 
-    .line 1853
+    .line 1865
     if-eqz v0, :cond_8
 
     iget-object v1, v0, Lcom/motorola/camera/storage/backend/MediaStoreFile;->mediaFilePath:Lcom/motorola/camera/storage/MediaFilePath;
@@ -6705,7 +6812,7 @@
 
     goto :goto_2
 
-    .line 1855
+    .line 1867
     :cond_5
     iget-object v1, p3, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mFileName:Lcom/motorola/camera/saving/FileName;
 
@@ -6722,7 +6829,7 @@
     :cond_6
     const-string p3, "IMG_CLEAN"
 
-    .line 1856
+    .line 1868
     :goto_0
     const-string v1, ".dng"
 
@@ -6736,7 +6843,7 @@
 
     if-eqz v1, :cond_7
 
-    .line 1857
+    .line 1869
     :try_start_1
     invoke-virtual {p3}, Ljava/lang/String;->length()I
 
@@ -6770,7 +6877,7 @@
 
     goto :goto_1
 
-    .line 1858
+    .line 1870
     :cond_7
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -6790,7 +6897,7 @@
 
     move-object v7, p3
 
-    .line 1859
+    .line 1871
     :goto_1
     iget-object p3, v0, Lcom/motorola/camera/storage/backend/MediaStoreFile;->mediaFilePath:Lcom/motorola/camera/storage/MediaFilePath;
 
@@ -6798,12 +6905,12 @@
 
     move-result-object v8
 
-    .line 1860
+    .line 1872
     invoke-static {p0}, Lcom/motorola/camera/custom/CustomImagingBridge;->toByteArray(Ljava/nio/ByteBuffer;)[B
 
     move-result-object v1
 
-    .line 1862
+    .line 1874
     sget-object p0, Lcom/motorola/camera/custom/CustomImagingBridge;->RAW_EXPORT_POOL:Ljava/util/concurrent/ExecutorService;
 
     new-instance v0, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda0;
@@ -6818,35 +6925,35 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 1866
+    .line 1878
     goto :goto_4
 
-    .line 1853
+    .line 1865
     :cond_8
     :goto_2
     return-void
 
-    .line 1851
+    .line 1863
     :cond_9
     :goto_3
     return-void
 
-    .line 1864
+    .line 1876
     :catchall_0
     move-exception v0
 
     move-object p0, v0
 
-    .line 1865
+    .line 1877
     const-string p1, "exportCleanBayerJpeg dispatch failed (DNG unaffected)"
 
     invoke-static {v9, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1867
+    .line 1879
     :goto_4
     return-void
 
-    .line 1841
+    .line 1853
     :cond_a
     :goto_5
     new-instance p0, Ljava/lang/StringBuilder;
@@ -6879,10 +6986,10 @@
 
     invoke-static {v9, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 1842
+    .line 1854
     return-void
 
-    .line 1835
+    .line 1847
     :cond_b
     :goto_6
     return-void
@@ -6891,7 +6998,7 @@
 .method private static extractCameraId(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    .line 2532
+    .line 2557
     if-eqz p1, :cond_0
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -6902,7 +7009,7 @@
 
     return-object p1
 
-    .line 2533
+    .line 2558
     :cond_0
     const/4 p1, 0x0
 
@@ -6914,7 +7021,7 @@
 
     goto :goto_0
 
-    .line 2534
+    .line 2559
     :cond_1
     iget-object v0, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
@@ -6930,7 +7037,7 @@
 
     if-eqz v0, :cond_2
 
-    .line 2535
+    .line 2560
     iget-object p0, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
     iget-object p0, p0, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->mImageDataHolder:Lcom/motorola/camera/saving/ImageDataHolder;
@@ -6939,13 +7046,13 @@
 
     return-object p0
 
-    .line 2537
+    .line 2562
     :cond_2
     iget-object p0, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
     iget-object p0, p0, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->mCaptureRecord:Lcom/motorola/camera/fsm/camera/record/CaptureRecord;
 
-    .line 2538
+    .line 2563
     if-eqz p0, :cond_3
 
     iget-object v0, p0, Lcom/motorola/camera/fsm/camera/record/CaptureRecord;->mCameraId:Ljava/lang/String;
@@ -6956,7 +7063,7 @@
 
     return-object p0
 
-    .line 2540
+    .line 2565
     :cond_3
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/settings/SettingsManager;->getCurrentCameraId()Ljava/lang/String;
@@ -6967,14 +7074,14 @@
 
     return-object p0
 
-    .line 2541
+    .line 2566
     :catchall_0
     move-exception p0
 
-    .line 2542
+    .line 2567
     return-object p1
 
-    .line 2533
+    .line 2558
     :cond_4
     :goto_0
     return-object p1
@@ -6983,7 +7090,7 @@
 .method private static extractCaptureResult(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)Landroid/hardware/camera2/TotalCaptureResult;
     .locals 4
 
-    .line 2514
+    .line 2539
     const/4 v0, 0x0
 
     if-eqz p0, :cond_4
@@ -6994,7 +7101,7 @@
 
     goto :goto_1
 
-    .line 2515
+    .line 2540
     :cond_0
     iget-object v1, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
@@ -7010,7 +7117,7 @@
 
     if-eqz v1, :cond_1
 
-    .line 2516
+    .line 2541
     iget-object p0, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
     iget-object p0, p0, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->mImageDataHolder:Lcom/motorola/camera/saving/ImageDataHolder;
@@ -7019,26 +7126,26 @@
 
     return-object p0
 
-    .line 2518
+    .line 2543
     :cond_1
     iget-object p0, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
     iget-object p0, p0, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->mCaptureRecord:Lcom/motorola/camera/fsm/camera/record/CaptureRecord;
 
-    .line 2519
+    .line 2544
     instance-of v1, p0, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;
 
     if-eqz v1, :cond_3
 
-    .line 2520
+    .line 2545
     check-cast p0, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;
 
-    .line 2521
+    .line 2546
     iget-object v1, p0, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mCaptureHolders:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     if-eqz v1, :cond_3
 
-    .line 2522
+    .line 2547
     iget-object v1, p0, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mCaptureHolders:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v1}, Ljava/util/concurrent/CopyOnWriteArrayList;->size()I
@@ -7050,7 +7157,7 @@
     :goto_0
     if-ltz v1, :cond_3
 
-    .line 2523
+    .line 2548
     iget-object v2, p0, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mCaptureHolders:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v2, v1}, Ljava/util/concurrent/CopyOnWriteArrayList;->get(I)Ljava/lang/Object;
@@ -7059,7 +7166,7 @@
 
     check-cast v2, Lcom/motorola/camera/saving/CaptureHolder;
 
-    .line 2524
+    .line 2549
     if-eqz v2, :cond_2
 
     iget-object v3, v2, Lcom/motorola/camera/saving/CaptureHolder;->mResult:Landroid/hardware/camera2/TotalCaptureResult;
@@ -7070,17 +7177,17 @@
 
     return-object p0
 
-    .line 2522
+    .line 2547
     :cond_2
     add-int/lit8 v1, v1, -0x1
 
     goto :goto_0
 
-    .line 2528
+    .line 2553
     :cond_3
     return-object v0
 
-    .line 2514
+    .line 2539
     :cond_4
     :goto_1
     return-object v0
@@ -7089,34 +7196,34 @@
 .method private static extractCcm(Landroid/hardware/camera2/params/ColorSpaceTransform;)[F
     .locals 4
 
-    .line 2147
+    .line 2159
     if-nez p0, :cond_0
 
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 2148
+    .line 2160
     :cond_0
     const/16 v0, 0x9
 
     new-array v1, v0, [Landroid/util/Rational;
 
-    .line 2149
+    .line 2161
     const/4 v2, 0x0
 
     invoke-virtual {p0, v1, v2}, Landroid/hardware/camera2/params/ColorSpaceTransform;->copyElements([Landroid/util/Rational;I)V
 
-    .line 2150
+    .line 2162
     new-array p0, v0, [F
 
-    .line 2151
+    .line 2163
     nop
 
     :goto_0
     if-ge v2, v0, :cond_3
 
-    .line 2152
+    .line 2164
     aget-object v3, v1, v2
 
     if-eqz v3, :cond_1
@@ -7144,12 +7251,12 @@
     :goto_1
     aput v3, p0, v2
 
-    .line 2151
+    .line 2163
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 2154
+    .line 2166
     :cond_3
     return-object p0
 .end method
@@ -7157,10 +7264,10 @@
 .method private static extractTelemetryShotId(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Ljava/lang/String;)Ljava/lang/String;
     .locals 1
 
-    .line 2627
+    .line 2652
     nop
 
-    .line 2628
+    .line 2653
     if-eqz p1, :cond_0
 
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
@@ -7176,14 +7283,14 @@
 
     if-eqz v0, :cond_1
 
-    .line 2629
+    .line 2654
     iget-object p1, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mFileName:Lcom/motorola/camera/saving/FileName;
 
     invoke-virtual {p1}, Lcom/motorola/camera/saving/FileName;->getName()Ljava/lang/String;
 
     move-result-object p1
 
-    .line 2631
+    .line 2656
     :cond_1
     if-eqz p1, :cond_2
 
@@ -7214,7 +7321,7 @@
 
     if-eqz v0, :cond_3
 
-    .line 2634
+    .line 2659
     iget-object p0, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
     iget-object p0, p0, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->mCaptureRecord:Lcom/motorola/camera/fsm/camera/record/CaptureRecord;
@@ -7225,7 +7332,7 @@
 
     move-result-object p1
 
-    .line 2636
+    .line 2661
     :cond_3
     return-object p1
 .end method
@@ -7243,7 +7350,7 @@
         }
     .end annotation
 
-    .line 557
+    .line 559
     if-nez p0, :cond_0
 
     invoke-static {}, Ljava/util/Collections;->emptySet()Ljava/util/Set;
@@ -7252,7 +7359,7 @@
 
     return-object p0
 
-    .line 558
+    .line 560
     :cond_0
     if-eqz p1, :cond_1
 
@@ -7263,7 +7370,7 @@
     :cond_1
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->REQ_KEY_CACHE:Ljava/util/Map;
 
-    .line 559
+    .line 561
     :goto_0
     invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -7271,26 +7378,26 @@
 
     check-cast v1, Ljava/util/Set;
 
-    .line 560
+    .line 562
     if-eqz v1, :cond_2
 
     return-object v1
 
-    .line 561
+    .line 563
     :cond_2
     new-instance v1, Ljava/util/HashSet;
 
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 
-    .line 562
+    .line 564
     nop
 
-    .line 564
+    .line 566
     const/4 v2, 0x0
 
     if-eqz p1, :cond_3
 
-    .line 565
+    .line 567
     :try_start_0
     invoke-virtual {p0}, Landroid/hardware/camera2/CameraCharacteristics;->getAvailableSessionKeys()Ljava/util/List;
 
@@ -7298,20 +7405,20 @@
 
     goto :goto_1
 
-    .line 566
+    .line 568
     :cond_3
     invoke-virtual {p0}, Landroid/hardware/camera2/CameraCharacteristics;->getAvailableCaptureRequestKeys()Ljava/util/List;
 
     move-result-object v3
 
-    .line 567
+    .line 569
     :goto_1
     if-eqz v3, :cond_5
 
-    .line 568
+    .line 570
     nop
 
-    .line 569
+    .line 571
     const/4 v2, 0x1
 
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -7331,7 +7438,7 @@
 
     check-cast v4, Landroid/hardware/camera2/CaptureRequest$Key;
 
-    .line 570
+    .line 572
     if-eqz v4, :cond_4
 
     invoke-virtual {v4}, Landroid/hardware/camera2/CaptureRequest$Key;->getName()Ljava/lang/String;
@@ -7340,7 +7447,7 @@
 
     if-eqz v5, :cond_4
 
-    .line 571
+    .line 573
     invoke-virtual {v4}, Landroid/hardware/camera2/CaptureRequest$Key;->getName()Ljava/lang/String;
 
     move-result-object v4
@@ -7349,23 +7456,23 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 573
+    .line 575
     :cond_4
     goto :goto_2
 
-    .line 575
+    .line 577
     :catchall_0
     move-exception v3
 
     :cond_5
     nop
 
-    .line 576
+    .line 578
     invoke-static {v1}, Ljava/util/Collections;->unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;
 
     move-result-object v1
 
-    .line 577
+    .line 579
     if-eqz v2, :cond_7
 
     if-eqz p1, :cond_6
@@ -7376,11 +7483,11 @@
 
     if-nez p1, :cond_7
 
-    .line 578
+    .line 580
     :cond_6
     invoke-interface {v0, p0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 580
+    .line 582
     :cond_7
     return-object v1
 .end method
@@ -7388,16 +7495,16 @@
 .method private static getOrComputeDecision(Lcom/motorola/camera/fsm/camera/record/CaptureRecord;Lcom/motorola/camera/mcf/Mcf$SceneMode;ZZ)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
     .locals 5
 
-    .line 421
+    .line 423
     if-nez p0, :cond_1
 
-    .line 422
+    .line 424
     nop
 
-    .line 423
+    .line 425
     if-nez p1, :cond_0
 
-    .line 425
+    .line 427
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/mcfmanagers/SceneModeManager;->getCurrentScene()Lcom/motorola/camera/mcf/Mcf$SceneMode;
 
@@ -7405,7 +7512,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 426
+    .line 428
     :goto_0
     goto :goto_1
 
@@ -7414,7 +7521,7 @@
 
     goto :goto_0
 
-    .line 428
+    .line 430
     :cond_0
     :goto_1
     invoke-static {p1, p2, p3}, Lcom/motorola/camera/custom/CustomImagingBridge;->resolveDecision(Lcom/motorola/camera/mcf/Mcf$SceneMode;ZZ)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
@@ -7423,18 +7530,18 @@
 
     return-object p0
 
-    .line 430
+    .line 432
     :cond_1
     invoke-static {p0}, Lcom/motorola/camera/custom/CustomImagingBridge;->captureKey(Lcom/motorola/camera/fsm/camera/record/CaptureRecord;)J
 
     move-result-wide v0
 
-    .line 431
+    .line 433
     sget-object v2, Lcom/motorola/camera/custom/CustomImagingBridge;->SHOT_CACHE:Ljava/util/Map;
 
     monitor-enter v2
 
-    .line 432
+    .line 434
     :try_start_1
     sget-object v3, Lcom/motorola/camera/custom/CustomImagingBridge;->RECORD_DECISIONS:Ljava/util/Map;
 
@@ -7444,15 +7551,15 @@
 
     check-cast v3, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
 
-    .line 433
+    .line 435
     if-eqz v3, :cond_2
 
-    .line 434
+    .line 436
     monitor-exit v2
 
     return-object v3
 
-    .line 436
+    .line 438
     :cond_2
     sget-object v3, Lcom/motorola/camera/custom/CustomImagingBridge;->SHOT_CACHE:Ljava/util/Map;
 
@@ -7466,42 +7573,42 @@
 
     check-cast v3, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
 
-    .line 437
+    .line 439
     if-eqz v3, :cond_3
 
-    .line 438
+    .line 440
     sget-object p1, Lcom/motorola/camera/custom/CustomImagingBridge;->RECORD_DECISIONS:Ljava/util/Map;
 
     invoke-interface {p1, p0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 439
+    .line 441
     monitor-exit v2
 
     return-object v3
 
-    .line 441
+    .line 443
     :cond_3
     nop
 
-    .line 442
+    .line 444
     nop
 
-    .line 443
+    .line 445
     instance-of v3, p0, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;
 
     if-eqz v3, :cond_5
 
-    .line 444
+    .line 446
     move-object v3, p0
 
     check-cast v3, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;
 
-    .line 445
+    .line 447
     if-nez p1, :cond_4
 
     iget-object p1, v3, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mSceneMode:Lcom/motorola/camera/mcf/Mcf$SceneMode;
 
-    .line 446
+    .line 448
     :cond_4
     iget-boolean v3, v3, Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;->mIsFlash:Z
     :try_end_1
@@ -7511,11 +7618,11 @@
 
     const/4 p2, 0x1
 
-    .line 448
+    .line 450
     :cond_5
     if-nez p1, :cond_6
 
-    .line 450
+    .line 452
     :try_start_2
     invoke-static {}, Lcom/motorola/camera/mcfmanagers/SceneModeManager;->getCurrentScene()Lcom/motorola/camera/mcf/Mcf$SceneMode;
 
@@ -7523,7 +7630,7 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    .line 451
+    .line 453
     :goto_2
     goto :goto_3
 
@@ -7532,7 +7639,7 @@
 
     goto :goto_2
 
-    .line 453
+    .line 455
     :cond_6
     :goto_3
     :try_start_3
@@ -7540,12 +7647,12 @@
 
     move-result-object p1
 
-    .line 454
+    .line 456
     sget-object p2, Lcom/motorola/camera/custom/CustomImagingBridge;->RECORD_DECISIONS:Ljava/util/Map;
 
     invoke-interface {p2, p0, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 455
+    .line 457
     sget-object p0, Lcom/motorola/camera/custom/CustomImagingBridge;->SHOT_CACHE:Ljava/util/Map;
 
     invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -7554,12 +7661,12 @@
 
     invoke-interface {p0, p2, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 456
+    .line 458
     monitor-exit v2
 
     return-object p1
 
-    .line 457
+    .line 459
     :catchall_2
     move-exception p0
 
@@ -7573,7 +7680,7 @@
 .method private static getOrResolveForContainer(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
     .locals 3
 
-    .line 461
+    .line 463
     const/4 v0, 0x0
 
     if-eqz p0, :cond_0
@@ -7582,18 +7689,18 @@
 
     if-eqz v1, :cond_0
 
-    .line 462
+    .line 464
     iget-object p0, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
     iget-object p0, p0, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->mCaptureRecord:Lcom/motorola/camera/fsm/camera/record/CaptureRecord;
 
     goto :goto_0
 
-    .line 463
+    .line 465
     :cond_0
     move-object p0, v0
 
-    .line 464
+    .line 466
     :goto_0
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFlashExpectedSafe()Z
 
@@ -7613,7 +7720,7 @@
 .method static getProfileShortLabel(Landroid/content/Context;I)Ljava/lang/String;
     .locals 4
 
-    .line 284
+    .line 286
     if-eqz p0, :cond_0
 
     goto :goto_0
@@ -7621,16 +7728,16 @@
     :cond_0
     sget-object p0, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
 
-    .line 285
+    .line 287
     :goto_0
     nop
 
-    .line 286
+    .line 288
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 287
+    .line 289
     const/4 v0, 0x0
 
     move v1, v0
@@ -7642,7 +7749,7 @@
 
     if-ge v1, v2, :cond_2
 
-    .line 288
+    .line 290
     sget-object v2, Lcom/motorola/camera/custom/CustomImagingBridge;->PROFILE_VALUES:[Ljava/lang/CharSequence;
 
     aget-object v2, v2, v1
@@ -7653,13 +7760,13 @@
 
     if-eqz v2, :cond_1
 
-    .line 289
+    .line 291
     nop
 
-    .line 290
+    .line 292
     goto :goto_2
 
-    .line 287
+    .line 289
     :cond_1
     add-int/lit8 v1, v1, 0x1
 
@@ -7668,16 +7775,16 @@
     :cond_2
     move v1, v0
 
-    .line 293
+    .line 295
     :goto_2
     if-eqz p0, :cond_4
 
-    .line 294
+    .line 296
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
 
-    .line 295
+    .line 297
     if-eqz p1, :cond_3
 
     const-string v2, "array"
@@ -7697,28 +7804,28 @@
     :cond_3
     move p0, v0
 
-    .line 296
+    .line 298
     :goto_3
     if-eqz p0, :cond_4
 
-    .line 297
+    .line 299
     invoke-virtual {p1, p0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 298
+    .line 300
     if-eqz p0, :cond_4
 
     array-length p1, p0
 
     if-ge v1, p1, :cond_4
 
-    .line 299
+    .line 301
     aget-object p0, p0, v1
 
     return-object p0
 
-    .line 303
+    .line 305
     :cond_4
     sget-object p0, Lcom/motorola/camera/custom/CustomImagingBridge;->PROFILE_LABELS:[Ljava/lang/CharSequence;
 
@@ -7728,14 +7835,14 @@
 
     move-result-object p0
 
-    .line 304
+    .line 306
     const/16 p1, 0x28
 
     invoke-virtual {p0, p1}, Ljava/lang/String;->indexOf(I)I
 
     move-result p1
 
-    .line 305
+    .line 307
     if-lez p1, :cond_5
 
     invoke-virtual {p0, v0, p1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
@@ -7753,7 +7860,7 @@
 .method public static getSelectedProfile()I
     .locals 4
 
-    .line 310
+    .line 312
     const/4 v0, 0x0
 
     :try_start_0
@@ -7761,12 +7868,12 @@
 
     move-result-object v1
 
-    .line 311
+    .line 313
     if-nez v1, :cond_0
 
     return v0
 
-    .line 312
+    .line 314
     :cond_0
     const-string v2, "com.motorola.camera.post_processing_profile"
 
@@ -7784,11 +7891,11 @@
 
     return v0
 
-    .line 313
+    .line 315
     :catchall_0
     move-exception v1
 
-    .line 314
+    .line 316
     return v0
 .end method
 
@@ -7800,24 +7907,24 @@
         }
     .end annotation
 
-    .line 1279
+    .line 1291
     invoke-static {p0}, Lcom/motorola/camera/custom/CustomImagingBridge;->toByteArray(Ljava/nio/ByteBuffer;)[B
 
     move-result-object p0
 
-    .line 1280
+    .line 1292
     invoke-static {p0}, Lcom/motorola/camera/custom/CustomImagingBridge;->decodeMutable([B)Landroid/graphics/Bitmap;
 
     move-result-object v1
 
-    .line 1281
+    .line 1293
     const/4 v0, 0x0
 
     if-nez v1, :cond_0
 
     return-object v0
 
-    .line 1283
+    .line 1295
     :cond_0
     :try_start_0
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->isMutable()Z
@@ -7828,13 +7935,13 @@
 
     if-nez v2, :cond_1
 
-    .line 1297
+    .line 1309
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1283
+    .line 1295
     return-object v0
 
-    .line 1284
+    .line 1296
     :cond_1
     :try_start_1
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->hasGainmap()Z
@@ -7852,7 +7959,7 @@
     :cond_2
     move-object v2, v0
 
-    .line 1285
+    .line 1297
     :goto_0
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -7862,7 +7969,7 @@
 
     move-result v5
 
-    .line 1286
+    .line 1298
     invoke-static {v1, v4}, Lcom/motorola/camera/custom/CustomImagingBridge;->bitmapSurface(Landroid/graphics/Bitmap;I)Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;
 
     move-result-object v3
@@ -7885,23 +7992,23 @@
 
     if-nez p1, :cond_3
 
-    .line 1297
+    .line 1309
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1286
+    .line 1298
     return-object v0
 
-    .line 1287
+    .line 1299
     :cond_3
     :try_start_2
     invoke-static {v2, v7, v8}, Lcom/motorola/camera/custom/CustomImagingBridge;->adaptGainmap(Landroid/graphics/Gainmap;II)V
 
-    .line 1288
+    .line 1300
     if-eqz v2, :cond_4
 
     invoke-virtual {v1, v2}, Landroid/graphics/Bitmap;->setGainmap(Landroid/graphics/Gainmap;)V
 
-    .line 1289
+    .line 1301
     :cond_4
     new-instance p1, Ljava/io/ByteArrayOutputStream;
 
@@ -7909,7 +8016,7 @@
 
     invoke-direct {p1, p2}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
 
-    .line 1290
+    .line 1302
     sget-object p2, Landroid/graphics/Bitmap$CompressFormat;->JPEG:Landroid/graphics/Bitmap$CompressFormat;
 
     const/16 p3, 0x62
@@ -7922,20 +8029,20 @@
 
     if-nez p2, :cond_5
 
-    .line 1297
+    .line 1309
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1290
+    .line 1302
     return-object v0
 
-    .line 1291
+    .line 1303
     :cond_5
     :try_start_3
     invoke-virtual {p1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object p1
 
-    .line 1292
+    .line 1304
     new-instance p2, Lcom/motorola/camera/photometadata/PhotoMetadata;
 
     new-instance p3, Ljava/io/ByteArrayInputStream;
@@ -7944,14 +8051,14 @@
 
     invoke-direct {p2, p3}, Lcom/motorola/camera/photometadata/PhotoMetadata;-><init>(Ljava/io/InputStream;)V
 
-    .line 1293
+    .line 1305
     new-instance p0, Ljava/io/ByteArrayOutputStream;
 
     array-length p3, p1
 
     invoke-direct {p0, p3}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
 
-    .line 1294
+    .line 1306
     new-instance p3, Ljava/io/ByteArrayInputStream;
 
     invoke-direct {p3, p1}, Ljava/io/ByteArrayInputStream;-><init>([B)V
@@ -7960,7 +8067,7 @@
 
     invoke-virtual {p2, p3, p0, v0}, Lcom/motorola/camera/photometadata/PhotoMetadata;->saveJpegAttributes(Ljava/io/InputStream;Ljava/io/OutputStream;Z)V
 
-    .line 1295
+    .line 1307
     if-nez v2, :cond_6
 
     invoke-virtual {p0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
@@ -7980,14 +8087,14 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 1297
+    .line 1309
     :goto_1
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1295
+    .line 1307
     return-object p0
 
-    .line 1297
+    .line 1309
     :catchall_0
     move-exception v0
 
@@ -7995,14 +8102,14 @@
 
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1298
+    .line 1310
     throw p0
 .end method
 
 .method public static gradePixelBufferStrips([IIIIII)Z
     .locals 6
 
-    .line 1430
+    .line 1442
     if-eqz p0, :cond_2
 
     if-lez p1, :cond_2
@@ -8015,7 +8122,7 @@
 
     goto :goto_0
 
-    .line 1431
+    .line 1443
     :cond_0
     array-length v0, p0
 
@@ -8027,7 +8134,7 @@
 
     return p0
 
-    .line 1432
+    .line 1444
     :cond_1
     new-instance v0, Lcom/motorola/camera/custom/CustomImagingBridge$4;
 
@@ -8051,7 +8158,7 @@
 
     return p0
 
-    .line 1430
+    .line 1442
     :cond_2
     :goto_0
     const/4 p0, 0x1
@@ -8062,7 +8169,7 @@
 .method private static gradeSurfaceInBatches(Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;IIIILcom/motorola/camera/custom/CustomImagingBridge$StripPixelProcessor;)Z
     .locals 26
 
-    .line 1353
+    .line 1365
     move-object/from16 v0, p0
 
     move/from16 v1, p2
@@ -8083,7 +8190,7 @@
 
     goto/16 :goto_8
 
-    .line 1354
+    .line 1366
     :cond_0
     const/4 v4, 0x0
 
@@ -8093,33 +8200,33 @@
 
     move-result v5
 
-    .line 1356
+    .line 1368
     new-instance v6, Ljava/util/ArrayList;
 
     const/4 v7, 0x4
 
     invoke-direct {v6, v7}, Ljava/util/ArrayList;-><init>(I)V
 
-    .line 1357
+    .line 1369
     new-instance v8, Ljava/util/ArrayList;
 
     invoke-direct {v8, v7}, Ljava/util/ArrayList;-><init>(I)V
 
-    .line 1358
+    .line 1370
     new-instance v9, Ljava/util/ArrayList;
 
     invoke-direct {v9, v7}, Ljava/util/ArrayList;-><init>(I)V
 
-    .line 1359
+    .line 1371
     nop
 
-    .line 1360
+    .line 1372
     nop
 
-    .line 1361
+    .line 1373
     nop
 
-    .line 1363
+    .line 1375
     move v13, v1
 
     move v11, v4
@@ -8131,21 +8238,21 @@
     :goto_0
     if-ge v11, v1, :cond_9
 
-    .line 1364
+    .line 1376
     sub-int v15, v1, v11
 
     invoke-static {v2, v15}, Ljava/lang/Math;->min(II)I
 
     move-result v15
 
-    .line 1365
+    .line 1377
     sub-int v10, v11, v5
 
     invoke-static {v4, v10}, Ljava/lang/Math;->max(II)I
 
     move-result v10
 
-    .line 1366
+    .line 1378
     const/16 v22, 0x1
 
     add-int v3, v11, v15
@@ -8156,52 +8263,52 @@
 
     move-result v7
 
-    .line 1367
+    .line 1379
     sub-int v4, v7, v10
 
-    .line 1368
+    .line 1380
     sub-int v16, v11, v10
 
     mul-int v2, v16, p1
 
-    .line 1369
+    .line 1381
     move/from16 v24, v14
 
     mul-int v14, p1, v4
 
     new-array v14, v14, [I
 
-    .line 1370
+    .line 1382
     move/from16 v25, v5
 
     const/4 v5, 0x0
 
     invoke-interface {v0, v10, v4, v14, v5}, Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;->readRows(II[II)V
 
-    .line 1372
+    .line 1384
     if-eqz v12, :cond_2
 
     add-int v5, v13, v24
 
     if-ge v10, v5, :cond_2
 
-    .line 1373
+    .line 1385
     invoke-static {v10, v13}, Ljava/lang/Math;->max(II)I
 
     move-result v16
 
-    .line 1374
+    .line 1386
     invoke-static {v7, v5}, Ljava/lang/Math;->min(II)I
 
     move-result v5
 
-    .line 1375
+    .line 1387
     sub-int v5, v5, v16
 
-    .line 1376
+    .line 1388
     if-lez v5, :cond_1
 
-    .line 1377
+    .line 1389
     sub-int v7, v16, v13
 
     mul-int v7, v7, p1
@@ -8218,34 +8325,34 @@
 
     goto :goto_1
 
-    .line 1376
+    .line 1388
     :cond_1
     move/from16 v20, v4
 
     goto :goto_1
 
-    .line 1372
+    .line 1384
     :cond_2
     move/from16 v20, v4
 
-    .line 1383
+    .line 1395
     :goto_1
     invoke-interface {v6, v14}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1384
+    .line 1396
     filled-new-array {v11, v15, v2}, [I
 
     move-result-object v2
 
     invoke-interface {v8, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1385
+    .line 1397
     nop
 
-    .line 1386
+    .line 1398
     nop
 
-    .line 1387
+    .line 1399
     sget-object v2, Lcom/motorola/camera/custom/CustomImagingBridge;->LUT_POOL:Ljava/util/concurrent/ExecutorService;
 
     new-instance v16, Lcom/motorola/camera/custom/CustomImagingBridge$$ExternalSyntheticLambda1;
@@ -8268,7 +8375,7 @@
 
     invoke-interface {v9, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1390
+    .line 1402
     invoke-interface {v6}, Ljava/util/List;->size()I
 
     move-result v2
@@ -8290,43 +8397,43 @@
     :goto_2
     move/from16 v2, v22
 
-    .line 1391
+    .line 1403
     :goto_3
     if-eqz v2, :cond_8
 
-    .line 1392
+    .line 1404
     nop
 
-    .line 1393
+    .line 1405
     nop
 
-    .line 1394
+    .line 1406
     nop
 
-    .line 1395
+    .line 1407
     nop
 
-    .line 1396
+    .line 1408
     if-ge v3, v1, :cond_5
 
     if-lez v25, :cond_5
 
-    .line 1397
+    .line 1409
     move/from16 v2, v25
 
     invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
 
     move-result v5
 
-    .line 1398
+    .line 1410
     sub-int/2addr v3, v5
 
-    .line 1399
+    .line 1411
     mul-int v7, p1, v5
 
     new-array v7, v7, [I
 
-    .line 1400
+    .line 1412
     const/4 v10, 0x0
 
     invoke-interface {v0, v3, v5, v7, v10}, Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;->readRows(II[II)V
@@ -8339,11 +8446,11 @@
 
     goto :goto_4
 
-    .line 1396
+    .line 1408
     :cond_5
     move/from16 v2, v25
 
-    .line 1402
+    .line 1414
     const/4 v12, 0x0
 
     const/4 v14, 0x0
@@ -8360,7 +8467,7 @@
 
     if-ge v5, v3, :cond_7
 
-    .line 1404
+    .line 1416
     :try_start_0
     invoke-interface {v9, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -8373,17 +8480,17 @@
     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_1
     .catch Ljava/util/concurrent/ExecutionException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 1413
+    .line 1425
     nop
 
-    .line 1414
+    .line 1426
     invoke-interface {v8, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v3
 
     check-cast v3, [I
 
-    .line 1415
+    .line 1427
     const/16 v23, 0x0
 
     aget v7, v3, v23
@@ -8402,16 +8509,16 @@
 
     invoke-interface {v0, v7, v10, v15, v3}, Lcom/motorola/camera/custom/CustomImagingBridge$PixelSurface;->writeRows(II[II)V
 
-    .line 1402
+    .line 1414
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_5
 
-    .line 1411
+    .line 1423
     :catch_0
     move-exception v0
 
-    .line 1412
+    .line 1424
     new-instance v1, Ljava/lang/RuntimeException;
 
     invoke-virtual {v0}, Ljava/util/concurrent/ExecutionException;->getCause()Ljava/lang/Throwable;
@@ -8422,11 +8529,11 @@
 
     throw v1
 
-    .line 1405
+    .line 1417
     :catch_1
     move-exception v0
 
-    .line 1406
+    .line 1418
     add-int/lit8 v5, v5, 0x1
 
     :goto_6
@@ -8436,7 +8543,7 @@
 
     if-ge v5, v0, :cond_6
 
-    .line 1407
+    .line 1419
     invoke-interface {v9, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -8447,14 +8554,14 @@
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/Future;->cancel(Z)Z
 
-    .line 1406
+    .line 1418
     add-int/lit8 v5, v5, 0x1
 
     const/16 v22, 0x1
 
     goto :goto_6
 
-    .line 1409
+    .line 1421
     :cond_6
     invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
 
@@ -8462,33 +8569,33 @@
 
     invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
 
-    .line 1410
+    .line 1422
     const/16 v23, 0x0
 
     return v23
 
-    .line 1417
+    .line 1429
     :cond_7
     const/16 v23, 0x0
 
-    .line 1418
+    .line 1430
     nop
 
-    .line 1419
+    .line 1431
     nop
 
-    .line 1420
+    .line 1432
     invoke-interface {v6}, Ljava/util/List;->clear()V
 
-    .line 1421
+    .line 1433
     invoke-interface {v8}, Ljava/util/List;->clear()V
 
-    .line 1422
+    .line 1434
     invoke-interface {v9}, Ljava/util/List;->clear()V
 
     goto :goto_7
 
-    .line 1391
+    .line 1403
     :cond_8
     move/from16 v2, v25
 
@@ -8496,7 +8603,7 @@
 
     move/from16 v14, v24
 
-    .line 1363
+    .line 1375
     :goto_7
     add-int v11, v11, p3
 
@@ -8510,13 +8617,13 @@
 
     goto/16 :goto_0
 
-    .line 1425
+    .line 1437
     :cond_9
     const/16 v22, 0x1
 
     return v22
 
-    .line 1353
+    .line 1365
     :cond_a
     const/16 v22, 0x1
 
@@ -8527,14 +8634,14 @@
 .method public static initPostProcPreference(Landroidx/preference/PreferenceFragmentCompat;)V
     .locals 6
 
-    .line 256
+    .line 258
     const-string v0, "com.motorola.camera.post_processing_profile"
 
     if-nez p0, :cond_0
 
     return-void
 
-    .line 258
+    .line 260
     :cond_0
     :try_start_0
     invoke-virtual {p0, v0}, Landroidx/preference/PreferenceFragmentCompat;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
@@ -8543,12 +8650,12 @@
 
     check-cast v1, Landroidx/preference/ListPreference;
 
-    .line 259
+    .line 261
     if-nez v1, :cond_1
 
     return-void
 
-    .line 260
+    .line 262
     :cond_1
     invoke-virtual {p0}, Landroidx/preference/PreferenceFragmentCompat;->getContext()Landroid/content/Context;
 
@@ -8565,19 +8672,19 @@
     :cond_2
     sget-object p0, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
 
-    .line 261
+    .line 263
     :goto_0
     sget-object v2, Lcom/motorola/camera/custom/CustomImagingBridge;->PROFILE_LABELS:[Ljava/lang/CharSequence;
 
-    .line 262
+    .line 264
     if-eqz p0, :cond_4
 
-    .line 263
+    .line 265
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v3
 
-    .line 264
+    .line 266
     if-eqz v3, :cond_3
 
     const-string v4, "port_postproc_entries"
@@ -8597,16 +8704,16 @@
     :cond_3
     const/4 p0, 0x0
 
-    .line 265
+    .line 267
     :goto_1
     if-eqz p0, :cond_4
 
-    .line 266
+    .line 268
     invoke-virtual {v3, p0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
 
     move-result-object p0
 
-    .line 267
+    .line 269
     if-eqz p0, :cond_4
 
     array-length v3, p0
@@ -8617,26 +8724,26 @@
 
     if-ne v3, v4, :cond_4
 
-    .line 268
+    .line 270
     move-object v2, p0
 
-    .line 272
+    .line 274
     :cond_4
     invoke-virtual {v1, v2}, Landroidx/preference/ListPreference;->setEntries([Ljava/lang/CharSequence;)V
 
-    .line 273
+    .line 275
     sget-object p0, Lcom/motorola/camera/custom/CustomImagingBridge;->PROFILE_VALUES:[Ljava/lang/CharSequence;
 
     iput-object p0, v1, Landroidx/preference/ListPreference;->mEntryValues:[Ljava/lang/CharSequence;
 
-    .line 274
+    .line 276
     invoke-static {}, Lcom/motorola/camera/settings/PersistBehavior;->getPreferences()Landroid/content/SharedPreferences;
 
     move-result-object p0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 275
+    .line 277
     const-string v2, "0"
 
     if-eqz p0, :cond_5
@@ -8651,14 +8758,14 @@
 
     move-result p0
 
-    .line 276
+    .line 278
     invoke-static {p0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v0
 
     invoke-virtual {v1, v0}, Landroidx/preference/ListPreference;->setValue(Ljava/lang/String;)V
 
-    .line 277
+    .line 279
     invoke-static {p0}, Lcom/motorola/camera/custom/ScenePostProcSelector;->isProtectedProfile(I)Z
 
     move-result p0
@@ -8667,21 +8774,21 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 280
+    .line 282
     goto :goto_2
 
-    .line 278
+    .line 280
     :catchall_0
     move-exception p0
 
-    .line 279
+    .line 281
     const-string v0, "CustomImagingBridge"
 
     const-string v1, "initPostProcPreference failed"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 281
+    .line 283
     :goto_2
     return-void
 .end method
@@ -8689,10 +8796,10 @@
 .method public static initializeEffects(Landroid/content/Context;)V
     .locals 3
 
-    .line 98
+    .line 100
     sput-object p0, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
 
-    .line 99
+    .line 101
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->getSelectedProfile()I
 
     move-result v0
@@ -8703,33 +8810,33 @@
 
     invoke-static {v0}, Lcom/motorola/camera/custom/LiveLookPreview;->setProfilePaused(Z)V
 
-    .line 100
+    .line 102
     invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
 
     move-result-object p0
 
-    .line 101
+    .line 103
     new-instance v0, Ljava/io/File;
 
-    const-string v1, "look-shader-v2-2.1.0"
+    const-string v1, "look-shader-v2-2.1.1"
 
     invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 102
+    .line 104
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
     move-result v1
 
     if-nez v1, :cond_2
 
-    .line 103
+    .line 105
     new-instance v1, Ljava/io/File;
 
     const-string v2, "shader-cache.bin"
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 105
+    .line 107
     :try_start_0
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
@@ -8748,15 +8855,15 @@
     :try_end_0
     .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 108
+    .line 110
     :cond_1
     goto :goto_0
 
-    .line 106
+    .line 108
     :catch_0
     move-exception p0
 
-    .line 110
+    .line 112
     :cond_2
     :goto_0
     return-void
@@ -8765,7 +8872,7 @@
 .method public static isCustomLutActive()Z
     .locals 1
 
-    .line 814
+    .line 825
     const/4 v0, 0x0
 
     invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->resolveDecisionForActiveScene(Z)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
@@ -8782,7 +8889,7 @@
 .method public static isCustomLutActive(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)Z
     .locals 1
 
-    .line 818
+    .line 829
     if-eqz p0, :cond_0
 
     iget-object v0, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
@@ -8797,12 +8904,12 @@
 
     if-eqz v0, :cond_0
 
-    .line 819
+    .line 830
     const/4 p0, 0x0
 
     return p0
 
-    .line 821
+    .line 832
     :cond_0
     invoke-static {p0}, Lcom/motorola/camera/custom/CustomImagingBridge;->getOrResolveForContainer(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
 
@@ -8818,7 +8925,7 @@
 .method private static isFlashExpectedSafe()Z
     .locals 1
 
-    .line 341
+    .line 343
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/mcfmanagers/SceneModeManager;->isFlashExpected()Z
 
@@ -8828,11 +8935,11 @@
 
     return v0
 
-    .line 342
+    .line 344
     :catchall_0
     move-exception v0
 
-    .line 343
+    .line 345
     const/4 v0, 0x0
 
     return v0
@@ -8841,7 +8948,7 @@
 .method private static isFrontCameraId(Ljava/lang/String;)Z
     .locals 1
 
-    .line 2555
+    .line 2580
     const-string v0, "1"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -8854,7 +8961,7 @@
 
     return p0
 
-    .line 2557
+    .line 2582
     :cond_0
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/settings/SettingsHelper;->isCurrentFrontCamera()Z
@@ -8865,11 +8972,11 @@
 
     return p0
 
-    .line 2558
+    .line 2583
     :catchall_0
     move-exception p0
 
-    .line 2559
+    .line 2584
     const/4 p0, 0x0
 
     return p0
@@ -8878,27 +8985,27 @@
 .method public static isHdr10AvailableForCurrentFps()Z
     .locals 8
 
-    .line 2304
+    .line 2329
     const/4 v0, 0x1
 
     :try_start_0
     const-class v1, Lcom/motorola/camera/settings/SettingsManager;
 
-    .line 2305
+    .line 2330
     const-string v2, "VIDEO_FRAME_RATE"
 
     invoke-virtual {v1, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v2
 
-    .line 2306
+    .line 2331
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v2
 
-    .line 2307
+    .line 2332
     const-string v4, "get"
 
     new-array v5, v0, [Ljava/lang/Class;
@@ -8923,10 +9030,10 @@
 
     move-result-object v1
 
-    .line 2308
+    .line 2333
     if-eqz v1, :cond_0
 
-    .line 2309
+    .line 2334
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -8941,12 +9048,12 @@
 
     move-result-object v1
 
-    .line 2310
+    .line 2335
     instance-of v2, v1, Ljava/lang/Integer;
 
     if-eqz v2, :cond_0
 
-    .line 2311
+    .line 2336
     check-cast v1, Ljava/lang/Integer;
 
     invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
@@ -8963,40 +9070,40 @@
 
     return v0
 
-    .line 2314
+    .line 2339
     :catchall_0
     move-exception v1
 
     :cond_0
     nop
 
-    .line 2315
+    .line 2340
     return v0
 .end method
 
 .method private static isRealtimeTimestampClock(Ljava/lang/String;)Z
     .locals 2
 
-    .line 2564
+    .line 2589
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
     return v0
 
-    .line 2566
+    .line 2591
     :cond_0
     :try_start_0
     invoke-static {p0}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object p0
 
-    .line 2567
+    .line 2592
     if-nez p0, :cond_1
 
     return v0
 
-    .line 2568
+    .line 2593
     :cond_1
     sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_TIMESTAMP_SOURCE:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
@@ -9006,7 +9113,7 @@
 
     check-cast p0, Ljava/lang/Integer;
 
-    .line 2569
+    .line 2594
     if-eqz p0, :cond_2
 
     invoke-virtual {p0}, Ljava/lang/Integer;->intValue()I
@@ -9024,18 +9131,18 @@
     :cond_2
     return v0
 
-    .line 2570
+    .line 2595
     :catchall_0
     move-exception p0
 
-    .line 2571
+    .line 2596
     return v0
 .end method
 
 .method private static isUiSpecialModeSafe()Z
     .locals 2
 
-    .line 349
+    .line 351
     const/4 v0, 0x0
 
     :try_start_0
@@ -9059,18 +9166,18 @@
     :cond_1
     return v0
 
-    .line 350
+    .line 352
     :catchall_0
     move-exception v1
 
-    .line 351
+    .line 353
     return v0
 .end method
 
 .method static synthetic lambda$applyCustomLutIfEnabled$0(II[F[FIIZZZFZI[IIII)V
     .locals 16
 
-    .line 1122
+    .line 1133
     move/from16 v4, p0
 
     move/from16 v5, p1
@@ -9111,7 +9218,7 @@
 .method static synthetic lambda$applyCustomLutIfEnabled$1(III[IIII)V
     .locals 1
 
-    .line 1127
+    .line 1138
     move-object v0, p3
 
     move p3, p0
@@ -9138,7 +9245,7 @@
 .method static synthetic lambda$applyLook$2(Lcom/motorola/camera/custom/LookFilterEngine;I[IIII)V
     .locals 0
 
-    .line 1305
+    .line 1317
     const/4 p5, 0x0
 
     mul-int/2addr p3, p4
@@ -9151,7 +9258,7 @@
 .method static synthetic lambda$applyLook$3(Lcom/motorola/camera/custom/LookOptics;[IIII)V
     .locals 0
 
-    .line 1313
+    .line 1325
     invoke-virtual {p0, p1, p3, p4}, Lcom/motorola/camera/custom/LookOptics;->apply([III)V
 
     return-void
@@ -9160,7 +9267,7 @@
 .method static synthetic lambda$exportCleanBayerJpeg$6([BIILandroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;Ljava/lang/String;Lcom/motorola/camera/storage/MediaFilePath;)V
     .locals 0
 
-    .line 1863
+    .line 1875
     invoke-static/range {p0 .. p7}, Lcom/motorola/camera/custom/CustomImagingBridge;->runCleanBayerExport([BIILandroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;Ljava/lang/String;Lcom/motorola/camera/storage/MediaFilePath;)V
 
     return-void
@@ -9169,7 +9276,7 @@
 .method static synthetic lambda$gradePixelBufferStrips$5(III[IIII)V
     .locals 1
 
-    .line 1443
+    .line 1455
     move-object v0, p3
 
     move p3, p0
@@ -9196,7 +9303,7 @@
 .method static synthetic lambda$gradeSurfaceInBatches$4(Lcom/motorola/camera/custom/CustomImagingBridge$StripPixelProcessor;[IIII)V
     .locals 0
 
-    .line 1388
+    .line 1400
     invoke-interface {p0, p1, p2, p3, p4}, Lcom/motorola/camera/custom/CustomImagingBridge$StripPixelProcessor;->processStrip([IIII)V
 
     return-void
@@ -9205,12 +9312,12 @@
 .method private static latestCompassForContainer(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Ljava/lang/String;Ljava/lang/String;)Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;
     .locals 1
 
-    .line 2641
+    .line 2666
     invoke-static {p0, p2}, Lcom/motorola/camera/custom/CustomImagingBridge;->extractTelemetryShotId(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 2642
+    .line 2667
     if-eqz p0, :cond_1
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
@@ -9221,7 +9328,7 @@
 
     goto :goto_0
 
-    .line 2643
+    .line 2668
     :cond_0
     sget-object p2, Lcom/motorola/camera/custom/CustomImagingBridge;->TELEMETRY_COMPASS_CACHE:Ljava/util/Map;
 
@@ -9255,7 +9362,7 @@
 
     return-object p0
 
-    .line 2642
+    .line 2667
     :cond_1
     :goto_0
     const/4 p0, 0x0
@@ -9275,24 +9382,24 @@
 
     monitor-enter v0
 
-    .line 123
+    .line 125
     :try_start_0
     sget-object v1, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
 
-    .line 124
+    .line 126
     if-eqz p0, :cond_3
 
     if-nez v1, :cond_0
 
     goto :goto_2
 
-    .line 125
+    .line 127
     :cond_0
     sget v2, Lcom/motorola/camera/custom/CustomImagingBridge;->loadedLook:I
 
     if-eq v2, p0, :cond_2
 
-    .line 126
+    .line 128
     invoke-virtual {v1}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v1
@@ -9327,7 +9434,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_2
 
-    .line 127
+    .line 129
     :try_start_1
     invoke-static {v1}, Lcom/motorola/camera/custom/LookFilterEngine;->read(Ljava/io/InputStream;)Lcom/motorola/camera/custom/LookFilterEngine;
 
@@ -9335,12 +9442,12 @@
 
     sput-object v2, Lcom/motorola/camera/custom/CustomImagingBridge;->cachedLook:Lcom/motorola/camera/custom/LookFilterEngine;
 
-    .line 128
+    .line 130
     sput p0, Lcom/motorola/camera/custom/CustomImagingBridge;->loadedLook:I
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 129
+    .line 131
     if-eqz v1, :cond_2
 
     :try_start_2
@@ -9350,7 +9457,7 @@
 
     goto :goto_1
 
-    .line 126
+    .line 128
     :catchall_0
     move-exception p0
 
@@ -9373,7 +9480,7 @@
     :goto_0
     throw p0
 
-    .line 131
+    .line 133
     :cond_2
     :goto_1
     sget-object p0, Lcom/motorola/camera/custom/CustomImagingBridge;->cachedLook:Lcom/motorola/camera/custom/LookFilterEngine;
@@ -9384,7 +9491,7 @@
 
     return-object p0
 
-    .line 124
+    .line 126
     :cond_3
     :goto_2
     monitor-exit v0
@@ -9393,7 +9500,7 @@
 
     return-object p0
 
-    .line 122
+    .line 124
     :catchall_2
     move-exception p0
 
@@ -9408,7 +9515,7 @@
 .method private static neutralize([FF)V
     .locals 4
 
-    .line 1266
+    .line 1278
     const/4 v0, 0x0
 
     aget v1, p0, v0
@@ -9437,7 +9544,7 @@
 
     add-float/2addr v1, v2
 
-    .line 1267
+    .line 1279
     nop
 
     :goto_0
@@ -9461,7 +9568,7 @@
 
     goto :goto_0
 
-    .line 1268
+    .line 1280
     :cond_0
     return-void
 .end method
@@ -9469,7 +9576,7 @@
 .method public static noteRawImageAvailable(JLjava/nio/ByteBuffer;)V
     .locals 14
 
-    .line 1514
+    .line 1526
     const-wide/16 v0, 0x0
 
     cmp-long v0, p0, v0
@@ -9480,19 +9587,19 @@
 
     goto :goto_2
 
-    .line 1516
+    .line 1528
     :cond_0
     :try_start_0
     invoke-virtual/range {p2 .. p2}, Ljava/nio/ByteBuffer;->duplicate()Ljava/nio/ByteBuffer;
 
     move-result-object v0
 
-    .line 1517
+    .line 1529
     invoke-virtual {v0}, Ljava/nio/ByteBuffer;->remaining()I
 
     move-result v1
 
-    .line 1518
+    .line 1530
     if-lez v1, :cond_3
 
     const/high16 v4, 0x2000000
@@ -9501,19 +9608,19 @@
 
     goto :goto_0
 
-    .line 1519
+    .line 1531
     :cond_1
     new-array v11, v1, [B
 
-    .line 1520
+    .line 1532
     invoke-virtual {v0, v11}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
 
-    .line 1521
+    .line 1533
     invoke-static {}, Lcom/motorola/camera/custom/MultiFrameBurstController;->activeCameraId()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1522
+    .line 1534
     if-nez v0, :cond_2
 
     invoke-static {}, Lcom/motorola/camera/settings/SettingsManager;->getCurrentCameraId()Ljava/lang/String;
@@ -9523,19 +9630,19 @@
     :cond_2
     move-object v1, v0
 
-    .line 1523
+    .line 1535
     const-wide/32 v4, 0x1fca055
 
     invoke-static {p0, p1, v4, v5}, Lcom/motorola/camera/custom/TelemetryCollector;->latestGyroExcursionRad(JJ)F
 
     move-result v8
 
-    .line 1525
+    .line 1537
     invoke-static {}, Lcom/motorola/camera/custom/MultiFrameBurstController;->currentSessionGeneration()I
 
     move-result v0
 
-    .line 1524
+    .line 1536
     const-wide/16 v4, 0x0
 
     const/4 v6, 0x0
@@ -9556,22 +9663,22 @@
 
     goto :goto_1
 
-    .line 1518
+    .line 1530
     :cond_3
     :goto_0
     return-void
 
-    .line 1527
+    .line 1539
     :catchall_0
     move-exception v0
 
     :goto_1
     nop
 
-    .line 1528
+    .line 1540
     return-void
 
-    .line 1514
+    .line 1526
     :cond_4
     :goto_2
     return-void
@@ -9580,14 +9687,14 @@
 .method public static noteZslCaptureCompleted(Landroid/hardware/camera2/CaptureRequest;Landroid/hardware/camera2/TotalCaptureResult;)V
     .locals 21
 
-    .line 1465
+    .line 1477
     move-object/from16 v0, p1
 
     if-nez v0, :cond_0
 
     return-void
 
-    .line 1467
+    .line 1479
     :cond_0
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/settings/SettingsHelper;->isVideoMode()Z
@@ -9596,7 +9703,7 @@
 
     if-eqz v1, :cond_1
 
-    .line 1468
+    .line 1480
     sget-object v1, Landroid/hardware/camera2/CaptureResult;->LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -9605,7 +9712,7 @@
 
     check-cast v1, Ljava/lang/String;
 
-    .line 1469
+    .line 1481
     if-eqz v1, :cond_1
 
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
@@ -9614,10 +9721,10 @@
 
     if-nez v2, :cond_1
 
-    .line 1470
+    .line 1482
     invoke-static {v1}, Lcom/motorola/camera/custom/VideoConfigHelper;->onVideoFramePhysicalCamera(Ljava/lang/String;)V
 
-    .line 1473
+    .line 1485
     :cond_1
     sget-object v1, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -9627,7 +9734,7 @@
 
     check-cast v1, Ljava/lang/Long;
 
-    .line 1474
+    .line 1486
     sget-object v2, Landroid/hardware/camera2/CaptureResult;->SENSOR_EXPOSURE_TIME:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v2}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -9636,7 +9743,7 @@
 
     check-cast v2, Ljava/lang/Long;
 
-    .line 1475
+    .line 1487
     sget-object v3, Landroid/hardware/camera2/CaptureResult;->SENSOR_SENSITIVITY:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v3}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -9645,7 +9752,7 @@
 
     check-cast v3, Ljava/lang/Integer;
 
-    .line 1476
+    .line 1488
     sget-object v4, Landroid/hardware/camera2/CaptureResult;->LENS_FOCAL_LENGTH:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v4}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -9654,7 +9761,7 @@
 
     check-cast v4, Ljava/lang/Float;
 
-    .line 1477
+    .line 1489
     if-eqz v1, :cond_b
 
     if-eqz v2, :cond_b
@@ -9665,28 +9772,28 @@
 
     goto/16 :goto_5
 
-    .line 1478
+    .line 1490
     :cond_2
     invoke-virtual {v1}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v7
 
-    .line 1479
+    .line 1491
     invoke-virtual {v2}, Ljava/lang/Long;->longValue()J
 
     move-result-wide v9
 
-    .line 1480
+    .line 1492
     invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
 
     move-result v11
 
-    .line 1481
+    .line 1493
     invoke-static {}, Lcom/motorola/camera/custom/MultiFrameBurstController;->activeCameraId()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 1482
+    .line 1494
     if-nez v1, :cond_3
 
     invoke-static {}, Lcom/motorola/camera/settings/SettingsManager;->getCurrentCameraId()Ljava/lang/String;
@@ -9696,7 +9803,7 @@
     :cond_3
     move-object v6, v1
 
-    .line 1483
+    .line 1495
     invoke-virtual {v4}, Ljava/lang/Float;->floatValue()F
 
     move-result v1
@@ -9705,12 +9812,12 @@
 
     move-result v12
 
-    .line 1484
+    .line 1496
     invoke-static {v7, v8, v9, v10}, Lcom/motorola/camera/custom/TelemetryCollector;->latestGyroExcursionRad(JJ)F
 
     move-result v13
 
-    .line 1485
+    .line 1497
     sget-object v1, Landroid/hardware/camera2/CaptureResult;->LENS_FOCUS_DISTANCE:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -9719,7 +9826,7 @@
 
     check-cast v1, Ljava/lang/Float;
 
-    .line 1486
+    .line 1498
     if-eqz v1, :cond_4
 
     invoke-virtual {v1}, Ljava/lang/Float;->floatValue()F
@@ -9744,7 +9851,7 @@
     :goto_0
     move/from16 v18, v1
 
-    .line 1487
+    .line 1499
     sget-object v1, Landroid/hardware/camera2/CaptureResult;->CONTROL_AF_STATE:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -9753,7 +9860,7 @@
 
     check-cast v1, Ljava/lang/Integer;
 
-    .line 1488
+    .line 1500
     const/4 v2, 0x0
 
     if-eqz v1, :cond_5
@@ -9769,7 +9876,7 @@
     :cond_5
     move/from16 v19, v2
 
-    .line 1489
+    .line 1501
     :goto_1
     sget-object v1, Landroid/hardware/camera2/CaptureResult;->LENS_STATE:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -9779,7 +9886,7 @@
 
     check-cast v1, Ljava/lang/Integer;
 
-    .line 1490
+    .line 1502
     if-eqz v1, :cond_6
 
     invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
@@ -9793,7 +9900,7 @@
     :cond_6
     move/from16 v20, v2
 
-    .line 1491
+    .line 1503
     :goto_2
     sget-object v1, Landroid/hardware/camera2/CaptureResult;->STATISTICS_SCENE_FLICKER:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -9803,21 +9910,21 @@
 
     check-cast v1, Ljava/lang/Integer;
 
-    .line 1492
+    .line 1504
     if-eqz v1, :cond_7
 
-    .line 1493
+    .line 1505
     invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
 
     move-result v1
 
     invoke-static {v1}, Lcom/motorola/camera/custom/TelemetryCollector;->noteSceneFlicker(I)V
 
-    .line 1495
+    .line 1507
     :cond_7
     nop
 
-    .line 1496
+    .line 1508
     if-eqz p0, :cond_8
 
     invoke-virtual/range {p0 .. p0}, Landroid/hardware/camera2/CaptureRequest;->getTag()Ljava/lang/Object;
@@ -9828,7 +9935,7 @@
 
     if-eqz v1, :cond_8
 
-    .line 1497
+    .line 1509
     invoke-virtual/range {p0 .. p0}, Landroid/hardware/camera2/CaptureRequest;->getTag()Ljava/lang/Object;
 
     move-result-object v1
@@ -9843,7 +9950,7 @@
 
     goto :goto_3
 
-    .line 1500
+    .line 1512
     :cond_8
     move-wide v14, v7
 
@@ -9865,12 +9972,12 @@
     :cond_9
     move/from16 v17, v2
 
-    .line 1499
+    .line 1511
     const/16 v16, 0x0
 
     invoke-static/range {v5 .. v20}, Lcom/motorola/camera/custom/MultiFrameBurstController;->noteSessionMetadata(ILjava/lang/String;JJIFFJZZFII)V
 
-    .line 1503
+    .line 1515
     sget-object v1, Landroid/hardware/camera2/CaptureResult;->LENS_APERTURE:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v1}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -9879,7 +9986,7 @@
 
     check-cast v0, Ljava/lang/Float;
 
-    .line 1504
+    .line 1516
     if-eqz v0, :cond_a
 
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
@@ -9902,7 +10009,7 @@
 
     if-lez v1, :cond_a
 
-    .line 1505
+    .line 1517
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
     move-result v0
@@ -9912,32 +10019,32 @@
     :cond_a
     const v0, 0x3fcccccd    # 1.6f
 
-    .line 1506
+    .line 1518
     :goto_4
     invoke-static {v9, v10, v11, v0}, Lcom/motorola/camera/custom/CompassSolarHelper;->computeEv100(JIF)D
 
     move-result-wide v0
 
-    .line 1507
+    .line 1519
     invoke-static {v0, v1}, Ljava/lang/Double;->isFinite(D)Z
 
     move-result v2
 
     if-eqz v2, :cond_c
 
-    .line 1508
+    .line 1520
     invoke-static {v0, v1}, Lcom/motorola/camera/custom/CompassHudController;->updateLatestEv100(D)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_6
 
-    .line 1477
+    .line 1489
     :cond_b
     :goto_5
     return-void
 
-    .line 1510
+    .line 1522
     :catchall_0
     move-exception v0
 
@@ -9945,43 +10052,128 @@
     :goto_6
     nop
 
-    .line 1511
+    .line 1523
     return-void
 .end method
 
 .method public static onCameraActivityResumed()V
-    .locals 1
+    .locals 4
 
-    .line 2257
+    .line 2269
     :try_start_0
-    invoke-static {}, Lcom/motorola/camera/custom/CompassHudController;->onResume()V
+    sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
+
+    if-eqz v0, :cond_3
+
+    invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->isActive()Z
+
+    move-result v0
+
+    if-nez v0, :cond_3
+
+    .line 2270
+    sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->lastTelemetryCameraId:Ljava/lang/String;
     :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 2258
-    :goto_0
-    goto :goto_1
+    .line 2271
+    if-nez v0, :cond_0
 
-    :catchall_0
-    move-exception v0
+    .line 2272
+    :try_start_1
+    invoke-static {}, Lcom/motorola/camera/settings/SettingsManager;->getCurrentCameraId()Ljava/lang/String;
+
+    move-result-object v0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     goto :goto_0
 
-    .line 2259
+    :catchall_0
+    move-exception v1
+
+    .line 2274
+    :cond_0
+    :goto_0
+    if-eqz v0, :cond_3
+
+    .line 2275
+    :try_start_2
+    sget-object v1, Lcom/motorola/camera/custom/CustomImagingBridge;->lastTelemetryCameraId:Ljava/lang/String;
+
+    if-eqz v1, :cond_1
+
+    sget-boolean v1, Lcom/motorola/camera/custom/CustomImagingBridge;->lastTelemetryFront:Z
+
+    goto :goto_1
+
+    :cond_1
+    invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFrontCameraId(Ljava/lang/String;)Z
+
+    move-result v1
+
+    .line 2276
     :goto_1
+    sget-object v2, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
+
+    .line 2277
+    if-eqz v1, :cond_2
+
+    const/4 v3, 0x0
+
+    goto :goto_2
+
+    :cond_2
+    invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->ctwoRearTcs3408Layout()Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
+
+    move-result-object v3
+
+    .line 2276
+    :goto_2
+    invoke-static {v2, v0, v1, v3}, Lcom/motorola/camera/custom/TelemetryCollector;->ensureCameraActive(Landroid/content/Context;Ljava/lang/String;ZLcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    goto :goto_3
+
+    .line 2280
+    :catchall_1
+    move-exception v0
+
+    :cond_3
+    :goto_3
+    nop
+
+    .line 2282
+    :try_start_3
+    invoke-static {}, Lcom/motorola/camera/custom/CompassHudController;->onResume()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_2
+
+    .line 2283
+    :goto_4
+    goto :goto_5
+
+    :catchall_2
+    move-exception v0
+
+    goto :goto_4
+
+    .line 2284
+    :goto_5
     return-void
 .end method
 
 .method public static onCameraPaused()V
     .locals 1
 
-    .line 2263
+    .line 2288
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/custom/CompassHudController;->onPause()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2264
+    .line 2289
     :goto_0
     goto :goto_1
 
@@ -9990,14 +10182,14 @@
 
     goto :goto_0
 
-    .line 2266
+    .line 2291
     :goto_1
     :try_start_1
     invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->onCameraPaused()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 2267
+    .line 2292
     :goto_2
     goto :goto_3
 
@@ -10006,7 +10198,7 @@
 
     goto :goto_2
 
-    .line 2268
+    .line 2293
     :goto_3
     return-void
 .end method
@@ -10014,19 +10206,19 @@
 .method public static onFactoryResetPreferences()V
     .locals 3
 
-    .line 2288
+    .line 2313
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->onSessionResetKeepLastModeOff()V
 
-    .line 2290
+    .line 2315
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/settings/PersistBehavior;->getPreferences()Landroid/content/SharedPreferences;
 
     move-result-object v0
 
-    .line 2291
+    .line 2316
     if-eqz v0, :cond_0
 
-    .line 2292
+    .line 2317
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
@@ -10035,71 +10227,71 @@
 
     const-string v2, "0"
 
-    .line 2293
+    .line 2318
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
     const-string v1, "port_compass_hud"
 
-    .line 2294
+    .line 2319
     const/4 v2, 0x1
 
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
-    .line 2295
+    .line 2320
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 2297
+    .line 2322
     :cond_0
     const/4 v0, 0x0
 
     invoke-static {v0}, Lcom/motorola/camera/custom/LiveLookPreview;->setProfilePaused(Z)V
 
-    .line 2298
+    .line 2323
     invoke-static {}, Lcom/motorola/camera/custom/CompassHudController;->refreshVisibility()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_0
 
-    .line 2299
+    .line 2324
     :catchall_0
     move-exception v0
 
     :goto_0
     nop
 
-    .line 2300
+    .line 2325
     return-void
 .end method
 
 .method public static onFrontAfCaptureEnd()V
     .locals 0
 
-    .line 2334
+    .line 2359
     invoke-static {}, Lcom/motorola/camera/custom/FrontAfHelper;->endCapture()V
 
-    .line 2335
+    .line 2360
     return-void
 .end method
 
 .method public static onFrontAfCaptureStart()V
     .locals 0
 
-    .line 2330
+    .line 2355
     invoke-static {}, Lcom/motorola/camera/custom/FrontAfHelper;->beginCapture()V
 
-    .line 2331
+    .line 2356
     return-void
 .end method
 
 .method public static onSessionResetKeepLastModeOff()V
     .locals 3
 
-    .line 2272
+    .line 2297
     const-string v0, "0"
 
     :try_start_0
@@ -10107,24 +10299,24 @@
 
     move-result-object v1
 
-    .line 2273
+    .line 2298
     if-eqz v1, :cond_0
 
-    .line 2274
+    .line 2299
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v1
 
     const-string v2, "com.motorola.camera.look_preset"
 
-    .line 2275
+    .line 2300
     invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v1
 
     const-string v2, "com.motorola.camera.bokeh_style"
 
-    .line 2276
+    .line 2301
     invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
@@ -10133,15 +10325,15 @@
 
     const-string v2, "100"
 
-    .line 2277
+    .line 2302
     invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
-    .line 2278
+    .line 2303
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 2280
+    .line 2305
     :cond_0
     const/16 v0, 0x64
 
@@ -10149,34 +10341,34 @@
 
     invoke-static {v1, v0}, Lcom/motorola/camera/custom/LiveLookPreview;->select(II)V
 
-    .line 2281
+    .line 2306
     invoke-static {v1}, Lcom/motorola/camera/custom/LiveLookPreview;->setCompare(Z)V
 
-    .line 2282
+    .line 2307
     invoke-static {}, Lcom/motorola/camera/custom/EffectsUiController;->refreshPreview()V
 
-    .line 2283
+    .line 2308
     invoke-static {}, Lcom/motorola/camera/custom/CompassHudController;->refreshVisibility()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_0
 
-    .line 2284
+    .line 2309
     :catchall_0
     move-exception v0
 
     :goto_0
     nop
 
-    .line 2285
+    .line 2310
     return-void
 .end method
 
 .method public static overrideSceneMode(Lcom/motorola/camera/mcf/Mcf$SceneMode;Z)Lcom/motorola/camera/mcf/Mcf$SceneMode;
     .locals 3
 
-    .line 469
+    .line 471
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->getSelectedProfile()I
 
@@ -10186,10 +10378,10 @@
 
     if-ne v0, v1, :cond_0
 
-    .line 470
+    .line 472
     return-object p0
 
-    .line 472
+    .line 474
     :cond_0
     const/4 v0, 0x1
 
@@ -10214,30 +10406,30 @@
     :goto_0
     move p1, v0
 
-    .line 473
+    .line 475
     :goto_1
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->isUiSpecialModeSafe()Z
 
     move-result v2
 
-    .line 474
+    .line 476
     invoke-static {p0, p1, v2}, Lcom/motorola/camera/custom/CustomImagingBridge;->resolveDecision(Lcom/motorola/camera/mcf/Mcf$SceneMode;ZZ)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
 
     move-result-object p1
 
-    .line 475
+    .line 477
     iget-object v2, p1, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->resolved:[I
 
     aget v2, v2, v1
 
     if-ne v2, v0, :cond_3
 
-    .line 476
+    .line 478
     sget-object p0, Lcom/motorola/camera/mcf/Mcf$SceneMode;->HAL_FRAME_STACK:Lcom/motorola/camera/mcf/Mcf$SceneMode;
 
     return-object p0
 
-    .line 478
+    .line 480
     :cond_3
     iget-object p1, p1, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->resolved:[I
 
@@ -10247,29 +10439,29 @@
 
     if-ne p1, v0, :cond_4
 
-    .line 479
+    .line 481
     sget-object p0, Lcom/motorola/camera/mcf/Mcf$SceneMode;->RAW_HDR:Lcom/motorola/camera/mcf/Mcf$SceneMode;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     return-object p0
 
-    .line 483
+    .line 485
     :cond_4
     goto :goto_2
 
-    .line 481
+    .line 483
     :catchall_0
     move-exception p1
 
-    .line 482
+    .line 484
     const-string v0, "CustomImagingBridge"
 
     const-string v1, "overrideSceneMode fallback"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 484
+    .line 486
     :goto_2
     return-object p0
 .end method
@@ -10277,7 +10469,7 @@
 .method private static parseProfileIndex(Ljava/lang/String;)I
     .locals 2
 
-    .line 246
+    .line 248
     const/4 v0, 0x0
 
     if-eqz p0, :cond_2
@@ -10290,7 +10482,7 @@
 
     goto :goto_0
 
-    .line 248
+    .line 250
     :cond_0
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -10303,7 +10495,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 249
+    .line 251
     if-ltz p0, :cond_1
 
     const/16 v1, 0xa
@@ -10315,14 +10507,14 @@
     :cond_1
     return v0
 
-    .line 250
+    .line 252
     :catchall_0
     move-exception p0
 
-    .line 251
+    .line 253
     return v0
 
-    .line 246
+    .line 248
     :cond_2
     :goto_0
     return v0
@@ -10345,7 +10537,7 @@
         }
     .end annotation
 
-    .line 2375
+    .line 2400
     if-eqz p0, :cond_7
 
     array-length v0, p0
@@ -10362,7 +10554,7 @@
 
     goto/16 :goto_3
 
-    .line 2378
+    .line 2403
     :cond_0
     invoke-virtual {p1}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
@@ -10374,12 +10566,12 @@
 
     move-result v0
 
-    .line 2379
+    .line 2404
     array-length v1, p0
 
     new-array v1, v1, [[I
 
-    .line 2380
+    .line 2405
     const/4 v2, 0x0
 
     move v3, v2
@@ -10389,10 +10581,10 @@
 
     if-ge v3, v4, :cond_3
 
-    .line 2381
+    .line 2406
     aget-object v4, p0, v3
 
-    .line 2382
+    .line 2407
     if-eqz v4, :cond_2
 
     invoke-virtual {v4}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
@@ -10409,7 +10601,7 @@
 
     goto :goto_1
 
-    .line 2383
+    .line 2408
     :cond_1
     invoke-virtual {v4}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
@@ -10437,25 +10629,25 @@
 
     aput-object v4, v1, v3
 
-    .line 2380
+    .line 2405
     :cond_2
     :goto_1
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 2385
+    .line 2410
     :cond_3
     invoke-static {v0, v1}, Lcom/motorola/camera/custom/VideoConfigHelper;->pickPreferredHfrRange(I[[I)[I
 
     move-result-object v0
 
-    .line 2386
+    .line 2411
     if-nez v0, :cond_4
 
     return-object p1
 
-    .line 2387
+    .line 2412
     :cond_4
     array-length v1, p0
 
@@ -10466,7 +10658,7 @@
 
     aget-object v4, p0, v3
 
-    .line 2388
+    .line 2413
     if-eqz v4, :cond_5
 
     invoke-virtual {v4}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
@@ -10481,7 +10673,7 @@
 
     if-eqz v5, :cond_5
 
-    .line 2389
+    .line 2414
     invoke-virtual {v4}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
     move-result-object v5
@@ -10496,7 +10688,7 @@
 
     if-ne v5, v6, :cond_5
 
-    .line 2390
+    .line 2415
     invoke-virtual {v4}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
     move-result-object v5
@@ -10513,20 +10705,20 @@
 
     if-ne v5, v6, :cond_5
 
-    .line 2391
+    .line 2416
     return-object v4
 
-    .line 2387
+    .line 2412
     :cond_5
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_2
 
-    .line 2394
+    .line 2419
     :cond_6
     return-object p1
 
-    .line 2376
+    .line 2401
     :cond_7
     :goto_3
     return-object p1
@@ -10535,7 +10727,7 @@
 .method private static preserveGainmapExifSafe([B[B)[B
     .locals 0
 
-    .line 1532
+    .line 1544
     :try_start_0
     invoke-static {p0, p1}, Lcom/motorola/camera/custom/GainmapJpeg;->withExif([B[B)[B
 
@@ -10545,25 +10737,25 @@
 
     return-object p0
 
-    .line 1533
+    .line 1545
     :catchall_0
     move-exception p0
 
-    .line 1534
+    .line 1546
     return-object p1
 .end method
 
 .method private static readIsoSafe(Lcom/motorola/camera/photometadata/PhotoMetadata;)I
     .locals 3
 
-    .line 867
+    .line 878
     const/16 v0, 0x64
 
     if-nez p0, :cond_0
 
     return v0
 
-    .line 869
+    .line 880
     :cond_0
     :try_start_0
     const-string v1, "ISOSpeedRatings"
@@ -10572,7 +10764,7 @@
 
     move-result-object p0
 
-    .line 870
+    .line 881
     if-eqz p0, :cond_4
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
@@ -10583,7 +10775,7 @@
 
     goto :goto_0
 
-    .line 871
+    .line 882
     :cond_1
     const/16 v1, 0x2c
 
@@ -10591,7 +10783,7 @@
 
     move-result v1
 
-    .line 872
+    .line 883
     if-lez v1, :cond_2
 
     const/4 v2, 0x0
@@ -10605,14 +10797,14 @@
 
     move-result-object p0
 
-    .line 873
+    .line 884
     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result p0
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 874
+    .line 885
     if-lez p0, :cond_3
 
     move v0, p0
@@ -10620,23 +10812,23 @@
     :cond_3
     return v0
 
-    .line 870
+    .line 881
     :cond_4
     :goto_0
     return v0
 
-    .line 875
+    .line 886
     :catchall_0
     move-exception p0
 
-    .line 876
+    .line 887
     return v0
 .end method
 
 .method private static recordShotTelemetry(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .locals 8
 
-    .line 2652
+    .line 2677
     const/4 v6, 0x0
 
     const/4 v7, 0x0
@@ -10663,7 +10855,7 @@
 .method private static recordShotTelemetry(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Landroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Ljava/lang/String;
     .locals 17
 
-    .line 2665
+    .line 2690
     move-object/from16 v0, p0
 
     move-object/from16 v1, p3
@@ -10682,7 +10874,7 @@
 
     move-object v3, v2
 
-    .line 2666
+    .line 2691
     :goto_0
     move-object/from16 v2, p2
 
@@ -10690,14 +10882,14 @@
 
     move-result-object v2
 
-    .line 2667
+    .line 2692
     move-object/from16 v4, p5
 
     invoke-static {v0, v4}, Lcom/motorola/camera/custom/CustomImagingBridge;->extractTelemetryShotId(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 2668
+    .line 2693
     if-eqz v4, :cond_1
 
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
@@ -10706,12 +10898,12 @@
 
     if-nez v5, :cond_1
 
-    .line 2669
+    .line 2694
     move-object v5, v4
 
     goto :goto_1
 
-    .line 2670
+    .line 2695
     :cond_1
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -10737,7 +10929,7 @@
 
     move-object v5, v4
 
-    .line 2671
+    .line 2696
     :goto_1
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -10763,7 +10955,7 @@
 
     move-result-object v4
 
-    .line 2672
+    .line 2697
     sget-object v6, Lcom/motorola/camera/custom/CustomImagingBridge;->TELEMETRY_NOTE_CACHE:Ljava/util/Map;
 
     invoke-interface {v6, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -10772,13 +10964,13 @@
 
     check-cast v6, Ljava/lang/String;
 
-    .line 2673
+    .line 2698
     if-eqz v6, :cond_2
 
-    .line 2674
+    .line 2699
     return-object v6
 
-    .line 2676
+    .line 2701
     :cond_2
     const/16 v16, 0x0
 
@@ -10800,7 +10992,7 @@
 
     iget v0, v0, Lcom/motorola/camera/fsm/camera/record/CaptureRecord;->mCaptureMode:I
 
-    .line 2678
+    .line 2703
     invoke-static {v0}, Lcom/motorola/camera/settings/SettingsHelper;->isPortraitMode(I)Z
 
     move-result v0
@@ -10814,7 +11006,7 @@
     :cond_3
     move/from16 v0, v16
 
-    .line 2679
+    .line 2704
     :goto_2
     const/4 v6, 0x0
 
@@ -10839,18 +11031,18 @@
     :cond_4
     move-object v7, v6
 
-    .line 2680
+    .line 2705
     :goto_3
     invoke-static {v2}, Lcom/motorola/camera/custom/CustomImagingBridge;->isRealtimeTimestampClock(Ljava/lang/String;)Z
 
     move-result v2
 
-    .line 2681
+    .line 2706
     invoke-static {}, Lcom/motorola/camera/custom/MultiFrameBurstController;->latestMergeGapMs()F
 
     move-result v8
 
-    .line 2682
+    .line 2707
     invoke-static {v8}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result v9
@@ -10866,13 +11058,13 @@
     :cond_5
     move-object v8, v6
 
-    .line 2683
+    .line 2708
     :goto_4
     invoke-static {}, Lcom/motorola/camera/custom/MultiFrameBurstController;->latestMergeFocusSpread()F
 
     move-result v9
 
-    .line 2684
+    .line 2709
     invoke-static {v9}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result v10
@@ -10888,7 +11080,7 @@
     :cond_6
     move-object v9, v6
 
-    .line 2685
+    .line 2710
     :goto_5
     invoke-static {}, Lcom/motorola/camera/custom/MultiFrameBurstController;->wasLastMergeMotionRejected()Z
 
@@ -10903,13 +11095,13 @@
     :cond_7
     move-object v10, v6
 
-    .line 2686
+    .line 2711
     :goto_6
     invoke-static {}, Lcom/motorola/camera/custom/VideoConfigHelper;->latestVideoAeUpperFps()I
 
     move-result v11
 
-    .line 2687
+    .line 2712
     if-lez v11, :cond_8
 
     invoke-static {v11}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -10919,7 +11111,7 @@
     :cond_8
     move-object v11, v6
 
-    .line 2688
+    .line 2713
     const/4 v12, 0x0
 
     move-object/from16 v13, p6
@@ -10936,7 +11128,7 @@
 
     move-object v10, v5
 
-    .line 2691
+    .line 2716
     if-eqz v1, :cond_9
 
     iget v5, v1, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
@@ -10948,7 +11140,7 @@
     :cond_9
     move/from16 v6, v16
 
-    .line 2692
+    .line 2717
     :goto_7
     if-eqz v0, :cond_a
 
@@ -10963,7 +11155,7 @@
     :cond_a
     move/from16 v7, v16
 
-    .line 2693
+    .line 2718
     :goto_8
     if-eqz v1, :cond_b
 
@@ -10979,20 +11171,20 @@
     :goto_9
     move v8, v0
 
-    .line 2694
+    .line 2719
     invoke-static {v3, v2}, Lcom/motorola/camera/custom/TelemetryCollector;->sampleCompass(Landroid/hardware/camera2/TotalCaptureResult;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;)Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;
 
     move-result-object v9
 
-    .line 2695
+    .line 2720
     if-eqz v9, :cond_c
 
-    .line 2696
+    .line 2721
     sget-object v0, Lcom/motorola/camera/custom/CustomImagingBridge;->TELEMETRY_COMPASS_CACHE:Ljava/util/Map;
 
     invoke-interface {v0, v4, v9}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 2698
+    .line 2723
     :cond_c
     move-object v0, v4
 
@@ -11004,7 +11196,7 @@
 
     move-result-object v1
 
-    .line 2700
+    .line 2725
     const-string v2, "[^a-zA-Z0-9._-]"
 
     const-string v5, "_"
@@ -11013,40 +11205,40 @@
 
     move-result-object v2
 
-    .line 2701
+    .line 2726
     sget-object v5, Lcom/motorola/camera/custom/CustomImagingBridge;->application:Landroid/content/Context;
 
     invoke-static {v5, v2, v1}, Lcom/motorola/camera/custom/CustomImagingBridge;->writePublicTelemetrySidecar(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2702
+    .line 2727
     move-object/from16 v5, p4
 
     invoke-static/range {v3 .. v8}, Lcom/motorola/camera/custom/TelemetryCollector;->buildConciseExifNote(Landroid/hardware/camera2/TotalCaptureResult;Lcom/motorola/camera/custom/TelemetryCollector$ShotMetadata;Ljava/lang/String;III)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 2704
+    .line 2729
     sget-object v2, Lcom/motorola/camera/custom/CustomImagingBridge;->TELEMETRY_NOTE_CACHE:Ljava/util/Map;
 
     invoke-interface {v2, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2705
+    .line 2730
     return-object v1
 
-    .line 2706
+    .line 2731
     :catchall_0
     move-exception v0
 
-    .line 2707
+    .line 2732
     const-string v1, "CustomImagingBridge"
 
     const-string v2, "recordShotTelemetry skipped"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2708
+    .line 2733
     const-string v0, ""
 
     return-object v0
@@ -11055,7 +11247,7 @@
 .method private static renderPortrait(Ljava/nio/ByteBuffer;Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;III)Landroid/graphics/Bitmap;
     .locals 3
 
-    .line 1212
+    .line 1224
     invoke-static {p0}, Lcom/motorola/camera/custom/CustomImagingBridge;->toByteArray(Ljava/nio/ByteBuffer;)[B
 
     move-result-object p0
@@ -11064,18 +11256,18 @@
 
     move-result-object p0
 
-    .line 1213
+    .line 1225
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
     return-object v0
 
-    .line 1214
+    .line 1226
     :cond_0
     nop
 
-    .line 1216
+    .line 1228
     :try_start_0
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->isMutable()Z
 
@@ -11100,14 +11292,14 @@
     :cond_1
     if-lez p4, :cond_2
 
-    .line 1217
+    .line 1229
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result p3
 
     if-ne p3, p4, :cond_6
 
-    .line 1218
+    .line 1230
     :cond_2
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -11131,7 +11323,7 @@
 
     goto :goto_0
 
-    .line 1219
+    .line 1231
     :cond_3
     invoke-static {p0, p1, p2}, Lcom/motorola/camera/custom/PortraitBokeh;->render(Landroid/graphics/Bitmap;Lcom/motorola/camera/fsm/camera/record/ImageCaptureRecord;I)Z
 
@@ -11140,43 +11332,43 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 1220
+    .line 1232
     if-eqz p1, :cond_4
 
     move-object v0, p0
 
-    .line 1225
+    .line 1237
     :cond_4
     if-nez p1, :cond_5
 
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1220
+    .line 1232
     :cond_5
     return-object v0
 
-    .line 1218
+    .line 1230
     :cond_6
     :goto_0
     nop
 
-    .line 1225
+    .line 1237
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1218
+    .line 1230
     return-object v0
 
-    .line 1225
+    .line 1237
     :catchall_0
     move-exception p1
 
     goto :goto_1
 
-    .line 1221
+    .line 1233
     :catch_0
     move-exception p1
 
-    .line 1222
+    .line 1234
     :try_start_1
     const-string p2, "CustomImagingBridge"
 
@@ -11186,27 +11378,27 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 1223
+    .line 1235
     nop
 
-    .line 1225
+    .line 1237
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1223
+    .line 1235
     return-object v0
 
-    .line 1225
+    .line 1237
     :goto_1
     invoke-virtual {p0}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 1226
+    .line 1238
     throw p1
 .end method
 
 .method private static resolveActiveScene(Z)[I
     .locals 0
 
-    .line 416
+    .line 418
     invoke-static {p0}, Lcom/motorola/camera/custom/CustomImagingBridge;->resolveDecisionForActiveScene(Z)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
 
     move-result-object p0
@@ -11219,13 +11411,13 @@
 .method private static resolveDecision(Lcom/motorola/camera/mcf/Mcf$SceneMode;ZZ)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
     .locals 24
 
-    .line 356
-    nop
-
-    .line 357
+    .line 358
     nop
 
     .line 359
+    nop
+
+    .line 361
     const/high16 v1, 0x3f800000    # 1.0f
 
     :try_start_0
@@ -11233,15 +11425,15 @@
 
     move-result-object v0
 
-    .line 360
+    .line 362
     if-eqz v0, :cond_0
 
-    .line 361
+    .line 363
     invoke-static {v0}, Lcom/motorola/camera/settings/SettingsManager;->getZoomValue(Lcom/motorola/camera/settings/CameraType;)F
 
     move-result v0
 
-    .line 363
+    .line 365
     invoke-static {v0}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result v2
@@ -11260,7 +11452,7 @@
 
     goto :goto_0
 
-    .line 365
+    .line 367
     :catchall_0
     move-exception v0
 
@@ -11268,7 +11460,7 @@
     :goto_0
     move v3, v1
 
-    .line 367
+    .line 369
     const/high16 v1, 0x42480000    # 50.0f
 
     :try_start_1
@@ -11276,7 +11468,7 @@
 
     move-result-object v0
 
-    .line 369
+    .line 371
     if-eqz v0, :cond_1
 
     iget v2, v0, Lcom/motorola/camera/IqConfigManager;->mLastLuxIdx:F
@@ -11295,14 +11487,14 @@
 
     if-lez v2, :cond_1
 
-    .line 370
+    .line 372
     iget v1, v0, Lcom/motorola/camera/IqConfigManager;->mLastLuxIdx:F
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
     goto :goto_1
 
-    .line 372
+    .line 374
     :catchall_1
     move-exception v0
 
@@ -11310,7 +11502,7 @@
     :goto_1
     move v4, v1
 
-    .line 374
+    .line 376
     const-string v0, ""
 
     if-eqz p0, :cond_2
@@ -11326,18 +11518,18 @@
     :cond_2
     move-object v5, v0
 
-    .line 375
+    .line 377
     :goto_2
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->getSelectedProfile()I
 
     move-result v2
 
-    .line 376
+    .line 378
     invoke-static {v2}, Lcom/motorola/camera/custom/ScenePostProcSelector;->isProtectedProfile(I)Z
 
     move-result v1
 
-    .line 377
+    .line 379
     const-string v6, "com.motorola.camera.look_preset"
 
     const/16 v7, 0xd
@@ -11348,7 +11540,7 @@
 
     move-result v6
 
-    .line 378
+    .line 380
     const-string v7, "com.motorola.camera.look_intensity"
 
     const/16 v8, 0x64
@@ -11357,7 +11549,7 @@
 
     move-result v7
 
-    .line 379
+    .line 381
     const-string v8, "com.motorola.camera.bokeh_style"
 
     const/4 v12, 0x5
@@ -11366,7 +11558,7 @@
 
     move-result v8
 
-    .line 380
+    .line 382
     if-eqz v1, :cond_3
 
     move v9, v11
@@ -11376,7 +11568,7 @@
     :cond_3
     move v9, v6
 
-    .line 381
+    .line 383
     :goto_3
     if-nez v1, :cond_5
 
@@ -11393,7 +11585,7 @@
     :goto_4
     move v10, v11
 
-    .line 382
+    .line 384
     :goto_5
     if-eqz v1, :cond_6
 
@@ -11404,7 +11596,7 @@
     :cond_6
     move v13, v8
 
-    .line 383
+    .line 385
     :goto_6
     const/4 v14, 0x1
 
@@ -11424,7 +11616,7 @@
     :cond_8
     move v1, v11
 
-    .line 384
+    .line 386
     :goto_7
     sget-boolean v8, Lcom/motorola/camera/custom/CustomImagingBridge;->HTP_RPC_AVAILABLE:Z
 
@@ -11436,7 +11628,7 @@
 
     move-result-object v7
 
-    .line 387
+    .line 389
     move v8, v9
 
     move v9, v10
@@ -11451,7 +11643,7 @@
 
     if-lez v9, :cond_9
 
-    .line 388
+    .line 390
     sget-object v6, Lcom/motorola/camera/custom/CustomImagingBridge;->LOOK_DISPLAY_NAMES:[Ljava/lang/String;
 
     aget-object v6, v6, v8
@@ -11492,7 +11684,7 @@
 
     goto :goto_8
 
-    .line 389
+    .line 391
     :cond_9
     if-eqz v11, :cond_a
 
@@ -11503,13 +11695,13 @@
     :cond_a
     move-object v6, v0
 
-    .line 390
+    .line 392
     :goto_8
     const/high16 v10, 0x41200000    # 10.0f
 
     mul-float v15, v3, v10
 
-    .line 391
+    .line 393
     invoke-static {v15}, Ljava/lang/Math;->round(F)I
 
     move-result v15
@@ -11518,7 +11710,7 @@
 
     div-float/2addr v15, v10
 
-    .line 392
+    .line 394
     invoke-static {v4}, Ljava/lang/Math;->round(F)I
 
     move-result v10
@@ -11555,7 +11747,7 @@
 
     aget v7, p0, v18
 
-    .line 395
+    .line 397
     move/from16 v18, v11
 
     const/16 v11, 0xa
@@ -11569,7 +11761,7 @@
     :cond_b
     move-object/from16 v11, v17
 
-    .line 396
+    .line 398
     :goto_9
     move/from16 v19, v13
 
@@ -11584,7 +11776,7 @@
     :cond_c
     move-object/from16 v13, v17
 
-    .line 397
+    .line 399
     :goto_a
     sget-boolean v20, Lcom/motorola/camera/custom/CustomImagingBridge;->HTP_RPC_AVAILABLE:Z
 
@@ -11605,7 +11797,7 @@
 
     move-object/from16 v9, v17
 
-    .line 398
+    .line 400
     :goto_b
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
@@ -11644,7 +11836,7 @@
 
     move-result-object v5
 
-    .line 399
+    .line 401
     :goto_c
     if-eqz p1, :cond_f
 
@@ -11655,7 +11847,7 @@
     :cond_f
     move-object/from16 v8, v17
 
-    .line 400
+    .line 402
     :goto_d
     if-eqz v18, :cond_10
 
@@ -11675,7 +11867,7 @@
 
     move-object/from16 p1, v8
 
-    const-string v8, "Edge50Port v2.1.0 | "
+    const-string v8, "Edge50Port v2.1.1 | "
 
     invoke-virtual {v9, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -11819,7 +12011,7 @@
 
     move-result-object v0
 
-    .line 401
+    .line 403
     move v5, v2
 
     new-instance v2, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
@@ -11878,7 +12070,7 @@
 .method private static resolveDecisionForActiveScene(Z)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
     .locals 2
 
-    .line 406
+    .line 408
     if-nez p0, :cond_1
 
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFlashExpectedSafe()Z
@@ -11898,16 +12090,16 @@
     :goto_0
     const/4 p0, 0x1
 
-    .line 407
+    .line 409
     :goto_1
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->isUiSpecialModeSafe()Z
 
     move-result v0
 
-    .line 408
+    .line 410
     nop
 
-    .line 410
+    .line 412
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/mcfmanagers/SceneModeManager;->getCurrentScene()Lcom/motorola/camera/mcf/Mcf$SceneMode;
 
@@ -11915,7 +12107,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 411
+    .line 413
     goto :goto_2
 
     :catchall_0
@@ -11923,7 +12115,7 @@
 
     const/4 v1, 0x0
 
-    .line 412
+    .line 414
     :goto_2
     invoke-static {v1, p0, v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->resolveDecision(Lcom/motorola/camera/mcf/Mcf$SceneMode;ZZ)Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;
 
@@ -11935,7 +12127,7 @@
 .method public static resolveEdgeMode(I)I
     .locals 2
 
-    .line 493
+    .line 495
     const/4 v0, 0x0
 
     invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->resolveActiveScene(Z)[I
@@ -11946,7 +12138,7 @@
 
     aget v0, v0, v1
 
-    .line 494
+    .line 496
     if-ltz v0, :cond_0
 
     move p0, v0
@@ -11958,7 +12150,7 @@
 .method public static resolveEnableMfnr(Z)Z
     .locals 1
 
-    .line 503
+    .line 505
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFlashExpectedSafe()Z
 
     move-result v0
@@ -11973,7 +12165,7 @@
 .method public static resolveEnableMfnr(ZZ)Z
     .locals 1
 
-    .line 507
+    .line 509
     invoke-static {p1}, Lcom/motorola/camera/custom/CustomImagingBridge;->resolveActiveScene(Z)[I
 
     move-result-object p1
@@ -11982,7 +12174,7 @@
 
     aget p1, p1, v0
 
-    .line 508
+    .line 510
     if-ltz p1, :cond_1
 
     if-eqz p1, :cond_0
@@ -12002,7 +12194,7 @@
 .method public static resolveJpegQuality(I)I
     .locals 1
 
-    .line 323
+    .line 325
     const/16 v0, 0x5f
 
     if-ne p0, v0, :cond_0
@@ -12016,7 +12208,7 @@
 .method public static resolveNoiseReduction(I)I
     .locals 2
 
-    .line 488
+    .line 490
     const/4 v0, 0x0
 
     invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->resolveActiveScene(Z)[I
@@ -12027,7 +12219,7 @@
 
     aget v0, v0, v1
 
-    .line 489
+    .line 491
     if-ltz v0, :cond_0
 
     move p0, v0
@@ -12051,7 +12243,7 @@
         }
     .end annotation
 
-    .line 2398
+    .line 2423
     if-eqz p1, :cond_8
 
     invoke-virtual {p1}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
@@ -12062,7 +12254,7 @@
 
     goto/16 :goto_5
 
-    .line 2401
+    .line 2426
     :cond_0
     invoke-virtual {p1}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
@@ -12074,7 +12266,7 @@
 
     move-result v0
 
-    .line 2403
+    .line 2428
     :try_start_0
     invoke-static {}, Lcom/motorola/camera/settings/SettingsHelper;->isSlowMotionMode()Z
 
@@ -12090,19 +12282,19 @@
 
     goto/16 :goto_3
 
-    .line 2407
+    .line 2432
     :cond_1
     if-eqz p0, :cond_6
 
-    .line 2408
+    .line 2433
     invoke-static {p0}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object p0
 
-    .line 2409
+    .line 2434
     if-eqz p0, :cond_6
 
-    .line 2410
+    .line 2435
     sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {p0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -12111,19 +12303,19 @@
 
     check-cast p0, [Landroid/util/Range;
 
-    .line 2411
+    .line 2436
     if-eqz p0, :cond_6
 
     array-length v1, p0
 
     if-lez v1, :cond_6
 
-    .line 2412
+    .line 2437
     array-length v1, p0
 
     new-array v1, v1, [[I
 
-    .line 2413
+    .line 2438
     const/4 v2, 0x0
 
     move v3, v2
@@ -12133,10 +12325,10 @@
 
     if-ge v3, v4, :cond_4
 
-    .line 2414
+    .line 2439
     aget-object v4, p0, v3
 
-    .line 2415
+    .line 2440
     if-eqz v4, :cond_3
 
     invoke-virtual {v4}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
@@ -12153,7 +12345,7 @@
 
     goto :goto_1
 
-    .line 2416
+    .line 2441
     :cond_2
     invoke-virtual {v4}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
@@ -12181,23 +12373,23 @@
 
     aput-object v4, v1, v3
 
-    .line 2413
+    .line 2438
     :cond_3
     :goto_1
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 2418
+    .line 2443
     :cond_4
     invoke-static {v0, v1, v2}, Lcom/motorola/camera/custom/VideoConfigHelper;->resolveVideoAeRange(I[[IZ)[I
 
     move-result-object v1
 
-    .line 2419
+    .line 2444
     if-eqz v1, :cond_6
 
-    .line 2420
+    .line 2445
     array-length v3, p0
 
     move v4, v2
@@ -12207,7 +12399,7 @@
 
     aget-object v5, p0, v4
 
-    .line 2421
+    .line 2446
     if-eqz v5, :cond_5
 
     invoke-virtual {v5}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
@@ -12222,7 +12414,7 @@
 
     if-eqz v6, :cond_5
 
-    .line 2422
+    .line 2447
     invoke-virtual {v5}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
 
     move-result-object v6
@@ -12237,7 +12429,7 @@
 
     if-ne v6, v7, :cond_5
 
-    .line 2423
+    .line 2448
     invoke-virtual {v5}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
 
     move-result-object v6
@@ -12254,53 +12446,53 @@
 
     if-ne v6, v8, :cond_5
 
-    .line 2424
+    .line 2449
     aget p0, v1, v7
 
     invoke-static {p0}, Lcom/motorola/camera/custom/VideoConfigHelper;->noteResolvedVideoFps(I)V
 
-    .line 2425
+    .line 2450
     return-object v5
 
-    .line 2420
+    .line 2445
     :cond_5
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_2
 
-    .line 2434
+    .line 2459
     :cond_6
     goto :goto_4
 
-    .line 2404
+    .line 2429
     :cond_7
     :goto_3
     invoke-static {v0}, Lcom/motorola/camera/custom/VideoConfigHelper;->noteResolvedVideoFps(I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2405
+    .line 2430
     return-object p1
 
-    .line 2432
+    .line 2457
     :catchall_0
     move-exception p0
 
-    .line 2433
+    .line 2458
     const-string v1, "CustomImagingBridge"
 
     const-string v2, "resolveQualcommVideoFpsRange fallback"
 
     invoke-static {v1, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2435
+    .line 2460
     :goto_4
     invoke-static {v0}, Lcom/motorola/camera/custom/VideoConfigHelper;->noteResolvedVideoFps(I)V
 
-    .line 2436
+    .line 2461
     return-object p1
 
-    .line 2399
+    .line 2424
     :cond_8
     :goto_5
     return-object p1
@@ -12309,7 +12501,7 @@
 .method public static resolveSuperZoom(B)B
     .locals 2
 
-    .line 498
+    .line 500
     const/4 v0, 0x0
 
     invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->resolveActiveScene(Z)[I
@@ -12320,7 +12512,7 @@
 
     aget v0, v0, v1
 
-    .line 499
+    .line 501
     if-ltz v0, :cond_0
 
     int-to-byte p0, v0
@@ -12332,7 +12524,7 @@
 .method public static resolveVideoBitrate(IIZ)I
     .locals 0
 
-    .line 2363
+    .line 2388
     invoke-static {p0, p1, p2}, Lcom/motorola/camera/custom/VideoConfigHelper;->resolveVideoBitrate(IIZ)I
 
     move-result p0
@@ -12343,22 +12535,22 @@
 .method private static runCleanBayerExport([BIILandroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;Ljava/lang/String;Lcom/motorola/camera/storage/MediaFilePath;)V
     .locals 2
 
-    .line 1874
+    .line 1886
     sget-object v1, Lcom/motorola/camera/custom/CustomImagingBridge;->RAW_EXPORT_SERIAL_LOCK:Ljava/lang/Object;
 
     monitor-enter v1
 
-    .line 1875
+    .line 1887
     :try_start_0
     invoke-static/range {p0 .. p7}, Lcom/motorola/camera/custom/CustomImagingBridge;->runCleanBayerExportLocked([BIILandroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;Ljava/lang/String;Lcom/motorola/camera/storage/MediaFilePath;)V
 
-    .line 1876
+    .line 1888
     monitor-exit v1
 
-    .line 1877
+    .line 1889
     return-void
 
-    .line 1876
+    .line 1888
     :catchall_0
     move-exception v0
 
@@ -12374,7 +12566,7 @@
 .method private static runCleanBayerExportLocked([BIILandroid/hardware/camera2/TotalCaptureResult;Ljava/lang/String;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;Ljava/lang/String;Lcom/motorola/camera/storage/MediaFilePath;)V
     .locals 46
 
-    .line 1884
+    .line 1896
     move-object/from16 v1, p0
 
     move/from16 v2, p1
@@ -12392,7 +12584,7 @@
 
     move-result-wide v14
 
-    .line 1885
+    .line 1897
     int-to-long v4, v2
 
     int-to-long v6, v3
@@ -12407,12 +12599,12 @@
 
     div-long/2addr v6, v10
 
-    .line 1886
+    .line 1898
     const-wide/16 v10, 0x2
 
     mul-long/2addr v4, v10
 
-    .line 1888
+    .line 1900
     array-length v0, v1
 
     int-to-long v10, v0
@@ -12423,7 +12615,7 @@
 
     if-ltz v0, :cond_0
 
-    .line 1889
+    .line 1901
     array-length v0, v1
 
     div-int/2addr v0, v3
@@ -12436,7 +12628,7 @@
 
     goto :goto_0
 
-    .line 1890
+    .line 1902
     :cond_0
     array-length v0, v1
 
@@ -12446,7 +12638,7 @@
 
     if-ltz v0, :cond_38
 
-    .line 1891
+    .line 1903
     array-length v0, v1
 
     div-int/2addr v0, v3
@@ -12457,16 +12649,16 @@
 
     move-object/from16 v16, v0
 
-    .line 1897
+    .line 1909
     :goto_0
     invoke-static/range {p4 .. p4}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object v5
 
-    .line 1898
+    .line 1910
     nop
 
-    .line 1899
+    .line 1911
     const/4 v6, 0x4
 
     new-array v7, v6, [F
@@ -12489,16 +12681,16 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_10
 
-    .line 1900
+    .line 1912
     nop
 
-    .line 1901
+    .line 1913
     nop
 
-    .line 1902
+    .line 1914
     nop
 
-    .line 1904
+    .line 1916
     move/from16 v17, v10
 
     :try_start_1
@@ -12510,7 +12702,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 1905
+    .line 1917
     move/from16 v18, v11
 
     move-object v11, v0
@@ -12524,7 +12716,7 @@
 
     const/4 v11, 0x0
 
-    .line 1906
+    .line 1918
     :goto_1
     if-eqz v11, :cond_1
 
@@ -12535,7 +12727,7 @@
     :cond_1
     move/from16 v24, v8
 
-    .line 1907
+    .line 1919
     :goto_2
     :try_start_2
     invoke-static/range {p4 .. p4}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFrontCameraId(Ljava/lang/String;)Z
@@ -12559,11 +12751,11 @@
 
     move-object/from16 v34, v0
 
-    .line 1909
+    .line 1921
     :goto_3
     if-eqz v5, :cond_a
 
-    .line 1910
+    .line 1922
     sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_COLOR_FILTER_ARRANGEMENT:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v5, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -12572,7 +12764,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 1911
+    .line 1923
     if-eqz v0, :cond_3
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
@@ -12584,7 +12776,7 @@
     :cond_3
     move v0, v8
 
-    .line 1912
+    .line 1924
     :goto_4
     sget-object v10, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_BLACK_LEVEL_PATTERN:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
@@ -12594,10 +12786,10 @@
 
     check-cast v10, Landroid/hardware/camera2/params/BlackLevelPattern;
 
-    .line 1913
+    .line 1925
     if-eqz v10, :cond_4
 
-    .line 1914
+    .line 1926
     invoke-virtual {v10, v8, v8}, Landroid/hardware/camera2/params/BlackLevelPattern;->getOffsetForIndex(II)I
 
     move-result v6
@@ -12606,7 +12798,7 @@
 
     aput v6, v7, v8
 
-    .line 1915
+    .line 1927
     invoke-virtual {v10, v4, v8}, Landroid/hardware/camera2/params/BlackLevelPattern;->getOffsetForIndex(II)I
 
     move-result v6
@@ -12615,7 +12807,7 @@
 
     aput v6, v7, v4
 
-    .line 1916
+    .line 1928
     invoke-virtual {v10, v8, v4}, Landroid/hardware/camera2/params/BlackLevelPattern;->getOffsetForIndex(II)I
 
     move-result v6
@@ -12624,7 +12816,7 @@
 
     aput v6, v7, v17
 
-    .line 1917
+    .line 1929
     invoke-virtual {v10, v4, v4}, Landroid/hardware/camera2/params/BlackLevelPattern;->getOffsetForIndex(II)I
 
     move-result v6
@@ -12633,7 +12825,7 @@
 
     aput v6, v7, v18
 
-    .line 1919
+    .line 1931
     :cond_4
     sget-object v6, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_WHITE_LEVEL:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
@@ -12643,7 +12835,7 @@
 
     check-cast v6, Ljava/lang/Integer;
 
-    .line 1920
+    .line 1932
     if-eqz v6, :cond_5
 
     invoke-virtual {v6}, Ljava/lang/Integer;->intValue()I
@@ -12652,14 +12844,14 @@
 
     if-lez v10, :cond_5
 
-    .line 1921
+    .line 1933
     invoke-virtual {v6}, Ljava/lang/Integer;->floatValue()F
 
     move-result v6
 
     goto :goto_5
 
-    .line 1923
+    .line 1935
     :cond_5
     const v6, 0x447fc000    # 1023.0f
 
@@ -12676,7 +12868,7 @@
 
     move-result-object v19
 
-    .line 1924
+    .line 1936
     sget-object v10, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_COLOR_TRANSFORM2:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v5, v10}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -12689,7 +12881,7 @@
 
     move-result-object v21
 
-    .line 1925
+    .line 1937
     sget-object v10, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_REFERENCE_ILLUMINANT1:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v5, v10}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -12698,7 +12890,7 @@
 
     check-cast v10, Ljava/lang/Integer;
 
-    .line 1926
+    .line 1938
     move/from16 v27, v4
 
     sget-object v4, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_REFERENCE_ILLUMINANT2:Landroid/hardware/camera2/CameraCharacteristics$Key;
@@ -12709,7 +12901,7 @@
 
     check-cast v4, Ljava/lang/Byte;
 
-    .line 1927
+    .line 1939
     if-eqz v10, :cond_6
 
     invoke-virtual {v10}, Ljava/lang/Integer;->intValue()I
@@ -12724,7 +12916,7 @@
     :goto_6
     move/from16 v20, v10
 
-    .line 1928
+    .line 1940
     if-eqz v4, :cond_7
 
     invoke-virtual {v4}, Ljava/lang/Byte;->byteValue()B
@@ -12741,13 +12933,13 @@
     :goto_7
     move/from16 v22, v4
 
-    .line 1929
+    .line 1941
     if-eqz v19, :cond_9
 
-    .line 1930
+    .line 1942
     nop
 
-    .line 1932
+    .line 1944
     if-eqz v34, :cond_8
 
     invoke-virtual/range {v34 .. v34}, Ljava/lang/Float;->floatValue()F
@@ -12762,7 +12954,7 @@
     :goto_8
     move/from16 v23, v4
 
-    .line 1930
+    .line 1942
     invoke-static/range {v19 .. v24}, Lcom/motorola/camera/custom/CleanBayerRawProcessor;->dualIlluminantSensorToOutputCcm([FI[FIFZ)[F
 
     move-result-object v4
@@ -12775,7 +12967,7 @@
 
     goto :goto_9
 
-    .line 1929
+    .line 1941
     :cond_9
     move v4, v0
 
@@ -12783,7 +12975,7 @@
 
     goto :goto_9
 
-    .line 1909
+    .line 1921
     :cond_a
     move/from16 v27, v4
 
@@ -12793,7 +12985,7 @@
 
     const/4 v10, 0x0
 
-    .line 1938
+    .line 1950
     :goto_9
     const/high16 v19, 0x3f800000    # 1.0f
 
@@ -12808,7 +13000,7 @@
 
     check-cast v0, [F
 
-    .line 1939
+    .line 1951
     if-eqz v0, :cond_e
 
     array-length v8, v0
@@ -12817,16 +13009,16 @@
 
     if-ne v8, v1, :cond_e
 
-    .line 1940
+    .line 1952
     nop
 
-    .line 1941
+    .line 1953
     const/4 v8, 0x0
 
     :goto_a
     if-ge v8, v1, :cond_d
 
-    .line 1942
+    .line 1954
     aget v1, v0, v8
 
     invoke-static {v1}, Ljava/lang/Float;->isFinite(F)Z
@@ -12851,7 +13043,7 @@
 
     goto :goto_b
 
-    .line 1941
+    .line 1953
     :cond_b
     add-int/lit8 v8, v8, 0x1
 
@@ -12859,25 +13051,25 @@
 
     goto :goto_a
 
-    .line 1943
+    .line 1955
     :cond_c
     :goto_b
     nop
 
-    .line 1944
+    .line 1956
     const/4 v1, 0x0
 
     goto :goto_c
 
-    .line 1941
+    .line 1953
     :cond_d
     move/from16 v1, v27
 
-    .line 1947
+    .line 1959
     :goto_c
     if-eqz v1, :cond_e
 
-    .line 1948
+    .line 1960
     const/4 v1, 0x4
 
     const/4 v8, 0x0
@@ -12888,7 +13080,7 @@
 
     goto :goto_d
 
-    .line 1951
+    .line 1963
     :catchall_1
     move-exception v0
 
@@ -12896,14 +13088,14 @@
     :goto_d
     nop
 
-    .line 1954
+    .line 1966
     if-eqz v10, :cond_f
 
     if-nez v24, :cond_10
 
     if-nez v34, :cond_10
 
-    .line 1955
+    .line 1967
     :cond_f
     :try_start_4
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->COLOR_CORRECTION_TRANSFORM:Landroid/hardware/camera2/CaptureResult$Key;
@@ -12914,34 +13106,34 @@
 
     check-cast v0, Landroid/hardware/camera2/params/ColorSpaceTransform;
 
-    .line 1956
+    .line 1968
     if-eqz v0, :cond_10
 
-    .line 1957
+    .line 1969
     invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->extractCcm(Landroid/hardware/camera2/params/ColorSpaceTransform;)[F
 
     move-result-object v0
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_10
 
-    .line 1958
+    .line 1970
     if-eqz v0, :cond_10
 
     move-object/from16 v22, v0
 
     goto :goto_e
 
-    .line 1962
+    .line 1974
     :cond_10
     move-object/from16 v22, v10
 
     :goto_e
     nop
 
-    .line 1963
+    .line 1975
     nop
 
-    .line 1965
+    .line 1977
     :try_start_5
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->SENSOR_NOISE_PROFILE:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -12951,7 +13143,7 @@
 
     check-cast v0, [Landroid/util/Pair;
 
-    .line 1966
+    .line 1978
     if-eqz v0, :cond_14
 
     array-length v1, v0
@@ -12960,18 +13152,18 @@
 
     if-lt v1, v8, :cond_14
 
-    .line 1967
+    .line 1979
     new-array v1, v8, [F
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_4
 
-    .line 1968
+    .line 1980
     :try_start_6
     new-array v10, v8, [F
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_3
 
-    .line 1969
+    .line 1981
     move-object/from16 v23, v0
 
     const/4 v0, 0x0
@@ -12979,11 +13171,11 @@
     :goto_f
     if-ge v0, v8, :cond_15
 
-    .line 1970
+    .line 1982
     :try_start_7
     aget-object v8, v23, v0
 
-    .line 1971
+    .line 1983
     if-eqz v8, :cond_11
 
     move/from16 v28, v0
@@ -13011,7 +13203,7 @@
     :goto_10
     aput v0, v1, v28
 
-    .line 1972
+    .line 1984
     if-eqz v8, :cond_13
 
     iget-object v0, v8, Landroid/util/Pair;->second:Ljava/lang/Object;
@@ -13036,14 +13228,14 @@
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_2
 
-    .line 1969
+    .line 1981
     add-int/lit8 v0, v28, 0x1
 
     const/4 v8, 0x4
 
     goto :goto_f
 
-    .line 1975
+    .line 1987
     :catchall_2
     move-exception v0
 
@@ -13073,7 +13265,7 @@
     :goto_13
     move-object v8, v10
 
-    .line 1977
+    .line 1989
     move/from16 v10, v18
 
     :try_start_8
@@ -13091,7 +13283,7 @@
 
     aput v0, v10, v17
 
-    .line 1978
+    .line 1990
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->COLOR_CORRECTION_GAINS:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v9, v0}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -13100,10 +13292,10 @@
 
     check-cast v0, Landroid/hardware/camera2/params/RggbChannelVector;
 
-    .line 1979
+    .line 1991
     if-eqz v0, :cond_16
 
-    .line 1980
+    .line 1992
     invoke-virtual {v0}, Landroid/hardware/camera2/params/RggbChannelVector;->getRed()F
 
     move-result v18
@@ -13112,7 +13304,7 @@
 
     aput v18, v10, v21
 
-    .line 1981
+    .line 1993
     invoke-virtual {v0}, Landroid/hardware/camera2/params/RggbChannelVector;->getGreenEven()F
 
     move-result v18
@@ -13129,7 +13321,7 @@
 
     aput v18, v10, v27
 
-    .line 1982
+    .line 1994
     invoke-virtual {v0}, Landroid/hardware/camera2/params/RggbChannelVector;->getBlue()F
 
     move-result v0
@@ -13138,17 +13330,17 @@
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_10
 
-    .line 1985
+    .line 1997
     :cond_16
     nop
 
-    .line 1986
+    .line 1998
     nop
 
-    .line 1987
+    .line 1999
     nop
 
-    .line 1989
+    .line 2001
     :try_start_9
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->STATISTICS_LENS_SHADING_CORRECTION_MAP:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -13160,7 +13352,7 @@
     :try_end_9
     .catchall {:try_start_9 .. :try_end_9} :catchall_9
 
-    .line 1990
+    .line 2002
     if-eqz v0, :cond_17
 
     move-object/from16 v18, v1
@@ -13186,14 +13378,14 @@
 
     if-lez v1, :cond_18
 
-    .line 1991
+    .line 2003
     invoke-virtual {v0}, Landroid/hardware/camera2/params/LensShadingMap;->getColumnCount()I
 
     move-result v1
     :try_end_a
     .catchall {:try_start_a .. :try_end_a} :catchall_8
 
-    .line 1992
+    .line 2004
     :try_start_b
     invoke-virtual {v0}, Landroid/hardware/camera2/params/LensShadingMap;->getRowCount()I
 
@@ -13201,7 +13393,7 @@
     :try_end_b
     .catchall {:try_start_b .. :try_end_b} :catchall_7
 
-    .line 1993
+    .line 2005
     move/from16 v17, v1
 
     :try_start_c
@@ -13213,7 +13405,7 @@
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_6
 
-    .line 1994
+    .line 2006
     move/from16 v19, v2
 
     const/4 v2, 0x0
@@ -13225,7 +13417,7 @@
 
     goto :goto_16
 
-    .line 1996
+    .line 2008
     :catchall_5
     move-exception v0
 
@@ -13256,14 +13448,14 @@
 
     goto :goto_14
 
-    .line 1990
+    .line 2002
     :cond_17
     move-object/from16 v18, v1
 
     :cond_18
     const/4 v2, 0x0
 
-    .line 1996
+    .line 2008
     move/from16 v17, v2
 
     move/from16 v19, v17
@@ -13292,10 +13484,10 @@
 
     move/from16 v31, v19
 
-    .line 1998
+    .line 2010
     nop
 
-    .line 2000
+    .line 2012
     const/16 v1, 0x64
 
     :try_start_e
@@ -13307,7 +13499,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 2001
+    .line 2013
     if-eqz v0, :cond_19
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
@@ -13316,7 +13508,7 @@
 
     if-lez v17, :cond_19
 
-    .line 2002
+    .line 2014
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
     move-result v1
@@ -13325,7 +13517,7 @@
 
     goto :goto_17
 
-    .line 2004
+    .line 2016
     :catchall_a
     move-exception v0
 
@@ -13333,26 +13525,26 @@
     :goto_17
     move/from16 v32, v1
 
-    .line 2008
+    .line 2020
     nop
 
-    .line 2009
+    .line 2021
     :try_start_f
     const-string v0, "singleRaw"
 
-    .line 2010
+    .line 2022
     nop
 
-    .line 2011
+    .line 2023
     nop
 
-    .line 2012
+    .line 2024
     nop
 
-    .line 2013
+    .line 2025
     nop
 
-    .line 2014
+    .line 2026
     move-object/from16 v1, p0
 
     move/from16 v2, p1
@@ -13383,38 +13575,38 @@
     :try_end_f
     .catchall {:try_start_f .. :try_end_f} :catchall_10
 
-    .line 2018
+    .line 2030
     const-string v8, ""
 
     if-eqz v1, :cond_1c
 
-    .line 2019
+    .line 2031
     :try_start_10
     iget v0, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->width:I
 
-    .line 2020
+    .line 2032
     iget v2, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->height:I
 
-    .line 2021
+    .line 2033
     iget v4, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->cfaPattern:I
 
-    .line 2022
+    .line 2034
     iget-object v7, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->blackLevel4:[F
 
-    .line 2023
+    .line 2035
     iget v6, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->whiteLevel:F
 
-    .line 2024
+    .line 2036
     const-string v3, "rawBurst"
 
-    .line 2025
+    .line 2037
     iget v5, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->acceptedFrames:I
 
     invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v5
 
-    .line 2026
+    .line 2038
     move v11, v2
 
     move-object/from16 p0, v3
@@ -13443,10 +13635,10 @@
 
     double-to-float v2, v2
 
-    .line 2027
+    .line 2039
     iget v3, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->acceptedFrames:I
 
-    .line 2028
+    .line 2040
     iget-boolean v4, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->superResolved:Z
 
     if-eqz v4, :cond_1a
@@ -13458,7 +13650,7 @@
     :cond_1a
     move-object v4, v8
 
-    .line 2029
+    .line 2041
     :goto_18
     iget-boolean v5, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->usedGlGuide:Z
 
@@ -13502,7 +13694,7 @@
 
     move-result-object v0
 
-    .line 2030
+    .line 2042
     iget-object v1, v1, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->raw:[I
 
     move-object/from16 v4, p0
@@ -13529,13 +13721,13 @@
 
     goto :goto_1a
 
-    .line 2032
+    .line 2044
     :cond_1c
     invoke-static/range {v17 .. v17}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
 
-    .line 2033
+    .line 2045
     const v2, 0x40266666    # 2.6f
 
     move/from16 v39, p1
@@ -13560,13 +13752,13 @@
 
     move-object v0, v8
 
-    .line 2035
+    .line 2047
     :goto_1a
     mul-int v1, v39, v40
 
     new-array v3, v1, [F
 
-    .line 2036
+    .line 2048
     const/high16 v28, 0x3e800000    # 0.25f
 
     move-object/from16 v33, v3
@@ -13581,10 +13773,10 @@
 
     move/from16 v24, v27
 
-    .line 2039
+    .line 2051
     sget-boolean v5, Lcom/motorola/camera/custom/CustomImagingBridge;->lastDevelopUsedGpu:Z
 
-    .line 2040
+    .line 2052
     if-eqz v5, :cond_1d
 
     const-string v5, " gpuRaw=1"
@@ -13617,17 +13809,17 @@
 
     move-result-object v11
 
-    .line 2041
+    .line 2053
     iget-object v0, v10, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->resolved:[I
 
     const/4 v5, 0x5
 
     aget v43, v0, v5
 
-    .line 2042
+    .line 2054
     if-lez v43, :cond_1e
 
-    .line 2043
+    .line 2055
     const/16 v41, 0x200
 
     const/16 v42, 0x18
@@ -13642,21 +13834,21 @@
 
     if-nez v0, :cond_1f
 
-    .line 2044
+    .line 2056
     const-string v0, "Abort CleanBayerRaw export because strip grading was interrupted"
 
     invoke-static {v13, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 2045
+    .line 2057
     return-void
 
-    .line 2042
+    .line 2054
     :cond_1e
     move-object/from16 v7, v38
 
     move/from16 v5, v39
 
-    .line 2049
+    .line 2061
     :cond_1f
     iget v0, v10, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
 
@@ -13679,7 +13871,7 @@
     :cond_20
     const/16 v41, 0x0
 
-    .line 2050
+    .line 2062
     :goto_1c
     if-eqz v41, :cond_21
 
@@ -13711,33 +13903,33 @@
 
     if-nez p0, :cond_22
 
-    .line 2051
+    .line 2063
     return-void
 
-    .line 2050
+    .line 2062
     :cond_21
     move/from16 v0, v40
 
-    .line 2053
+    .line 2065
     :cond_22
     invoke-static {v3, v7, v5, v0, v2}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->computeFromLinearAndSdr([F[IIIF)Lcom/motorola/camera/custom/UltraHdrSynthesizer$PlaneResult;
 
     move-result-object v2
 
-    .line 2055
+    .line 2067
     nop
 
-    .line 2056
+    .line 2068
     invoke-static {v2}, Lcom/motorola/camera/custom/UltraHdrSynthesizer;->toAndroidGainmap(Lcom/motorola/camera/custom/UltraHdrSynthesizer$PlaneResult;)Landroid/graphics/Gainmap;
 
     move-result-object v2
 
-    .line 2057
+    .line 2069
     if-eqz v41, :cond_23
 
     if-eqz v2, :cond_23
 
-    .line 2058
+    .line 2070
     iget v3, v10, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->look:I
 
     move/from16 p0, v1
@@ -13748,11 +13940,11 @@
 
     goto :goto_1d
 
-    .line 2057
+    .line 2069
     :cond_23
     move/from16 p0, v1
 
-    .line 2061
+    .line 2073
     :goto_1d
     sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
@@ -13762,18 +13954,18 @@
     :try_end_10
     .catchall {:try_start_10 .. :try_end_10} :catchall_10
 
-    .line 2062
+    .line 2074
     if-nez v1, :cond_24
 
     return-void
 
-    .line 2065
+    .line 2077
     :cond_24
     if-eqz v24, :cond_25
 
     if-eqz v14, :cond_25
 
-    .line 2066
+    .line 2078
     :try_start_11
     invoke-virtual {v1, v14}, Landroid/graphics/Bitmap;->setColorSpace(Landroid/graphics/ColorSpace;)V
     :try_end_11
@@ -13784,16 +13976,16 @@
     :catchall_b
     move-exception v0
 
-    .line 2068
+    .line 2080
     :cond_25
     :goto_1e
     if-eqz v2, :cond_26
 
-    .line 2069
+    .line 2081
     :try_start_12
     invoke-virtual {v1, v2}, Landroid/graphics/Bitmap;->setGainmap(Landroid/graphics/Gainmap;)V
 
-    .line 2071
+    .line 2083
     :cond_26
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
@@ -13801,7 +13993,7 @@
 
     invoke-direct {v0, v3}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
 
-    .line 2072
+    .line 2084
     sget-object v3, Landroid/graphics/Bitmap$CompressFormat;->JPEG:Landroid/graphics/Bitmap$CompressFormat;
 
     const/16 v5, 0x62
@@ -13814,16 +14006,16 @@
 
     if-nez v3, :cond_27
 
-    .line 2075
+    .line 2087
     :try_start_13
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
     :try_end_13
     .catchall {:try_start_13 .. :try_end_13} :catchall_10
 
-    .line 2072
+    .line 2084
     return-void
 
-    .line 2073
+    .line 2085
     :cond_27
     :try_start_14
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
@@ -13832,14 +14024,14 @@
     :try_end_14
     .catchall {:try_start_14 .. :try_end_14} :catchall_f
 
-    .line 2075
+    .line 2087
     :try_start_15
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 2076
+    .line 2088
     nop
 
-    .line 2078
+    .line 2090
     move-object/from16 v1, p4
 
     const/4 v3, 0x0
@@ -13850,7 +14042,7 @@
     :try_end_15
     .catchall {:try_start_15 .. :try_end_15} :catchall_10
 
-    .line 2080
+    .line 2092
     const/4 v0, 0x0
 
     const/4 v7, 0x0
@@ -13876,15 +14068,15 @@
 
     move-result-object v0
 
-    .line 2082
+    .line 2094
     invoke-static {v8, v4, v5}, Lcom/motorola/camera/custom/CustomImagingBridge;->latestCompassForContainer(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Ljava/lang/String;Ljava/lang/String;)Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;
 
     move-result-object v2
 
-    .line 2083
+    .line 2095
     iget-object v4, v3, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->summary:Ljava/lang/String;
 
-    .line 2084
+    .line 2096
     iget-boolean v6, v3, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->wroteMfnrNight:Z
 
     if-eqz v6, :cond_28
@@ -13896,7 +14088,7 @@
     :cond_28
     move-object/from16 v6, p0
 
-    .line 2085
+    .line 2097
     :goto_1f
     iget v7, v3, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->appliedAntibandingHz:I
 
@@ -13927,7 +14119,7 @@
     :cond_29
     move-object/from16 v3, p0
 
-    .line 2086
+    .line 2098
     :goto_20
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
@@ -13983,10 +14175,10 @@
 
     move-result-object v0
 
-    .line 2087
+    .line 2099
     if-eqz v9, :cond_34
 
-    .line 2088
+    .line 2100
     new-instance v3, Lcom/motorola/camera/photometadata/PhotoMetadata;
 
     new-instance v4, Ljava/io/ByteArrayInputStream;
@@ -13995,25 +14187,25 @@
 
     invoke-direct {v3, v4}, Lcom/motorola/camera/photometadata/PhotoMetadata;-><init>(Ljava/io/InputStream;)V
 
-    .line 2089
+    .line 2101
     nop
 
-    .line 2090
+    .line 2102
     if-eqz v2, :cond_2b
 
-    .line 2091
+    .line 2103
     invoke-static {v3, v2}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampCompassExif(Lcom/motorola/camera/photometadata/PhotoMetadata;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
 
-    .line 2092
+    .line 2104
     move/from16 v4, v17
 
     goto :goto_22
 
-    .line 2090
+    .line 2102
     :cond_2b
     const/4 v4, 0x0
 
-    .line 2094
+    .line 2106
     :goto_22
     if-eqz v0, :cond_2f
 
@@ -14023,10 +14215,10 @@
 
     if-nez v2, :cond_2f
 
-    .line 2095
+    .line 2107
     nop
 
-    .line 2096
+    .line 2108
     if-eqz v10, :cond_2c
 
     const-string v2, " uhdr=raw"
@@ -14036,7 +14228,7 @@
     :cond_2c
     move-object/from16 v2, p0
 
-    .line 2097
+    .line 2109
     :goto_23
     if-eqz v24, :cond_2d
 
@@ -14047,7 +14239,7 @@
     :cond_2d
     move-object/from16 v4, p0
 
-    .line 2098
+    .line 2110
     :goto_24
     if-eqz v34, :cond_2e
 
@@ -14117,20 +14309,20 @@
 
     move-result-object v0
 
-    .line 2099
+    .line 2111
     const-string v2, "ImageDescription"
 
     invoke-virtual {v3, v2, v0}, Lcom/motorola/camera/photometadata/PhotoMetadata;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2100
+    .line 2112
     const-string v2, "UserComment"
 
     invoke-virtual {v3, v2, v0}, Lcom/motorola/camera/photometadata/PhotoMetadata;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2101
+    .line 2113
     move/from16 v4, v17
 
-    .line 2103
+    .line 2115
     :cond_2f
     invoke-virtual {v3, v12}, Lcom/motorola/camera/photometadata/PhotoMetadata;->getAttribute(Ljava/lang/String;)Ljava/lang/String;
 
@@ -14138,7 +14330,7 @@
 
     if-nez v0, :cond_32
 
-    .line 2104
+    .line 2116
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->LENS_FOCAL_LENGTH:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v1, v0}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -14147,12 +14339,12 @@
 
     check-cast v0, Ljava/lang/Float;
 
-    .line 2105
+    .line 2117
     if-nez v0, :cond_31
 
     if-eqz v15, :cond_31
 
-    .line 2106
+    .line 2118
     sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->LENS_INFO_AVAILABLE_FOCAL_LENGTHS:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v15, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -14161,14 +14353,14 @@
 
     check-cast v1, [F
 
-    .line 2107
+    .line 2119
     if-eqz v1, :cond_30
 
     array-length v2, v1
 
     if-lez v2, :cond_30
 
-    .line 2108
+    .line 2120
     const/4 v8, 0x0
 
     aget v0, v1, v8
@@ -14179,17 +14371,17 @@
 
     goto :goto_26
 
-    .line 2107
+    .line 2119
     :cond_30
     const/4 v8, 0x0
 
     goto :goto_26
 
-    .line 2105
+    .line 2117
     :cond_31
     const/4 v8, 0x0
 
-    .line 2111
+    .line 2123
     :goto_26
     if-eqz v0, :cond_33
 
@@ -14213,7 +14405,7 @@
 
     if-lez v1, :cond_33
 
-    .line 2112
+    .line 2124
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
     move-result v0
@@ -14246,21 +14438,21 @@
 
     invoke-virtual {v3, v12, v0}, Lcom/motorola/camera/photometadata/PhotoMetadata;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2113
+    .line 2125
     move/from16 v4, v17
 
     goto :goto_27
 
-    .line 2103
+    .line 2115
     :cond_32
     const/4 v8, 0x0
 
-    .line 2116
+    .line 2128
     :cond_33
     :goto_27
     if-eqz v4, :cond_34
 
-    .line 2117
+    .line 2129
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     array-length v1, v9
@@ -14269,19 +14461,19 @@
 
     invoke-direct {v0, v1}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
 
-    .line 2118
+    .line 2130
     new-instance v1, Ljava/io/ByteArrayInputStream;
 
     invoke-direct {v1, v9}, Ljava/io/ByteArrayInputStream;-><init>([B)V
 
     invoke-virtual {v3, v1, v0, v8}, Lcom/motorola/camera/photometadata/PhotoMetadata;->saveJpegAttributes(Ljava/io/InputStream;Ljava/io/OutputStream;Z)V
 
-    .line 2119
+    .line 2131
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v0
 
-    .line 2120
+    .line 2132
     array-length v1, v0
     :try_end_16
     .catchall {:try_start_16 .. :try_end_16} :catchall_c
@@ -14290,12 +14482,12 @@
 
     if-le v1, v2, :cond_34
 
-    .line 2121
+    .line 2133
     move-object v9, v0
 
     goto :goto_28
 
-    .line 2125
+    .line 2137
     :catchall_c
     move-exception v0
 
@@ -14303,18 +14495,18 @@
     :goto_28
     nop
 
-    .line 2126
+    .line 2138
     if-eqz v10, :cond_35
 
     if-eqz v9, :cond_35
 
-    .line 2127
+    .line 2139
     :try_start_17
     invoke-static {v14, v9}, Lcom/motorola/camera/custom/CustomImagingBridge;->preserveGainmapExifSafe([B[B)[B
 
     move-result-object v9
 
-    .line 2130
+    .line 2142
     :cond_35
     invoke-static/range {p7 .. p7}, Lcom/motorola/camera/storage/MediaFile;->fromMediaFilePath(Lcom/motorola/camera/storage/MediaFilePath;)Lcom/motorola/camera/storage/backend/MediaStoreMediaFile;
 
@@ -14324,23 +14516,23 @@
 
     move-result-object v0
 
-    .line 2131
+    .line 2143
     if-nez v0, :cond_36
 
     return-void
 
-    .line 2132
+    .line 2144
     :cond_36
     invoke-interface {v0}, Lcom/motorola/camera/storage/MediaFile;->getWriteFileDescriptor()Ljava/io/FileDescriptor;
 
     move-result-object v1
 
-    .line 2133
+    .line 2145
     if-nez v1, :cond_37
 
     return-void
 
-    .line 2134
+    .line 2146
     :cond_37
     new-instance v2, Ljava/io/FileOutputStream;
 
@@ -14348,23 +14540,23 @@
     :try_end_17
     .catchall {:try_start_17 .. :try_end_17} :catchall_10
 
-    .line 2135
+    .line 2147
     :try_start_18
     invoke-virtual {v2, v9}, Ljava/io/FileOutputStream;->write([B)V
 
-    .line 2136
+    .line 2148
     invoke-virtual {v2}, Ljava/io/FileOutputStream;->flush()V
     :try_end_18
     .catchall {:try_start_18 .. :try_end_18} :catchall_d
 
-    .line 2137
+    .line 2149
     :try_start_19
     invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
 
-    .line 2138
+    .line 2150
     invoke-interface {v0}, Lcom/motorola/camera/storage/MediaFile;->finish()V
 
-    .line 2139
+    .line 2151
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v0
@@ -14375,7 +14567,7 @@
 
     div-long/2addr v0, v2
 
-    .line 2140
+    .line 2152
     array-length v2, v9
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -14426,10 +14618,10 @@
     :try_end_19
     .catchall {:try_start_19 .. :try_end_19} :catchall_10
 
-    .line 2143
+    .line 2155
     goto :goto_2a
 
-    .line 2134
+    .line 2146
     :catchall_d
     move-exception v0
 
@@ -14451,16 +14643,16 @@
     :goto_29
     throw v1
 
-    .line 2075
+    .line 2087
     :catchall_f
     move-exception v0
 
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 2076
+    .line 2088
     throw v0
 
-    .line 1893
+    .line 1905
     :cond_38
     array-length v0, v1
 
@@ -14486,19 +14678,19 @@
     :try_end_1b
     .catchall {:try_start_1b .. :try_end_1b} :catchall_10
 
-    .line 1894
+    .line 1906
     return-void
 
-    .line 2141
+    .line 2153
     :catchall_10
     move-exception v0
 
-    .line 2142
+    .line 2154
     const-string v1, "runCleanBayerExport failed cleanly (DNG unaffected)"
 
     invoke-static {v13, v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2144
+    .line 2156
     :goto_2a
     return-void
 .end method
@@ -14506,7 +14698,7 @@
 .method private static sensorTransformToSrgbCcm([F)[F
     .locals 26
 
-    .line 2159
+    .line 2171
     move-object/from16 v0, p0
 
     if-eqz v0, :cond_5
@@ -14521,7 +14713,7 @@
 
     goto/16 :goto_3
 
-    .line 2160
+    .line 2172
     :cond_0
     const/4 v2, 0x0
 
@@ -14535,7 +14727,7 @@
 
     aget v8, v0, v7
 
-    .line 2161
+    .line 2173
     const/4 v9, 0x3
 
     aget v10, v0, v9
@@ -14548,7 +14740,7 @@
 
     aget v14, v0, v13
 
-    .line 2162
+    .line 2174
     const/4 v15, 0x6
 
     aget v16, v0, v15
@@ -14561,7 +14753,7 @@
 
     aget v0, v0, v19
 
-    .line 2163
+    .line 2175
     mul-float v20, v12, v0
 
     mul-float v21, v14, v18
@@ -14584,7 +14776,7 @@
 
     sub-float v21, v21, v22
 
-    .line 2164
+    .line 2176
     mul-float v22, v6, v0
 
     mul-float v24, v8, v18
@@ -14611,7 +14803,7 @@
 
     neg-float v5, v5
 
-    .line 2165
+    .line 2177
     mul-float v16, v6, v14
 
     mul-float v18, v8, v12
@@ -14632,7 +14824,7 @@
 
     sub-float/2addr v12, v10
 
-    .line 2166
+    .line 2178
     mul-float v4, v4, v20
 
     mul-float/2addr v6, v1
@@ -14643,7 +14835,7 @@
 
     add-float/2addr v4, v8
 
-    .line 2167
+    .line 2179
     invoke-static {v4}, Ljava/lang/Float;->isFinite(F)Z
 
     move-result v6
@@ -14662,13 +14854,13 @@
 
     goto :goto_2
 
-    .line 2168
+    .line 2180
     :cond_1
     const/high16 v6, 0x3f800000    # 1.0f
 
     div-float/2addr v6, v4
 
-    .line 2170
+    .line 2182
     mul-float v20, v20, v6
 
     mul-float/2addr v2, v6
@@ -14707,27 +14899,27 @@
 
     aput v12, v4, v19
 
-    .line 2175
+    .line 2187
     new-array v0, v3, [F
 
     fill-array-data v0, :array_0
 
-    .line 2180
+    .line 2192
     new-array v1, v3, [F
 
-    .line 2181
+    .line 2193
     move/from16 v2, v25
 
     :goto_0
     if-ge v2, v9, :cond_3
 
-    .line 2182
+    .line 2194
     move/from16 v3, v25
 
     :goto_1
     if-ge v3, v9, :cond_2
 
-    .line 2183
+    .line 2195
     mul-int/lit8 v5, v2, 0x3
 
     add-int v6, v5, v3
@@ -14764,27 +14956,27 @@
 
     aput v8, v1, v6
 
-    .line 2182
+    .line 2194
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1
 
-    .line 2181
+    .line 2193
     :cond_2
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 2188
+    .line 2200
     :cond_3
     return-object v1
 
-    .line 2167
+    .line 2179
     :cond_4
     :goto_2
     return-object v23
 
-    .line 2159
+    .line 2171
     :cond_5
     const/16 v23, 0x0
 
@@ -14824,7 +15016,7 @@
         }
     .end annotation
 
-    .line 585
+    .line 587
     if-eqz p0, :cond_1
 
     if-eqz p1, :cond_1
@@ -14837,31 +15029,31 @@
 
     goto :goto_1
 
-    .line 589
+    .line 591
     :cond_0
     :try_start_0
     new-instance p1, Landroid/hardware/camera2/CaptureRequest$Key;
 
     invoke-direct {p1, p2, p3}, Landroid/hardware/camera2/CaptureRequest$Key;-><init>(Ljava/lang/String;Ljava/lang/Class;)V
 
-    .line 590
+    .line 592
     invoke-virtual {p0, p1, p4}, Landroid/hardware/camera2/CaptureRequest$Builder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_0
 
-    .line 591
+    .line 593
     :catchall_0
     move-exception p0
 
     :goto_0
     nop
 
-    .line 592
+    .line 594
     return-void
 
-    .line 586
+    .line 588
     :cond_1
     :goto_1
     return-void
@@ -14870,12 +15062,12 @@
 .method public static shouldAllowInSensorCrop()Z
     .locals 2
 
-    .line 512
+    .line 514
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->getSelectedProfile()I
 
     move-result v0
 
-    .line 513
+    .line 515
     const/4 v1, 0x4
 
     if-eq v0, v1, :cond_0
@@ -14898,7 +15090,7 @@
 .method public static shouldAllowMcf(Z)Z
     .locals 1
 
-    .line 319
+    .line 321
     if-eqz p0, :cond_0
 
     invoke-static {}, Lcom/motorola/camera/custom/CustomImagingBridge;->getSelectedProfile()I
@@ -14923,7 +15115,7 @@
 .method public static shouldDisableHdr10ForFps(I)Z
     .locals 0
 
-    .line 2367
+    .line 2392
     invoke-static {p0}, Lcom/motorola/camera/custom/VideoConfigHelper;->shouldDisableHdr10ForFps(I)Z
 
     move-result p0
@@ -14934,14 +15126,14 @@
 .method private static shouldSkipStockColorTone(Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;)Z
     .locals 4
 
-    .line 807
+    .line 818
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
     return v0
 
-    .line 808
+    .line 819
     :cond_0
     iget v1, p0, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->profile:I
 
@@ -14953,7 +15145,7 @@
 
     return v3
 
-    .line 809
+    .line 820
     :cond_1
     iget v1, p0, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->profile:I
 
@@ -14965,7 +15157,7 @@
 
     return v0
 
-    .line 810
+    .line 821
     :cond_2
     iget-object v1, p0, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->resolved:[I
 
@@ -14993,7 +15185,7 @@
 .method public static shouldThermalStepDownFps(II)Z
     .locals 0
 
-    .line 2371
+    .line 2396
     invoke-static {p0, p1}, Lcom/motorola/camera/custom/VideoConfigHelper;->shouldThermalStepDownFps(II)Z
 
     move-result p0
@@ -15004,7 +15196,7 @@
 .method private static stampCompassExif(Lcom/motorola/camera/photometadata/PhotoMetadata;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
     .locals 3
 
-    .line 825
+    .line 836
     if-eqz p0, :cond_8
 
     if-eqz p1, :cond_8
@@ -15025,7 +15217,7 @@
 
     goto :goto_3
 
-    .line 828
+    .line 839
     :cond_0
     iget-object v0, p1, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->trueHeadingDeg:Ljava/lang/Float;
 
@@ -15038,7 +15230,7 @@
     :cond_1
     iget-object v0, p1, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->headingDeg:Ljava/lang/Float;
 
-    .line 829
+    .line 840
     :goto_0
     if-eqz v0, :cond_7
 
@@ -15054,7 +15246,7 @@
 
     goto :goto_2
 
-    .line 830
+    .line 841
     :cond_2
     invoke-virtual {v0}, Ljava/lang/Float;->doubleValue()D
 
@@ -15064,12 +15256,12 @@
 
     move-result-object v0
 
-    .line 831
+    .line 842
     if-nez v0, :cond_3
 
     return-void
 
-    .line 832
+    .line 843
     :cond_3
     const-string v1, "GPSImgDirection"
 
@@ -15077,7 +15269,7 @@
 
     move-result-object v2
 
-    .line 833
+    .line 844
     if-eqz v2, :cond_4
 
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
@@ -15086,11 +15278,11 @@
 
     if-eqz v2, :cond_6
 
-    .line 834
+    .line 845
     :cond_4
     invoke-virtual {p0, v1, v0}, Lcom/motorola/camera/photometadata/PhotoMetadata;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 835
+    .line 846
     iget-object p1, p1, Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;->trueHeadingDeg:Ljava/lang/Float;
 
     if-eqz p1, :cond_5
@@ -15107,16 +15299,16 @@
 
     invoke-virtual {p0, v0, p1}, Lcom/motorola/camera/photometadata/PhotoMetadata;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 837
+    .line 848
     :cond_6
     return-void
 
-    .line 829
+    .line 840
     :cond_7
     :goto_2
     return-void
 
-    .line 826
+    .line 837
     :cond_8
     :goto_3
     return-void
@@ -15125,19 +15317,19 @@
 .method private static stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;)V
     .locals 1
 
-    .line 841
+    .line 852
     const/4 v0, 0x0
 
     invoke-static {p0, p1, p2, p3, v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
 
-    .line 842
+    .line 853
     return-void
 .end method
 
 .method private static stampExifDescription(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;[BLcom/motorola/camera/photometadata/PhotoMetadata;Ljava/lang/String;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
     .locals 3
 
-    .line 848
+    .line 859
     const-string v0, "CustomImagingBridge"
 
     if-eqz p2, :cond_2
@@ -15151,20 +15343,20 @@
 
     if-nez v1, :cond_2
 
-    .line 849
+    .line 860
     const-string v1, "ImageDescription"
 
     invoke-virtual {p2, v1, p3}, Lcom/motorola/camera/photometadata/PhotoMetadata;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 850
+    .line 861
     const-string v1, "UserComment"
 
     invoke-virtual {p2, v1, p3}, Lcom/motorola/camera/photometadata/PhotoMetadata;->setAttribute(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 851
+    .line 862
     invoke-static {p2, p4}, Lcom/motorola/camera/custom/CustomImagingBridge;->stampCompassExif(Lcom/motorola/camera/photometadata/PhotoMetadata;Lcom/motorola/camera/custom/TelemetryCollector$CompassSnapshot;)V
 
-    .line 852
+    .line 863
     new-instance p4, Ljava/io/ByteArrayOutputStream;
 
     array-length v1, p1
@@ -15173,7 +15365,7 @@
 
     invoke-direct {p4, v1}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
 
-    .line 853
+    .line 864
     new-instance v1, Ljava/io/ByteArrayInputStream;
 
     invoke-direct {v1, p1}, Ljava/io/ByteArrayInputStream;-><init>([B)V
@@ -15182,12 +15374,12 @@
 
     invoke-virtual {p2, v1, p4, v2}, Lcom/motorola/camera/photometadata/PhotoMetadata;->saveJpegAttributes(Ljava/io/InputStream;Ljava/io/OutputStream;Z)V
 
-    .line 854
+    .line 865
     invoke-virtual {p4}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object p4
 
-    .line 855
+    .line 866
     invoke-virtual {p2}, Lcom/motorola/camera/photometadata/PhotoMetadata;->isUltraHdr()Z
 
     move-result p2
@@ -15198,7 +15390,7 @@
 
     move-result-object p4
 
-    .line 856
+    .line 867
     :cond_0
     if-eqz p4, :cond_1
 
@@ -15208,7 +15400,7 @@
 
     if-le p1, p2, :cond_1
 
-    .line 857
+    .line 868
     iget-object p0, p0, Lcom/motorola/camera/saving/SaveImageService$ImageContainer;->mMediaData:Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;
 
     invoke-static {p4}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
@@ -15217,7 +15409,7 @@
 
     invoke-virtual {p0, p1}, Lcom/motorola/camera/capturedmediadata/CapturedImageMediaData;->setByteBuffer(Ljava/nio/ByteBuffer;)V
 
-    .line 859
+    .line 870
     :cond_1
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -15243,23 +15435,23 @@
 
     goto :goto_0
 
-    .line 861
+    .line 872
     :catchall_0
     move-exception p0
 
-    .line 862
+    .line 873
     const-string p1, "stampExifDescription skipped"
 
     invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     goto :goto_1
 
-    .line 863
+    .line 874
     :cond_2
     :goto_0
     nop
 
-    .line 864
+    .line 875
     :goto_1
     return-void
 .end method
@@ -15267,32 +15459,32 @@
 .method private static toByteArray(Ljava/nio/ByteBuffer;)[B
     .locals 1
 
-    .line 2192
+    .line 2204
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->duplicate()Ljava/nio/ByteBuffer;
 
     move-result-object p0
 
-    .line 2193
+    .line 2205
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->clear()Ljava/nio/ByteBuffer;
 
-    .line 2194
+    .line 2206
     invoke-virtual {p0}, Ljava/nio/ByteBuffer;->remaining()I
 
     move-result v0
 
     new-array v0, v0, [B
 
-    .line 2195
+    .line 2207
     invoke-virtual {p0, v0}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
 
-    .line 2196
+    .line 2208
     return-object v0
 .end method
 
 .method private static tryMultiFrameRawMerge([BIII[FF[F[FLandroid/hardware/camera2/TotalCaptureResult;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;Ljava/lang/String;)Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;
     .locals 51
 
-    .line 1543
+    .line 1555
     move/from16 v2, p1
 
     move/from16 v3, p2
@@ -15326,14 +15518,14 @@
 
     long-to-int v7, v7
 
-    .line 1544
+    .line 1556
     const-wide/16 v8, 0x2
 
     mul-long/2addr v5, v8
 
     long-to-int v5, v5
 
-    .line 1545
+    .line 1557
     mul-int/lit8 v6, v2, 0x10
 
     add-int v8, v5, v6
@@ -15344,34 +15536,34 @@
 
     move-result v6
 
-    .line 1546
+    .line 1558
     nop
 
-    .line 1547
+    .line 1559
     const/4 v8, 0x5
 
     invoke-static {v4, v7, v6, v8}, Lcom/motorola/camera/custom/MultiFrameBurstController;->snapshotSessionFrames(Ljava/lang/String;III)[Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;
 
     move-result-object v6
 
-    .line 1548
+    .line 1560
     array-length v8, v6
 
     const/4 v9, 0x1
 
     if-ge v8, v9, :cond_0
 
-    .line 1549
+    .line 1561
     invoke-static {v12, v11, v11}, Lcom/motorola/camera/custom/MultiFrameBurstController;->recordMergeDiagnostics(ZFF)V
 
-    .line 1550
+    .line 1562
     return-object v18
 
-    .line 1553
+    .line 1565
     :cond_0
     nop
 
-    .line 1554
+    .line 1566
     const-string v8, "3"
 
     invoke-virtual {v8, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -15382,12 +15574,12 @@
 
     if-eqz v8, :cond_1
 
-    .line 1555
+    .line 1567
     const/4 v1, 0x4
 
     goto :goto_0
 
-    .line 1556
+    .line 1568
     :cond_1
     if-eqz v1, :cond_2
 
@@ -15403,25 +15595,25 @@
 
     if-eq v1, v13, :cond_2
 
-    .line 1557
+    .line 1569
     const/4 v1, 0x3
 
     goto :goto_0
 
-    .line 1560
+    .line 1572
     :cond_2
     move v1, v9
 
     :goto_0
     nop
 
-    .line 1561
+    .line 1573
     nop
 
-    .line 1562
+    .line 1574
     nop
 
-    .line 1563
+    .line 1575
     const/high16 v8, 0x40c00000    # 6.0f
 
     invoke-static {v4, v8}, Lcom/motorola/camera/custom/CustomImagingBridge;->calibratedFocalLengthPx(Ljava/lang/String;F)F
@@ -15430,13 +15622,13 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_3
 
-    .line 1564
+    .line 1576
     nop
 
-    .line 1565
+    .line 1577
     nop
 
-    .line 1566
+    .line 1578
     const-wide/16 v19, 0x0
 
     const/16 v21, 0x0
@@ -15445,7 +15637,7 @@
 
     if-eqz v0, :cond_9
 
-    .line 1567
+    .line 1579
     :try_start_1
     sget-object v11, Landroid/hardware/camera2/CaptureResult;->SENSOR_TIMESTAMP:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -15457,7 +15649,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 1568
+    .line 1580
     move/from16 v23, v12
 
     :try_start_2
@@ -15469,7 +15661,7 @@
 
     check-cast v12, Ljava/lang/Long;
 
-    .line 1569
+    .line 1581
     sget-object v13, Landroid/hardware/camera2/CaptureResult;->SENSOR_SENSITIVITY:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v13}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -15478,7 +15670,7 @@
 
     check-cast v13, Ljava/lang/Integer;
 
-    .line 1570
+    .line 1582
     sget-object v15, Landroid/hardware/camera2/CaptureResult;->LENS_FOCAL_LENGTH:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v15}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -15487,7 +15679,7 @@
 
     check-cast v15, Ljava/lang/Float;
 
-    .line 1571
+    .line 1583
     sget-object v10, Landroid/hardware/camera2/CaptureResult;->LENS_FOCUS_DISTANCE:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v10}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -15496,7 +15688,7 @@
 
     check-cast v10, Ljava/lang/Float;
 
-    .line 1572
+    .line 1584
     sget-object v9, Landroid/hardware/camera2/CaptureResult;->LENS_STATE:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v0, v9}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -15505,7 +15697,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 1573
+    .line 1585
     if-eqz v11, :cond_3
 
     invoke-virtual {v11}, Ljava/lang/Long;->longValue()J
@@ -15522,7 +15714,7 @@
 
     goto :goto_1
 
-    .line 1574
+    .line 1586
     :cond_3
     move-wide/from16 v28, v19
 
@@ -15545,7 +15737,7 @@
 
     goto :goto_2
 
-    .line 1575
+    .line 1587
     :cond_4
     const-wide/32 v25, 0x989680
 
@@ -15562,7 +15754,7 @@
 
     move-result v17
 
-    .line 1576
+    .line 1588
     :cond_5
     if-eqz v15, :cond_6
 
@@ -15574,7 +15766,7 @@
 
     if-lez v9, :cond_6
 
-    .line 1577
+    .line 1589
     invoke-virtual {v15}, Ljava/lang/Float;->floatValue()F
 
     move-result v8
@@ -15585,7 +15777,7 @@
 
     move v8, v4
 
-    .line 1579
+    .line 1591
     :cond_6
     if-eqz v10, :cond_7
 
@@ -15605,7 +15797,7 @@
 
     goto :goto_3
 
-    .line 1580
+    .line 1592
     :cond_7
     const/high16 v4, 0x7fc00000    # Float.NaN
 
@@ -15632,7 +15824,7 @@
 
     goto :goto_5
 
-    .line 1648
+    .line 1660
     :catchall_0
     move-exception v0
 
@@ -15640,7 +15832,7 @@
 
     goto/16 :goto_1b
 
-    .line 1566
+    .line 1578
     :cond_9
     move/from16 v23, v12
 
@@ -15656,7 +15848,7 @@
 
     const-wide/32 v8, 0x989680
 
-    .line 1584
+    .line 1596
     :goto_5
     cmp-long v26, v28, v19
 
@@ -15671,13 +15863,13 @@
 
     move-result-wide v10
 
-    .line 1583
+    .line 1595
     :goto_6
     invoke-static {v10, v11, v8, v9}, Lcom/motorola/camera/custom/TelemetryCollector;->latestGyroExcursionRad(JJ)F
 
     move-result v10
 
-    .line 1585
+    .line 1597
     cmpg-float v11, v10, v21
 
     if-gez v11, :cond_b
@@ -15689,7 +15881,7 @@
     :cond_b
     move/from16 v30, v10
 
-    .line 1586
+    .line 1598
     :goto_7
     cmpl-float v10, v13, v21
 
@@ -15702,16 +15894,16 @@
     :cond_c
     move/from16 v10, v21
 
-    .line 1587
+    .line 1599
     :goto_8
     invoke-static {v6, v4}, Lcom/motorola/camera/custom/MultiFrameBurstController;->computeFocusSpreadDiopters([Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;F)F
 
     move-result v11
 
-    .line 1588
+    .line 1600
     nop
 
-    .line 1589
+    .line 1601
     if-lez v26, :cond_d
 
     move-wide/from16 v31, v28
@@ -15721,7 +15913,7 @@
     :cond_d
     const-wide/high16 v31, -0x8000000000000000L
 
-    .line 1590
+    .line 1602
     :goto_9
     array-length v12, v6
 
@@ -15736,7 +15928,7 @@
 
     aget-object v14, v6, v15
 
-    .line 1591
+    .line 1603
     move-wide/from16 p8, v8
 
     iget-wide v8, v14, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->timestampNs:J
@@ -15745,7 +15937,7 @@
 
     if-lez v8, :cond_f
 
-    .line 1592
+    .line 1604
     iget-wide v8, v14, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->timestampNs:J
 
     cmp-long v8, v8, v35
@@ -15756,7 +15948,7 @@
 
     move-wide/from16 v35, v8
 
-    .line 1593
+    .line 1605
     :cond_e
     iget-wide v8, v14, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->timestampNs:J
 
@@ -15768,7 +15960,7 @@
 
     move-wide/from16 v31, v8
 
-    .line 1590
+    .line 1602
     :cond_f
     add-int/lit8 v15, v15, 0x1
 
@@ -15776,7 +15968,7 @@
 
     goto :goto_a
 
-    .line 1596
+    .line 1608
     :cond_10
     move-wide/from16 p8, v8
 
@@ -15801,7 +15993,7 @@
     :cond_11
     const/high16 v8, 0x7fc00000    # Float.NaN
 
-    .line 1598
+    .line 1610
     :goto_b
     const/4 v9, 0x4
 
@@ -15821,15 +16013,15 @@
 
     if-eqz v0, :cond_13
 
-    .line 1601
+    .line 1613
     const/4 v0, 0x1
 
     invoke-static {v0, v11, v8}, Lcom/motorola/camera/custom/MultiFrameBurstController;->recordMergeDiagnostics(ZFF)V
 
-    .line 1602
+    .line 1614
     return-object v18
 
-    .line 1605
+    .line 1617
     :cond_13
     const/4 v0, 0x3
 
@@ -15842,13 +16034,13 @@
     :cond_14
     const/4 v0, 0x6
 
-    .line 1606
+    .line 1618
     :goto_d
     new-instance v4, Lcom/motorola/camera/custom/MultiFrameRawEngine;
 
     invoke-direct {v4, v1, v0}, Lcom/motorola/camera/custom/MultiFrameRawEngine;-><init>(II)V
 
-    .line 1608
+    .line 1620
     cmp-long v0, v35, v33
 
     if-gez v0, :cond_15
@@ -15860,14 +16052,14 @@
     :cond_15
     move-wide/from16 v0, v28
 
-    .line 1609
+    .line 1621
     :goto_e
     nop
 
-    .line 1610
+    .line 1622
     nop
 
-    .line 1611
+    .line 1623
     array-length v9, v6
 
     const-wide/16 v14, -0x1
@@ -15881,7 +16073,7 @@
 
     aget-object v12, v6, v10
 
-    .line 1612
+    .line 1624
     move/from16 v16, v8
 
     move/from16 v17, v9
@@ -15926,7 +16118,7 @@
 
     goto/16 :goto_14
 
-    .line 1613
+    .line 1625
     :cond_16
     iget-object v8, v12, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->raw:[B
 
@@ -15934,7 +16126,7 @@
 
     move-result-object v8
 
-    .line 1614
+    .line 1626
     if-nez v8, :cond_17
 
     move-wide/from16 v31, p8
@@ -15963,7 +16155,7 @@
 
     goto/16 :goto_14
 
-    .line 1615
+    .line 1627
     :cond_17
     iget-wide v14, v12, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->exposureNs:J
 
@@ -15978,7 +16170,7 @@
     :cond_18
     move-wide/from16 v14, p8
 
-    .line 1616
+    .line 1628
     :goto_10
     iget v9, v12, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->iso:I
 
@@ -15991,7 +16183,7 @@
     :cond_19
     move/from16 v9, v25
 
-    .line 1617
+    .line 1629
     :goto_11
     iget v2, v12, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->focalLengthPx:F
 
@@ -16006,7 +16198,7 @@
     :cond_1a
     move v2, v13
 
-    .line 1618
+    .line 1630
     :goto_12
     iget v3, v12, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->gyroExcursionRad:F
 
@@ -16021,7 +16213,7 @@
     :cond_1b
     move/from16 v3, v21
 
-    .line 1619
+    .line 1631
     :goto_13
     move/from16 v31, v3
 
@@ -16033,7 +16225,7 @@
 
     move-result-object v3
 
-    .line 1620
+    .line 1632
     move-wide/from16 v35, v0
 
     new-instance v0, Lcom/motorola/camera/custom/MultiFrameRawEngine$FrameInput;
@@ -16114,19 +16306,19 @@
 
     invoke-virtual {v1, v0}, Lcom/motorola/camera/custom/MultiFrameRawEngine;->addFrame(Lcom/motorola/camera/custom/MultiFrameRawEngine$FrameInput;)V
 
-    .line 1623
+    .line 1635
     move-object/from16 v0, v45
 
     iget-wide v4, v0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->timestampNs:J
 
-    .line 1624
+    .line 1636
     add-int/lit8 v24, v24, 0x1
 
     move-wide v14, v4
 
     goto :goto_14
 
-    .line 1612
+    .line 1624
     :cond_1c
     move-wide/from16 v31, p8
 
@@ -16152,7 +16344,7 @@
 
     const/16 v33, 0x1
 
-    .line 1611
+    .line 1623
     :goto_14
     add-int/lit8 v10, v27, 0x1
 
@@ -16180,7 +16372,7 @@
 
     goto/16 :goto_f
 
-    .line 1626
+    .line 1638
     :cond_1d
     move-wide/from16 v31, p8
 
@@ -16202,7 +16394,7 @@
 
     if-nez v24, :cond_1e
 
-    .line 1627
+    .line 1639
     move/from16 v0, v40
 
     move/from16 v4, v41
@@ -16211,10 +16403,10 @@
 
     invoke-static {v5, v0, v4}, Lcom/motorola/camera/custom/MultiFrameBurstController;->recordMergeDiagnostics(ZFF)V
 
-    .line 1628
+    .line 1640
     return-object v18
 
-    .line 1630
+    .line 1642
     :cond_1e
     move/from16 v0, v40
 
@@ -16232,16 +16424,16 @@
 
     move-result-object v6
 
-    .line 1631
+    .line 1643
     if-nez v6, :cond_1f
 
-    .line 1632
+    .line 1644
     invoke-static {v5, v0, v4}, Lcom/motorola/camera/custom/MultiFrameBurstController;->recordMergeDiagnostics(ZFF)V
 
-    .line 1633
+    .line 1645
     return-object v18
 
-    .line 1635
+    .line 1647
     :cond_1f
     cmp-long v7, v28, v14
 
@@ -16257,7 +16449,7 @@
     :goto_15
     move-wide/from16 v7, v28
 
-    .line 1636
+    .line 1648
     move/from16 v13, v39
 
     move-wide/from16 v9, v43
@@ -16266,7 +16458,7 @@
 
     move-result-object v9
 
-    .line 1637
+    .line 1649
     move/from16 v40, v0
 
     new-instance v0, Lcom/motorola/camera/custom/MultiFrameRawEngine$FrameInput;
@@ -16305,10 +16497,10 @@
 
     invoke-virtual {v1, v0}, Lcom/motorola/camera/custom/MultiFrameRawEngine;->addFrame(Lcom/motorola/camera/custom/MultiFrameRawEngine$FrameInput;)V
 
-    .line 1640
+    .line 1652
     nop
 
-    .line 1641
+    .line 1653
     invoke-virtual {v1}, Lcom/motorola/camera/custom/MultiFrameRawEngine;->size()I
 
     move-result v0
@@ -16317,14 +16509,14 @@
 
     if-lt v0, v2, :cond_23
 
-    .line 1642
+    .line 1654
     invoke-static {}, Lcom/motorola/camera/custom/GpuComputeContext;->acquire()Lcom/motorola/camera/custom/GpuComputeContext$Scope;
 
     move-result-object v3
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_3
 
-    .line 1643
+    .line 1655
     if-eqz v3, :cond_21
 
     :try_start_3
@@ -16341,7 +16533,7 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    .line 1644
+    .line 1656
     :goto_16
     if-eqz v3, :cond_24
 
@@ -16352,7 +16544,7 @@
 
     goto :goto_18
 
-    .line 1642
+    .line 1654
     :catchall_1
     move-exception v0
 
@@ -16377,11 +16569,11 @@
     :goto_17
     throw v1
 
-    .line 1641
+    .line 1653
     :cond_23
     move-object/from16 v0, v18
 
-    .line 1646
+    .line 1658
     :cond_24
     :goto_18
     if-eqz v0, :cond_26
@@ -16410,14 +16602,14 @@
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_3
 
-    .line 1647
+    .line 1659
     return-object v0
 
-    .line 1648
+    .line 1660
     :catchall_3
     move-exception v0
 
-    .line 1649
+    .line 1661
     :goto_1b
     const/high16 v1, 0x7fc00000    # Float.NaN
 
@@ -16425,21 +16617,21 @@
 
     invoke-static {v5, v1, v1}, Lcom/motorola/camera/custom/MultiFrameBurstController;->recordMergeDiagnostics(ZFF)V
 
-    .line 1650
+    .line 1662
     const-string v1, "CustomImagingBridge"
 
     const-string v2, "MultiFrameRaw merge skipped (singleRaw fallback)"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1651
+    .line 1663
     return-object v18
 .end method
 
 .method private static tryProfile0ZslRawUpgrade(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;IIZZ)Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;
     .locals 25
 
-    .line 1719
+    .line 1731
     move-object/from16 v9, p1
 
     move/from16 v1, p2
@@ -16478,7 +16670,7 @@
 
     goto/16 :goto_18
 
-    .line 1723
+    .line 1735
     :cond_0
     move-object/from16 v0, p0
 
@@ -16487,12 +16679,12 @@
 
     move-result-object v10
 
-    .line 1724
+    .line 1736
     invoke-static {v0}, Lcom/motorola/camera/custom/CustomImagingBridge;->extractCaptureResult(Lcom/motorola/camera/saving/SaveImageService$ImageContainer;)Landroid/hardware/camera2/TotalCaptureResult;
 
     move-result-object v8
 
-    .line 1725
+    .line 1737
     if-eqz v10, :cond_1c
 
     if-nez v8, :cond_1
@@ -16501,7 +16693,7 @@
 
     goto/16 :goto_16
 
-    .line 1727
+    .line 1739
     :cond_1
     const/4 v11, 0x0
 
@@ -16509,19 +16701,19 @@
 
     move-result v0
 
-    .line 1728
+    .line 1740
     const/4 v12, 0x1
 
     invoke-static {v1, v2, v12}, Lcom/motorola/camera/custom/MultiFrameBurstController;->estimateRawBytesForGeometry(IIZ)I
 
     move-result v3
 
-    .line 1729
+    .line 1741
     if-gtz v0, :cond_2
 
     return-object v15
 
-    .line 1730
+    .line 1742
     :cond_2
     mul-int/lit8 v4, v1, 0x10
 
@@ -16533,29 +16725,29 @@
 
     move-result v3
 
-    .line 1731
+    .line 1743
     nop
 
-    .line 1732
+    .line 1744
     const/4 v4, 0x6
 
     invoke-static {v10, v0, v3, v4}, Lcom/motorola/camera/custom/MultiFrameBurstController;->snapshotSessionFrames(Ljava/lang/String;III)[Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;
 
     move-result-object v3
 
-    .line 1733
+    .line 1745
     invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->latestCamera0TempC()Ljava/lang/Float;
 
     move-result-object v0
 
-    .line 1734
+    .line 1746
     iget v4, v9, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->profile:I
 
     iget v5, v9, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->zoom:F
 
     iget v6, v9, Lcom/motorola/camera/custom/CustomImagingBridge$ShotDecision;->lux:F
 
-    .line 1736
+    .line 1748
     if-eqz v0, :cond_3
 
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
@@ -16572,7 +16764,7 @@
     :goto_0
     array-length v0, v3
 
-    .line 1734
+    .line 1746
     move/from16 v19, p4
 
     move/from16 v20, p5
@@ -16589,29 +16781,29 @@
 
     move-result v4
 
-    .line 1737
+    .line 1749
     const/4 v14, 0x2
 
     if-ge v4, v14, :cond_4
 
     return-object v15
 
-    .line 1739
+    .line 1751
     :cond_4
     invoke-static {v10}, Lcom/motorola/camera/settings/SettingsManager;->getCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
 
     move-result-object v5
 
-    .line 1740
+    .line 1752
     if-nez v5, :cond_5
 
     return-object v15
 
-    .line 1741
+    .line 1753
     :cond_5
     nop
 
-    .line 1742
+    .line 1754
     sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_COLOR_FILTER_ARRANGEMENT:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v5, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -16620,7 +16812,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 1743
+    .line 1755
     if-eqz v0, :cond_6
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
@@ -16634,7 +16826,7 @@
     :cond_6
     move v6, v11
 
-    .line 1744
+    .line 1756
     :goto_1
     const/4 v0, 0x4
 
@@ -16656,7 +16848,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_a
 
-    .line 1745
+    .line 1757
     move-object/from16 v16, v15
 
     :try_start_1
@@ -16668,10 +16860,10 @@
 
     check-cast v15, Landroid/hardware/camera2/params/BlackLevelPattern;
 
-    .line 1746
+    .line 1758
     if-eqz v15, :cond_7
 
-    .line 1747
+    .line 1759
     move/from16 p4, v13
 
     invoke-virtual {v15, v11, v11}, Landroid/hardware/camera2/params/BlackLevelPattern;->getOffsetForIndex(II)I
@@ -16682,7 +16874,7 @@
 
     aput v13, v4, v11
 
-    .line 1748
+    .line 1760
     invoke-virtual {v15, v12, v11}, Landroid/hardware/camera2/params/BlackLevelPattern;->getOffsetForIndex(II)I
 
     move-result v13
@@ -16691,7 +16883,7 @@
 
     aput v13, v4, v12
 
-    .line 1749
+    .line 1761
     invoke-virtual {v15, v11, v12}, Landroid/hardware/camera2/params/BlackLevelPattern;->getOffsetForIndex(II)I
 
     move-result v13
@@ -16700,7 +16892,7 @@
 
     aput v13, v4, v14
 
-    .line 1750
+    .line 1762
     invoke-virtual {v15, v12, v12}, Landroid/hardware/camera2/params/BlackLevelPattern;->getOffsetForIndex(II)I
 
     move-result v13
@@ -16711,11 +16903,11 @@
 
     goto :goto_2
 
-    .line 1746
+    .line 1758
     :cond_7
     move/from16 p4, v13
 
-    .line 1752
+    .line 1764
     :goto_2
     sget-object v13, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_WHITE_LEVEL:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
@@ -16725,7 +16917,7 @@
 
     check-cast v13, Ljava/lang/Integer;
 
-    .line 1753
+    .line 1765
     if-eqz v13, :cond_8
 
     invoke-virtual {v13}, Ljava/lang/Integer;->intValue()I
@@ -16745,14 +16937,14 @@
     :cond_8
     const v13, 0x447fc000    # 1023.0f
 
-    .line 1755
+    .line 1767
     :goto_3
     nop
 
-    .line 1756
+    .line 1768
     nop
 
-    .line 1758
+    .line 1770
     :try_start_2
     sget-object v15, Landroid/hardware/camera2/CaptureResult;->SENSOR_NOISE_PROFILE:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -16764,7 +16956,7 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_3
 
-    .line 1759
+    .line 1771
     if-eqz v15, :cond_b
 
     move/from16 v17, v12
@@ -16774,28 +16966,28 @@
 
     if-lt v12, v0, :cond_c
 
-    .line 1760
+    .line 1772
     new-array v12, v0, [F
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_2
 
-    .line 1761
+    .line 1773
     :try_start_4
     new-array v14, v0, [F
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_1
 
-    .line 1762
+    .line 1774
     nop
 
     :goto_4
     if-ge v11, v0, :cond_d
 
-    .line 1763
+    .line 1775
     :try_start_5
     aget-object v0, v15, v11
 
-    .line 1764
+    .line 1776
     const/16 v20, 0x0
 
     if-eqz v0, :cond_9
@@ -16820,7 +17012,7 @@
     :goto_5
     aput v1, v12, v11
 
-    .line 1765
+    .line 1777
     if-eqz v0, :cond_a
 
     iget-object v1, v0, Landroid/util/Pair;->second:Ljava/lang/Object;
@@ -16840,7 +17032,7 @@
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_0
 
-    .line 1762
+    .line 1774
     add-int/lit8 v11, v11, 0x1
 
     move/from16 v1, p2
@@ -16849,7 +17041,7 @@
 
     goto :goto_4
 
-    .line 1768
+    .line 1780
     :catchall_0
     move-exception v0
 
@@ -16867,11 +17059,11 @@
 
     goto :goto_6
 
-    .line 1759
+    .line 1771
     :cond_b
     move/from16 v17, v12
 
-    .line 1768
+    .line 1780
     :cond_c
     move-object/from16 v12, v16
 
@@ -16893,7 +17085,7 @@
     :goto_7
     nop
 
-    .line 1770
+    .line 1782
     :try_start_6
     array-length v0, v3
 
@@ -16903,17 +17095,17 @@
 
     invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
 
-    .line 1771
+    .line 1783
     array-length v0, v3
 
     add-int/lit8 v0, v0, -0x1
 
     aget-object v0, v3, v0
 
-    .line 1772
+    .line 1784
     iget-object v0, v0, Lcom/motorola/camera/custom/MultiFrameBurstController$BurstFrameSnapshot;->raw:[B
 
-    .line 1773
+    .line 1785
     move/from16 v1, p2
 
     move-object v11, v5
@@ -16930,7 +17122,7 @@
 
     move-result-object v15
 
-    .line 1776
+    .line 1788
     if-eqz v15, :cond_1b
 
     iget v0, v15, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->acceptedFrames:I
@@ -16951,11 +17143,11 @@
 
     goto/16 :goto_15
 
-    .line 1781
+    .line 1793
     :cond_e
     nop
 
-    .line 1783
+    .line 1795
     :try_start_7
     sget-object v0, Landroid/graphics/ColorSpace$Named;->DISPLAY_P3:Landroid/graphics/ColorSpace$Named;
 
@@ -16974,7 +17166,7 @@
     :cond_f
     const/4 v0, 0x0
 
-    .line 1784
+    .line 1796
     :goto_8
     move v6, v0
 
@@ -16985,7 +17177,7 @@
 
     const/4 v6, 0x0
 
-    .line 1785
+    .line 1797
     :goto_9
     :try_start_8
     invoke-static {v10}, Lcom/motorola/camera/custom/CustomImagingBridge;->isFrontCameraId(Ljava/lang/String;)Z
@@ -17007,7 +17199,7 @@
 
     move-result-object v0
 
-    .line 1786
+    .line 1798
     :goto_a
     sget-object v3, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_COLOR_TRANSFORM1:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
@@ -17021,7 +17213,7 @@
 
     move-result-object v19
 
-    .line 1787
+    .line 1799
     sget-object v3, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_COLOR_TRANSFORM2:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v11, v3}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -17034,7 +17226,7 @@
 
     move-result-object v21
 
-    .line 1788
+    .line 1800
     sget-object v3, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_REFERENCE_ILLUMINANT1:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v11, v3}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -17043,7 +17235,7 @@
 
     check-cast v3, Ljava/lang/Integer;
 
-    .line 1789
+    .line 1801
     sget-object v4, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_REFERENCE_ILLUMINANT2:Landroid/hardware/camera2/CameraCharacteristics$Key;
 
     invoke-virtual {v11, v4}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
@@ -17052,13 +17244,13 @@
 
     check-cast v4, Ljava/lang/Byte;
 
-    .line 1790
+    .line 1802
     if-eqz v19, :cond_14
 
-    .line 1791
+    .line 1803
     nop
 
-    .line 1792
+    .line 1804
     if-eqz v3, :cond_11
 
     invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
@@ -17073,7 +17265,7 @@
     :goto_b
     move/from16 v20, v3
 
-    .line 1793
+    .line 1805
     if-eqz v4, :cond_12
 
     invoke-virtual {v4}, Ljava/lang/Byte;->byteValue()B
@@ -17090,7 +17282,7 @@
     :goto_c
     move/from16 v22, v3
 
-    .line 1794
+    .line 1806
     if-eqz v0, :cond_13
 
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
@@ -17104,7 +17296,7 @@
     :cond_13
     const/high16 v23, 0x7fc00000    # Float.NaN
 
-    .line 1791
+    .line 1803
     :goto_d
     move/from16 v24, v6
 
@@ -17114,15 +17306,15 @@
 
     goto :goto_e
 
-    .line 1795
+    .line 1807
     :cond_14
     move-object/from16 v0, v16
 
-    .line 1796
+    .line 1808
     :goto_e
     if-nez v0, :cond_15
 
-    .line 1797
+    .line 1809
     sget-object v3, Landroid/hardware/camera2/CaptureResult;->COLOR_CORRECTION_TRANSFORM:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v8, v3}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -17131,7 +17323,7 @@
 
     check-cast v3, Landroid/hardware/camera2/params/ColorSpaceTransform;
 
-    .line 1798
+    .line 1810
     if-eqz v3, :cond_15
 
     invoke-static {v3}, Lcom/motorola/camera/custom/CustomImagingBridge;->extractCcm(Landroid/hardware/camera2/params/ColorSpaceTransform;)[F
@@ -17142,7 +17334,7 @@
 
     goto :goto_f
 
-    .line 1800
+    .line 1812
     :cond_15
     move-object v7, v0
 
@@ -17167,7 +17359,7 @@
 
     aput v0, v3, v4
 
-    .line 1801
+    .line 1813
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->COLOR_CORRECTION_GAINS:Landroid/hardware/camera2/CaptureResult$Key;
 
     invoke-virtual {v8, v0}, Landroid/hardware/camera2/TotalCaptureResult;->get(Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
@@ -17176,10 +17368,10 @@
 
     check-cast v0, Landroid/hardware/camera2/params/RggbChannelVector;
 
-    .line 1802
+    .line 1814
     if-eqz v0, :cond_16
 
-    .line 1803
+    .line 1815
     invoke-virtual {v0}, Landroid/hardware/camera2/params/RggbChannelVector;->getRed()F
 
     move-result v4
@@ -17188,7 +17380,7 @@
 
     aput v4, v3, v18
 
-    .line 1804
+    .line 1816
     invoke-virtual {v0}, Landroid/hardware/camera2/params/RggbChannelVector;->getGreenEven()F
 
     move-result v4
@@ -17205,7 +17397,7 @@
 
     aput v4, v3, v17
 
-    .line 1805
+    .line 1817
     invoke-virtual {v0}, Landroid/hardware/camera2/params/RggbChannelVector;->getBlue()F
 
     move-result v0
@@ -17216,14 +17408,14 @@
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_9
 
-    .line 1807
+    .line 1819
     :cond_16
     nop
 
-    .line 1808
+    .line 1820
     nop
 
-    .line 1810
+    .line 1822
     :try_start_9
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->STATISTICS_LENS_SHADING_CORRECTION_MAP:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -17233,7 +17425,7 @@
 
     check-cast v0, Landroid/hardware/camera2/params/LensShadingMap;
 
-    .line 1811
+    .line 1823
     if-eqz v0, :cond_17
 
     invoke-virtual {v0}, Landroid/hardware/camera2/params/LensShadingMap;->getColumnCount()I
@@ -17256,14 +17448,14 @@
 
     if-lez v4, :cond_17
 
-    .line 1812
+    .line 1824
     invoke-virtual {v0}, Landroid/hardware/camera2/params/LensShadingMap;->getColumnCount()I
 
     move-result v4
     :try_end_9
     .catchall {:try_start_9 .. :try_end_9} :catchall_8
 
-    .line 1813
+    .line 1825
     :try_start_a
     invoke-virtual {v0}, Landroid/hardware/camera2/params/LensShadingMap;->getRowCount()I
 
@@ -17271,7 +17463,7 @@
     :try_end_a
     .catchall {:try_start_a .. :try_end_a} :catchall_7
 
-    .line 1814
+    .line 1826
     :try_start_b
     invoke-virtual {v0}, Landroid/hardware/camera2/params/LensShadingMap;->getGainFactorCount()I
 
@@ -17281,7 +17473,7 @@
     :try_end_b
     .catchall {:try_start_b .. :try_end_b} :catchall_6
 
-    .line 1815
+    .line 1827
     const/4 v10, 0x0
 
     :try_start_c
@@ -17291,7 +17483,7 @@
 
     goto :goto_11
 
-    .line 1817
+    .line 1829
     :catchall_5
     move-exception v0
 
@@ -17313,11 +17505,11 @@
 
     goto :goto_10
 
-    .line 1811
+    .line 1823
     :cond_17
     const/4 v10, 0x0
 
-    .line 1817
+    .line 1829
     move v4, v10
 
     move v5, v4
@@ -17343,10 +17535,10 @@
 
     move v12, v5
 
-    .line 1818
+    .line 1830
     nop
 
-    .line 1819
+    .line 1831
     :try_start_d
     sget-object v0, Landroid/hardware/camera2/CaptureResult;->SENSOR_SENSITIVITY:Landroid/hardware/camera2/CaptureResult$Key;
 
@@ -17356,7 +17548,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 1820
+    .line 1832
     if-eqz v0, :cond_18
 
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
@@ -17373,7 +17565,7 @@
 
     goto :goto_12
 
-    .line 1822
+    .line 1834
     :cond_18
     const/16 v0, 0x64
 
@@ -17384,7 +17576,7 @@
 
     new-array v14, v0, [F
 
-    .line 1823
+    .line 1835
     iget-object v0, v15, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->raw:[I
 
     move/from16 v24, v6
@@ -17411,7 +17603,7 @@
 
     move v6, v8
 
-    .line 1826
+    .line 1838
     new-instance v1, Lcom/motorola/camera/custom/CustomImagingBridge$ZslRawUpgradeResult;
 
     iget v4, v15, Lcom/motorola/camera/custom/MultiFrameRawEngine$Result;->acceptedFrames:I
@@ -17444,39 +17636,39 @@
 
     return-object v1
 
-    .line 1778
+    .line 1790
     :cond_1b
     :goto_15
     return-object v16
 
-    .line 1828
+    .line 1840
     :catchall_9
     move-exception v0
 
     goto :goto_17
 
-    .line 1725
+    .line 1737
     :cond_1c
     move-object/from16 v16, v15
 
     :goto_16
     return-object v16
 
-    .line 1828
+    .line 1840
     :catchall_a
     move-exception v0
 
     move-object/from16 v16, v15
 
-    .line 1829
+    .line 1841
     :goto_17
     return-object v16
 
-    .line 1719
+    .line 1731
     :cond_1d
     move-object/from16 v16, v15
 
-    .line 1721
+    .line 1733
     :goto_18
     return-object v16
 .end method
@@ -17484,7 +17676,7 @@
 .method private static unpackRawAuto([BIIII)[I
     .locals 2
 
-    .line 1656
+    .line 1668
     const/4 v0, 0x0
 
     if-eqz p0, :cond_3
@@ -17493,13 +17685,13 @@
 
     goto :goto_0
 
-    .line 1657
+    .line 1669
     :cond_0
     array-length v1, p0
 
     if-lt v1, p4, :cond_1
 
-    .line 1658
+    .line 1670
     array-length p3, p0
 
     div-int/2addr p3, p2
@@ -17512,13 +17704,13 @@
 
     return-object p0
 
-    .line 1660
+    .line 1672
     :cond_1
     array-length p4, p0
 
     if-lt p4, p3, :cond_2
 
-    .line 1661
+    .line 1673
     array-length p3, p0
 
     div-int/2addr p3, p2
@@ -17529,11 +17721,11 @@
 
     return-object p0
 
-    .line 1663
+    .line 1675
     :cond_2
     return-object v0
 
-    .line 1656
+    .line 1668
     :cond_3
     :goto_0
     return-object v0
@@ -17542,7 +17734,7 @@
 .method private static writePublicTelemetrySidecar(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
     .locals 8
 
-    .line 2576
+    .line 2601
     const-string v0, "is_pending"
 
     if-eqz p0, :cond_9
@@ -17557,11 +17749,11 @@
 
     goto/16 :goto_7
 
-    .line 2577
+    .line 2602
     :cond_0
     nop
 
-    .line 2579
+    .line 2604
     const/4 v1, 0x0
 
     :try_start_0
@@ -17571,7 +17763,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 2580
+    .line 2605
     goto :goto_0
 
     :catchall_0
@@ -17579,16 +17771,16 @@
 
     move-object v2, v1
 
-    .line 2581
+    .line 2606
     :goto_0
     const-string v3, ".telemetry.json"
 
     if-eqz v2, :cond_6
 
-    .line 2582
+    .line 2607
     nop
 
-    .line 2584
+    .line 2609
     :try_start_1
     const-string v4, "external_primary"
 
@@ -17596,15 +17788,15 @@
 
     move-result-object v4
 
-    .line 2585
+    .line 2610
     if-eqz v4, :cond_4
 
-    .line 2586
+    .line 2611
     new-instance v5, Landroid/content/ContentValues;
 
     invoke-direct {v5}, Landroid/content/ContentValues;-><init>()V
 
-    .line 2587
+    .line 2612
     const-string v6, "_display_name"
 
     new-instance v7, Ljava/lang/StringBuilder;
@@ -17625,21 +17817,21 @@
 
     invoke-virtual {v5, v6, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2588
+    .line 2613
     const-string v6, "mime_type"
 
     const-string v7, "application/json"
 
     invoke-virtual {v5, v6, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2589
+    .line 2614
     const-string v6, "relative_path"
 
     const-string v7, "Documents/Edge50Telemetry"
 
     invoke-virtual {v5, v6, v7}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 2590
+    .line 2615
     const/4 v6, 0x1
 
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -17648,17 +17840,17 @@
 
     invoke-virtual {v5, v0, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    .line 2591
+    .line 2616
     invoke-virtual {v2, v4, v5}, Landroid/content/ContentResolver;->insert(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;
 
     move-result-object v4
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_4
 
-    .line 2592
+    .line 2617
     if-eqz v4, :cond_4
 
-    .line 2593
+    .line 2618
     :try_start_2
     invoke-virtual {v2, v4}, Landroid/content/ContentResolver;->openOutputStream(Landroid/net/Uri;)Ljava/io/OutputStream;
 
@@ -17666,10 +17858,10 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_3
 
-    .line 2594
+    .line 2619
     if-eqz v6, :cond_2
 
-    .line 2595
+    .line 2620
     :try_start_3
     sget-object v7, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
@@ -17679,14 +17871,14 @@
 
     invoke-virtual {v6, v7}, Ljava/io/OutputStream;->write([B)V
 
-    .line 2596
+    .line 2621
     invoke-virtual {v6}, Ljava/io/OutputStream;->flush()V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
     goto :goto_2
 
-    .line 2593
+    .line 2618
     :catchall_1
     move-exception v0
 
@@ -17709,18 +17901,18 @@
     :goto_1
     throw v0
 
-    .line 2598
+    .line 2623
     :cond_2
     :goto_2
     if-eqz v6, :cond_3
 
     invoke-virtual {v6}, Ljava/io/OutputStream;->close()V
 
-    .line 2599
+    .line 2624
     :cond_3
     invoke-virtual {v5}, Landroid/content/ContentValues;->clear()V
 
-    .line 2600
+    .line 2625
     const/4 v6, 0x0
 
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -17729,35 +17921,35 @@
 
     invoke-virtual {v5, v0, v6}, Landroid/content/ContentValues;->put(Ljava/lang/String;Ljava/lang/Integer;)V
 
-    .line 2601
+    .line 2626
     invoke-virtual {v2, v4, v5, v1, v1}, Landroid/content/ContentResolver;->update(Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_3
 
     goto :goto_3
 
-    .line 2604
+    .line 2629
     :catchall_3
     move-exception v0
 
     goto :goto_4
 
-    .line 2609
+    .line 2634
     :cond_4
     :goto_3
     goto :goto_6
 
-    .line 2604
+    .line 2629
     :catchall_4
     move-exception v0
 
     move-object v4, v1
 
-    .line 2605
+    .line 2630
     :goto_4
     if-eqz v4, :cond_5
 
-    .line 2606
+    .line 2631
     :try_start_6
     invoke-virtual {v2, v4, v1, v1}, Landroid/content/ContentResolver;->delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I
     :try_end_6
@@ -17768,7 +17960,7 @@
     :catchall_5
     move-exception v1
 
-    .line 2608
+    .line 2633
     :cond_5
     :goto_5
     const-string v1, "CustomImagingBridge"
@@ -17777,7 +17969,7 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 2611
+    .line 2636
     :cond_6
     :goto_6
     const-string v0, "telemetry"
@@ -17786,7 +17978,7 @@
 
     move-result-object p0
 
-    .line 2612
+    .line 2637
     if-eqz p0, :cond_8
 
     invoke-virtual {p0}, Ljava/io/File;->exists()Z
@@ -17801,7 +17993,7 @@
 
     if-eqz v0, :cond_8
 
-    .line 2613
+    .line 2638
     :cond_7
     new-instance v0, Ljava/io/File;
 
@@ -17823,14 +18015,14 @@
 
     invoke-direct {v0, p0, p1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 2614
+    .line 2639
     invoke-static {v0, p2}, Lcom/motorola/camera/custom/TelemetryCollector;->writeSidecarJsonIfEnabled(Ljava/io/File;Ljava/lang/String;)Z
 
-    .line 2616
+    .line 2641
     :cond_8
     return-void
 
-    .line 2576
+    .line 2601
     :cond_9
     :goto_7
     return-void

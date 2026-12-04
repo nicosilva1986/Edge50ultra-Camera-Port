@@ -36,15 +36,15 @@
 .method constructor <init>(Z)V
     .locals 2
 
-    .line 496
+    .line 517
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 494
+    .line 515
     const-wide/high16 v0, 0x3ff0000000000000L    # 1.0
 
     iput-wide v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->w:D
 
-    .line 496
+    .line 517
     iput-boolean p1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->rotation:Z
 
     return-void
@@ -55,7 +55,7 @@
 .method rotate(DDDD)V
     .locals 14
 
-    .line 499
+    .line 520
     mul-double v0, p3, p3
 
     mul-double v2, p5, p5
@@ -70,7 +70,7 @@
 
     move-result-wide v0
 
-    .line 500
+    .line 521
     const-wide/16 v2, 0x0
 
     cmpl-double v2, v0, v2
@@ -79,7 +79,7 @@
 
     return-void
 
-    .line 501
+    .line 522
     :cond_0
     mul-double v2, v0, p1
 
@@ -87,7 +87,7 @@
 
     div-double/2addr v2, v4
 
-    .line 502
+    .line 523
     invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v6
@@ -98,14 +98,14 @@
 
     div-double/2addr v2, v0
 
-    .line 503
+    .line 524
     mul-double v0, p3, v2
 
     mul-double v8, p5, v2
 
     mul-double v2, v2, p7
 
-    .line 504
+    .line 525
     iget-wide v10, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->w:D
 
     mul-double/2addr v10, v6
@@ -128,7 +128,7 @@
 
     sub-double/2addr v10, v12
 
-    .line 505
+    .line 526
     iget-wide v12, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->w:D
 
     mul-double/2addr v12, v0
@@ -153,7 +153,7 @@
 
     sub-double/2addr v12, v4
 
-    .line 506
+    .line 527
     iget-wide v4, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->w:D
 
     mul-double/2addr v4, v8
@@ -178,7 +178,7 @@
 
     add-double/2addr v4, v0
 
-    .line 507
+    .line 528
     iget-wide v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->w:D
 
     mul-double/2addr v0, v2
@@ -201,7 +201,7 @@
 
     add-double/2addr v0, v2
 
-    .line 508
+    .line 529
     mul-double v2, v10, v10
 
     mul-double v6, v12, v12
@@ -220,7 +220,7 @@
 
     move-result-wide v2
 
-    .line 509
+    .line 530
     div-double/2addr v10, v2
 
     iput-wide v10, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->w:D
@@ -237,7 +237,7 @@
 
     iput-wide v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->z:D
 
-    .line 510
+    .line 531
     iget-wide v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->x:D
 
     iget-wide v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->x:D
@@ -276,7 +276,7 @@
 
     mul-double/2addr v0, p1
 
-    .line 511
+    .line 532
     iget-wide v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->excursion:D
 
     invoke-static {v2, v3, v0, v1}, Ljava/lang/Math;->max(DD)D
@@ -285,14 +285,14 @@
 
     iput-wide v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->excursion:D
 
-    .line 512
+    .line 533
     return-void
 .end method
 
 .method step(DDDDDDD)V
     .locals 13
 
-    .line 515
+    .line 536
     mul-double v0, p3, p3
 
     mul-double v2, p5, p5
@@ -313,7 +313,7 @@
 
     add-double/2addr v2, v4
 
-    .line 516
+    .line 537
     iget-wide v4, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->peak:D
 
     invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->max(DD)D
@@ -330,7 +330,7 @@
 
     iput-wide v4, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->peak:D
 
-    .line 517
+    .line 538
     iget-wide v4, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->squareSeconds:D
 
     mul-double v6, p3, p9
@@ -357,12 +357,12 @@
 
     iput-wide v4, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->squareSeconds:D
 
-    .line 518
+    .line 539
     iget-boolean v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->rotation:Z
 
     if-eqz v0, :cond_0
 
-    .line 519
+    .line 540
     const-wide/high16 v0, 0x4000000000000000L    # 2.0
 
     div-double v5, p1, v0
@@ -391,7 +391,7 @@
 
     invoke-virtual/range {v4 .. v12}, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->rotate(DDDD)V
 
-    .line 520
+    .line 541
     mul-double p1, p9, v2
 
     add-double p1, p3, p1
@@ -422,7 +422,7 @@
 
     invoke-virtual/range {p1 .. p9}, Lcom/motorola/camera/custom/TelemetryCollector$Integral;->rotate(DDDD)V
 
-    .line 522
+    .line 543
     :cond_0
     return-void
 .end method

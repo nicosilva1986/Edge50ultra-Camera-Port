@@ -170,6 +170,27 @@ public final class TelemetryCollector {
         if (session != null) session.close();
     }
 
+    /** Returns true when a live sensor/thermal telemetry session is currently attached. */
+    public static boolean isActive() {
+        Session s = active;
+        return s != null && !s.closed;
+    }
+
+    /**
+     * Ensures a live telemetry session is active without restarting an already-matching session.
+     * Recovers from {@link #onCameraPaused()} when Moto Camera 5 resumes an existing
+     * {@code CameraCaptureSession} without recreating it (e.g., returning from Gallery/lockscreen).
+     */
+    public static synchronized void ensureCameraActive(Context ctx, String cameraId, boolean isFront,
+                                                       SpectralLayout layout) {
+        Session s = active;
+        if (s != null && !s.closed && s.front == isFront
+                && (cameraId == null ? s.cameraId == null : cameraId.equals(s.cameraId))) {
+            return;
+        }
+        onCameraActive(ctx, cameraId, isFront, layout);
+    }
+
     /** Records Camera2 STATISTICS_SCENE_FLICKER (1=50Hz, 2=60Hz, 0=none) for indoor anti-banding. */
     public static void noteSceneFlicker(int sceneFlicker) {
         if (sceneFlicker == 1) latestSceneMainsHz = 50;

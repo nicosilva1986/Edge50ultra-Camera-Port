@@ -32,30 +32,30 @@
 .method constructor <init>(II)V
     .locals 1
 
-    .line 407
+    .line 428
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 408
+    .line 429
     iput p2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->width:I
 
-    .line 409
+    .line 430
     new-array v0, p1, [J
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
 
-    .line 410
+    .line 431
     new-array v0, p1, [I
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->sizes:[I
 
-    .line 411
+    .line 432
     mul-int/2addr p1, p2
 
     new-array p1, p1, [F
 
     iput-object p1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
-    .line 412
+    .line 433
     return-void
 .end method
 
@@ -66,7 +66,7 @@
 
     monitor-enter p0
 
-    .line 415
+    .line 436
     const-wide/16 v0, 0x0
 
     cmp-long v0, p1, v0
@@ -100,7 +100,7 @@
 
     goto :goto_0
 
-    .line 416
+    .line 437
     :cond_0
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
 
@@ -108,7 +108,7 @@
 
     aput-wide p1, v0, v1
 
-    .line 417
+    .line 438
     iget-object p1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->sizes:[I
 
     iget p2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->next:I
@@ -123,7 +123,7 @@
 
     aput v0, p1, p2
 
-    .line 418
+    .line 439
     iget-object p1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->data:[F
 
     iget p2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->next:I
@@ -142,7 +142,7 @@
 
     invoke-static {p3, v1, p1, p2, v0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 419
+    .line 440
     iget p1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->next:I
 
     add-int/lit8 p1, p1, 0x1
@@ -155,7 +155,7 @@
 
     iput p1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->next:I
 
-    .line 420
+    .line 441
     iget p1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
     iget-object p2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
@@ -172,13 +172,13 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 421
+    .line 442
     :cond_1
     monitor-exit p0
 
     return-void
 
-    .line 414
+    .line 435
     :catchall_0
     move-exception p1
 
@@ -189,7 +189,7 @@
 
     throw p1
 
-    .line 415
+    .line 436
     :cond_2
     :goto_0
     monitor-exit p0
@@ -202,13 +202,13 @@
 
     monitor-enter p0
 
-    .line 437
+    .line 458
     :try_start_0
     invoke-virtual {p0, p1, p2}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->lowerBound(J)I
 
     move-result v0
 
-    .line 438
+    .line 459
     iget v1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
     if-ge v0, v1, :cond_0
@@ -235,7 +235,7 @@
 
     return p1
 
-    .line 439
+    .line 460
     :cond_0
     if-nez v0, :cond_1
 
@@ -258,7 +258,7 @@
 
     return p1
 
-    .line 436
+    .line 457
     :catchall_0
     move-exception p1
 
@@ -273,21 +273,21 @@
 .method lowerBound(J)I
     .locals 5
 
-    .line 427
+    .line 448
     iget v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I
 
     const/4 v1, 0x0
 
-    .line 428
+    .line 449
     :goto_0
     if-ge v1, v0, :cond_1
 
-    .line 429
+    .line 450
     add-int v2, v1, v0
 
     ushr-int/lit8 v2, v2, 0x1
 
-    .line 430
+    .line 451
     iget-object v3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->times:[J
 
     invoke-virtual {p0, v2}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->slot(I)I
@@ -306,15 +306,15 @@
 
     goto :goto_1
 
-    .line 431
+    .line 452
     :cond_0
     move v0, v2
 
-    .line 432
+    .line 453
     :goto_1
     goto :goto_0
 
-    .line 433
+    .line 454
     :cond_1
     return v1
 .end method
@@ -322,7 +322,7 @@
 .method slot(I)I
     .locals 2
 
-    .line 423
+    .line 444
     iget v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->next:I
 
     iget v1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Series;->size:I

@@ -1281,6 +1281,24 @@ public final class BridgeChecks {
                 || com.motorola.camera.custom.MultiFrameBurstController.resolveProfile0ZslRawFrameBudget(0, 2.0f, 120f, false, false, 64.2f, 6) != 0) {
             throw new AssertionError("Profile 0 ZSL RAW thermal step-down/cutoff guard mismatch");
         }
+
+        // 12. v2.1.1 solar Ultra HDR headroom scaling & TelemetryCollector post-pause ensureCameraActive recovery.
+        if (Math.abs(com.motorola.camera.custom.UltraHdrSynthesizer.resolveSynthUhdrHeadroom(125f, false, 13.5f) - 4.0f) > 1e-4f
+                || Math.abs(com.motorola.camera.custom.UltraHdrSynthesizer.resolveSynthUhdrHeadroom(200f, true, 10.0f) - 4.0f) > 1e-4f
+                || Math.abs(com.motorola.camera.custom.UltraHdrSynthesizer.resolveSynthUhdrHeadroom(260f, false, 7.0f) - 2.85f) > 1e-4f) {
+            throw new AssertionError("Unexpected resolveSynthUhdrHeadroom scaling");
+        }
+        android.content.Context dummyCtx = new android.content.Context();
+        com.motorola.camera.custom.TelemetryCollector.onCameraPaused();
+        if (com.motorola.camera.custom.TelemetryCollector.isActive()) {
+            throw new AssertionError("TelemetryCollector should be inactive after onCameraPaused()");
+        }
+        com.motorola.camera.custom.TelemetryCollector.ensureCameraActive(dummyCtx, "4", false,
+                com.motorola.camera.custom.TelemetryCollector.ctwoRearTcs3408Layout());
+        if (!com.motorola.camera.custom.TelemetryCollector.isActive()) {
+            throw new AssertionError("ensureCameraActive must recover telemetry session after pause");
+        }
+        com.motorola.camera.custom.TelemetryCollector.onCameraPaused();
     }
 }
 `);

@@ -84,13 +84,15 @@ import java.util.concurrent.TimeUnit;
  */
 public final class CustomImagingBridge {
     private static final String TAG = "CustomImagingBridge";
-    private static final String MOD_VERSION = "2.1.0";
+    private static final String MOD_VERSION = "2.1.1";
     public static final String PREF_KEY = "com.motorola.camera.post_processing_profile";
     public static final String LOOK_PRESET = "com.motorola.camera.look_preset";
     public static final String LOOK_INTENSITY = "com.motorola.camera.look_intensity";
     public static final String BOKEH_STYLE = "com.motorola.camera.bokeh_style";
     private static final Semaphore JPEG_GRADING = new Semaphore(1);
     private static volatile Context application;
+    private static volatile String lastTelemetryCameraId;
+    private static volatile boolean lastTelemetryFront;
     private static int loadedLook;
     private static LookFilterEngine cachedLook;
 
@@ -599,6 +601,8 @@ public final class CustomImagingBridge {
     public static void applySessionParameterOverrides(String cameraId, CaptureRequest.Builder builder) {
         try {
             boolean front = SettingsHelper.isCurrentFrontCamera();
+            lastTelemetryCameraId = cameraId;
+            lastTelemetryFront = front;
             TelemetryCollector.onCameraActive(application, cameraId, front,
                     front ? null : TelemetryCollector.ctwoRearTcs3408Layout());
             CompassHudController.onModeChanged();
@@ -644,6 +648,13 @@ public final class CustomImagingBridge {
                                                     CaptureRecord record) {
         if (builder == null || cameraId == null) return;
         try {
+            if (application != null && !TelemetryCollector.isActive()) {
+                boolean front = isFrontCameraId(cameraId);
+                lastTelemetryCameraId = cameraId;
+                lastTelemetryFront = front;
+                TelemetryCollector.ensureCameraActive(application, cameraId, front,
+                        front ? null : TelemetryCollector.ctwoRearTcs3408Layout());
+            }
             boolean isFlash = isFlashExpectedSafe();
             Integer flash = builder.get(CaptureRequest.FLASH_MODE);
             if (flash != null && flash.intValue() != 0) {
@@ -1150,9 +1161,10 @@ public final class CustomImagingBridge {
                     }
                 } else if (preUhdrStats != null && gainmap == null) {
                     byte[] postUhdrStats = UltraHdrSynthesizer.sampleQuarterPeakStats(bmp);
+                    float targetHeadroom = UltraHdrSynthesizer.resolveSynthUhdrHeadroom(
+                            decision.lux, wantBacklit, shotCompass != null ? shotCompass.ev100 : null);
                     UltraHdrSynthesizer.PlaneResult synthPlane = UltraHdrSynthesizer.computeFromQuarterPeakStats(
-                            preUhdrStats, postUhdrStats, w, h,
-                            UltraHdrSynthesizer.DEFAULT_SDR_SHOULDER_HEADROOM);
+                            preUhdrStats, postUhdrStats, w, h, targetHeadroom);
                     Gainmap synthGm = UltraHdrSynthesizer.toAndroidGainmap(synthPlane);
                     if (synthGm != null) {
                         gainmap = synthGm;
@@ -2253,6 +2265,19 @@ public final class CustomImagingBridge {
     }
 
     public static void onCameraActivityResumed() {
+        try {
+            if (application != null && !TelemetryCollector.isActive()) {
+                String camId = lastTelemetryCameraId;
+                if (camId == null) {
+                    try { camId = SettingsManager.getCurrentCameraId(); } catch (Throwable ignored) {}
+                }
+                if (camId != null) {
+                    boolean front = lastTelemetryCameraId != null ? lastTelemetryFront : isFrontCameraId(camId);
+                    TelemetryCollector.ensureCameraActive(application, camId, front,
+                            front ? null : TelemetryCollector.ctwoRearTcs3408Layout());
+                }
+            }
+        } catch (Throwable ignored) {}
         try {
             CompassHudController.onResume();
         } catch (Throwable ignored) {}

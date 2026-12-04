@@ -87,10 +87,10 @@
 .method constructor <init>(JLandroid/content/Context;Ljava/lang/String;ZLandroid/hardware/SensorManager;Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;)V
     .locals 3
 
-    .line 270
+    .line 291
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 257
+    .line 278
     new-instance v0, Landroid/os/HandlerThread;
 
     const-string v1, "CameraTelemetrySensors"
@@ -99,7 +99,7 @@
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thread:Landroid/os/HandlerThread;
 
-    .line 258
+    .line 279
     new-instance v0, Lcom/motorola/camera/custom/TelemetryCollector$Session$$ExternalSyntheticLambda1;
 
     invoke-direct {v0}, Lcom/motorola/camera/custom/TelemetryCollector$Session$$ExternalSyntheticLambda1;-><init>()V
@@ -110,7 +110,7 @@
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thermalWorker:Ljava/util/concurrent/ScheduledExecutorService;
 
-    .line 263
+    .line 284
     new-instance v0, Ljava/util/EnumMap;
 
     const-class v1, Lcom/motorola/camera/custom/TelemetryCollector$Stream;
@@ -119,7 +119,7 @@
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->sensors:Ljava/util/EnumMap;
 
-    .line 264
+    .line 285
     new-instance v0, Ljava/util/EnumMap;
 
     const-class v1, Lcom/motorola/camera/custom/TelemetryCollector$Stream;
@@ -128,7 +128,7 @@
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
 
-    .line 265
+    .line 286
     new-instance v0, Lcom/motorola/camera/custom/TelemetryCollector$Series;
 
     invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector;->-$$Nest$sfgetZONES()[Ljava/lang/String;
@@ -143,14 +143,14 @@
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thermal:Lcom/motorola/camera/custom/TelemetryCollector$Series;
 
-    .line 266
+    .line 287
     new-instance v0, Ljava/util/IdentityHashMap;
 
     invoke-direct {v0}, Ljava/util/IdentityHashMap;-><init>()V
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->registered:Ljava/util/IdentityHashMap;
 
-    .line 267
+    .line 288
     new-instance v0, Ljava/util/EnumMap;
 
     const-class v1, Lcom/motorola/camera/custom/TelemetryCollector$Stream;
@@ -159,25 +159,25 @@
 
     iput-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->status:Ljava/util/EnumMap;
 
-    .line 271
+    .line 292
     iput-wide p1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->id:J
 
-    .line 272
+    .line 293
     iput-object p3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->appContext:Landroid/content/Context;
 
-    .line 273
+    .line 294
     iput-object p4, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->cameraId:Ljava/lang/String;
 
-    .line 274
+    .line 295
     iput-boolean p5, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->front:Z
 
-    .line 275
+    .line 296
     iput-object p6, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->manager:Landroid/hardware/SensorManager;
 
-    .line 276
+    .line 297
     iput-object p7, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->layout:Lcom/motorola/camera/custom/TelemetryCollector$SpectralLayout;
 
-    .line 277
+    .line 298
     invoke-static {}, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->values()[Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     move-result-object p1
@@ -193,7 +193,7 @@
 
     aget-object p5, p1, p4
 
-    .line 278
+    .line 299
     sget-object p6, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->GYRO:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     if-eq p5, p6, :cond_1
@@ -213,7 +213,7 @@
     :goto_1
     const/4 p6, 0x1
 
-    .line 279
+    .line 300
     :goto_2
     if-eqz p6, :cond_2
 
@@ -224,7 +224,7 @@
     :cond_2
     const/16 p7, 0x80
 
-    .line 280
+    .line 301
     :goto_3
     if-eqz p6, :cond_3
 
@@ -244,7 +244,7 @@
     :cond_4
     const/16 p6, 0x10
 
-    .line 281
+    .line 302
     :goto_4
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
 
@@ -254,19 +254,19 @@
 
     invoke-virtual {v0, p5, v1}, Ljava/util/EnumMap;->put(Ljava/lang/Enum;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 282
+    .line 303
     iget-object p6, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->status:Ljava/util/EnumMap;
 
     const-string p7, "notExposed"
 
     invoke-virtual {p6, p5, p7}, Ljava/util/EnumMap;->put(Ljava/lang/Enum;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 277
+    .line 298
     add-int/lit8 p4, p4, 0x1
 
     goto :goto_0
 
-    .line 284
+    .line 305
     :cond_5
     return-void
 .end method
@@ -274,19 +274,19 @@
 .method static synthetic lambda$new$0(Ljava/lang/Runnable;)Ljava/lang/Thread;
     .locals 2
 
-    .line 259
+    .line 280
     new-instance v0, Ljava/lang/Thread;
 
     const-string v1, "CameraTelemetryThermal"
 
     invoke-direct {v0, p0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 260
+    .line 281
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 261
+    .line 282
     return-object v0
 .end method
 
@@ -295,14 +295,14 @@
 
     monitor-enter p0
 
-    .line 333
+    .line 354
     if-nez p2, :cond_0
 
     monitor-exit p0
 
     return-void
 
-    .line 334
+    .line 355
     :cond_0
     :try_start_0
     sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->GYRO:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
@@ -326,7 +326,7 @@
     :goto_0
     const/4 v0, 0x1
 
-    .line 335
+    .line 356
     :goto_1
     const/16 v2, 0x4e20
 
@@ -342,7 +342,7 @@
 
     goto :goto_2
 
-    .line 336
+    .line 357
     :cond_3
     sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->ROTATION:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
@@ -363,7 +363,7 @@
 
     move-result-object v0
 
-    .line 337
+    .line 358
     :goto_2
     array-length v2, v0
 
@@ -374,7 +374,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 339
+    .line 360
     :try_start_1
     iget-object v4, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->manager:Landroid/hardware/SensorManager;
 
@@ -384,12 +384,12 @@
 
     if-eqz v3, :cond_6
 
-    .line 340
+    .line 361
     iget-object v3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->sensors:Ljava/util/EnumMap;
 
     invoke-virtual {v3, p1, p2}, Ljava/util/EnumMap;->put(Ljava/lang/Enum;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 341
+    .line 362
     iget-object v3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->registered:Ljava/util/IdentityHashMap;
 
     invoke-virtual {v3, p2}, Ljava/util/IdentityHashMap;->containsKey(Ljava/lang/Object;)Z
@@ -402,7 +402,7 @@
 
     invoke-virtual {v3, p2, p1}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 342
+    .line 363
     :cond_5
     iget-object v3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->status:Ljava/util/EnumMap;
 
@@ -414,12 +414,12 @@
     .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 343
+    .line 364
     monitor-exit p0
 
     return-void
 
-    .line 345
+    .line 366
     :cond_6
     :try_start_2
     iget-object v3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->status:Ljava/util/EnumMap;
@@ -434,11 +434,11 @@
 
     goto :goto_4
 
-    .line 348
+    .line 369
     :catch_0
     move-exception v3
 
-    .line 349
+    .line 370
     :try_start_3
     iget-object v3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->status:Ljava/util/EnumMap;
 
@@ -448,11 +448,11 @@
 
     goto :goto_5
 
-    .line 346
+    .line 367
     :catch_1
     move-exception v3
 
-    .line 347
+    .line 368
     iget-object v3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->status:Ljava/util/EnumMap;
 
     const-string v4, "accessDenied"
@@ -461,23 +461,23 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 350
+    .line 371
     :goto_4
     nop
 
-    .line 337
+    .line 358
     :goto_5
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_3
 
-    .line 352
+    .line 373
     :cond_7
     monitor-exit p0
 
     return-void
 
-    .line 332
+    .line 353
     :catchall_0
     move-exception p1
 
@@ -492,7 +492,7 @@
 .method private registerImu(Lcom/motorola/camera/custom/TelemetryCollector$Stream;ILandroid/os/Handler;)V
     .locals 1
 
-    .line 312
+    .line 333
     :try_start_0
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->manager:Landroid/hardware/SensorManager;
 
@@ -504,21 +504,21 @@
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 315
+    .line 336
     goto :goto_0
 
-    .line 313
+    .line 334
     :catch_0
     move-exception p2
 
-    .line 314
+    .line 335
     iget-object p2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->status:Ljava/util/EnumMap;
 
     const-string p3, "unavailable"
 
     invoke-virtual {p2, p1, p3}, Ljava/util/EnumMap;->put(Ljava/lang/Enum;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 316
+    .line 337
     :goto_0
     return-void
 .end method
@@ -526,7 +526,7 @@
 .method private registerRotation(Landroid/os/Handler;)V
     .locals 5
 
-    .line 320
+    .line 341
     const/16 v0, 0x14
 
     const/16 v1, 0xb
@@ -545,14 +545,14 @@
 
     aget v2, v0, v1
 
-    .line 321
+    .line 342
     iget-object v3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->manager:Landroid/hardware/SensorManager;
 
     invoke-virtual {v3, v2}, Landroid/hardware/SensorManager;->getDefaultSensor(I)Landroid/hardware/Sensor;
 
     move-result-object v3
 
-    .line 322
+    .line 343
     if-eqz v3, :cond_0
 
     invoke-virtual {v3}, Landroid/hardware/Sensor;->getType()I
@@ -561,12 +561,12 @@
 
     if-ne v4, v2, :cond_0
 
-    .line 323
+    .line 344
     sget-object v2, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->ROTATION:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     invoke-direct {p0, v2, v3, p1}, Lcom/motorola/camera/custom/TelemetryCollector$Session;->register(Lcom/motorola/camera/custom/TelemetryCollector$Stream;Landroid/hardware/Sensor;Landroid/os/Handler;)V
 
-    .line 324
+    .line 345
     iget-object v2, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->sensors:Ljava/util/EnumMap;
 
     sget-object v3, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->ROTATION:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
@@ -581,21 +581,21 @@
 
     return-void
 
-    .line 320
+    .line 341
     :cond_0
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 329
+    .line 350
     :cond_1
     goto :goto_1
 
-    .line 327
+    .line 348
     :catch_0
     move-exception p1
 
-    .line 328
+    .line 349
     iget-object p1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->status:Ljava/util/EnumMap;
 
     sget-object v0, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->ROTATION:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
@@ -604,7 +604,7 @@
 
     invoke-virtual {p1, v0, v1}, Ljava/util/EnumMap;->put(Ljava/lang/Enum;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 330
+    .line 351
     :goto_1
     return-void
 .end method
@@ -614,17 +614,17 @@
 .method close()V
     .locals 2
 
-    .line 375
+    .line 396
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->closed:Z
 
-    .line 376
+    .line 397
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thermalWorker:Ljava/util/concurrent/ScheduledExecutorService;
 
     invoke-interface {v0}, Ljava/util/concurrent/ScheduledExecutorService;->shutdownNow()Ljava/util/List;
 
-    .line 378
+    .line 399
     :try_start_0
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->manager:Landroid/hardware/SensorManager;
 
@@ -637,7 +637,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 382
+    .line 403
     :cond_0
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thread:Landroid/os/HandlerThread;
 
@@ -664,15 +664,15 @@
 
     invoke-virtual {v1}, Landroid/os/HandlerThread;->quitSafely()Z
 
-    .line 383
+    .line 404
     :cond_1
     throw v0
 
-    .line 379
+    .line 400
     :catch_0
     move-exception v0
 
-    .line 382
+    .line 403
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thread:Landroid/os/HandlerThread;
 
     invoke-virtual {v0}, Landroid/os/HandlerThread;->isAlive()Z
@@ -686,7 +686,7 @@
 
     invoke-virtual {v0}, Landroid/os/HandlerThread;->quitSafely()Z
 
-    .line 384
+    .line 405
     :cond_2
     return-void
 .end method
@@ -694,7 +694,7 @@
 .method synthetic lambda$start$1$com-motorola-camera-custom-TelemetryCollector$Session()V
     .locals 4
 
-    .line 288
+    .line 309
     const/4 v0, 0x0
 
     new-array v0, v0, [Ljava/lang/String;
@@ -709,7 +709,7 @@
 
     move-result-object v0
 
-    .line 289
+    .line 310
     iget-boolean v1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->closed:Z
 
     if-nez v1, :cond_0
@@ -722,7 +722,7 @@
 
     invoke-virtual {v1, v2, v3, v0}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->add(J[F)V
 
-    .line 290
+    .line 311
     :cond_0
     return-void
 .end method
@@ -730,14 +730,14 @@
 .method public onAccuracyChanged(Landroid/hardware/Sensor;I)V
     .locals 0
 
-    .line 354
+    .line 375
     return-void
 .end method
 
 .method public onSensorChanged(Landroid/hardware/SensorEvent;)V
     .locals 13
 
-    .line 357
+    .line 378
     iget-boolean v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->closed:Z
 
     if-nez v0, :cond_9
@@ -750,7 +750,7 @@
 
     goto/16 :goto_2
 
-    .line 359
+    .line 380
     :cond_0
     monitor-enter p0
 
@@ -769,12 +769,12 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 360
+    .line 381
     if-nez v0, :cond_1
 
     return-void
 
-    .line 361
+    .line 382
     :cond_1
     sget-object v1, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->GYRO:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
@@ -795,13 +795,13 @@
 
     return-void
 
-    .line 362
+    .line 383
     :cond_3
     sget-object v1, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->ROTATION:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     if-ne v0, v1, :cond_8
 
-    .line 363
+    .line 384
     iget-object v0, p1, Landroid/hardware/SensorEvent;->values:[F
 
     array-length v0, v0
@@ -812,7 +812,7 @@
 
     return-void
 
-    .line 364
+    .line 385
     :cond_4
     iget-object v0, p1, Landroid/hardware/SensorEvent;->values:[F
 
@@ -832,7 +832,7 @@
 
     aget v5, v5, v6
 
-    .line 365
+    .line 386
     iget-object v7, p1, Landroid/hardware/SensorEvent;->values:[F
 
     array-length v7, v7
@@ -847,7 +847,7 @@
 
     goto :goto_0
 
-    .line 366
+    .line 387
     :cond_5
     float-to-double v9, v0
 
@@ -881,7 +881,7 @@
 
     double-to-float v7, v9
 
-    .line 367
+    .line 388
     :goto_0
     invoke-static {v0}, Ljava/lang/Float;->isFinite(F)Z
 
@@ -909,7 +909,7 @@
 
     goto :goto_1
 
-    .line 368
+    .line 389
     :cond_6
     iget-object v9, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
 
@@ -943,15 +943,15 @@
 
     invoke-virtual {v9, v10, v11, v12}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->add(J[F)V
 
-    .line 369
+    .line 390
     return-void
 
-    .line 367
+    .line 388
     :cond_7
     :goto_1
     return-void
 
-    .line 371
+    .line 392
     :cond_8
     iget-object v1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->history:Ljava/util/EnumMap;
 
@@ -967,10 +967,10 @@
 
     invoke-virtual {v0, v1, v2, p1}, Lcom/motorola/camera/custom/TelemetryCollector$Series;->add(J[F)V
 
-    .line 372
+    .line 393
     return-void
 
-    .line 359
+    .line 380
     :catchall_0
     move-exception p1
 
@@ -981,7 +981,7 @@
 
     throw p1
 
-    .line 357
+    .line 378
     :cond_9
     :goto_2
     return-void
@@ -990,7 +990,7 @@
 .method start()V
     .locals 7
 
-    .line 287
+    .line 308
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thermalWorker:Ljava/util/concurrent/ScheduledExecutorService;
 
     new-instance v1, Lcom/motorola/camera/custom/TelemetryCollector$Session$$ExternalSyntheticLambda0;
@@ -1005,20 +1005,20 @@
 
     invoke-interface/range {v0 .. v6}, Ljava/util/concurrent/ScheduledExecutorService;->scheduleWithFixedDelay(Ljava/lang/Runnable;JJLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/ScheduledFuture;
 
-    .line 291
+    .line 312
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->manager:Landroid/hardware/SensorManager;
 
     if-nez v0, :cond_0
 
     return-void
 
-    .line 292
+    .line 313
     :cond_0
     iget-object v0, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thread:Landroid/os/HandlerThread;
 
     invoke-virtual {v0}, Landroid/os/HandlerThread;->start()V
 
-    .line 293
+    .line 314
     new-instance v0, Landroid/os/Handler;
 
     iget-object v1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->thread:Landroid/os/HandlerThread;
@@ -1029,24 +1029,24 @@
 
     invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 294
+    .line 315
     sget-object v1, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->GYRO:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     const/4 v2, 0x4
 
     invoke-direct {p0, v1, v2, v0}, Lcom/motorola/camera/custom/TelemetryCollector$Session;->registerImu(Lcom/motorola/camera/custom/TelemetryCollector$Stream;ILandroid/os/Handler;)V
 
-    .line 295
+    .line 316
     sget-object v1, Lcom/motorola/camera/custom/TelemetryCollector$Stream;->ACCEL:Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     const/4 v2, 0x1
 
     invoke-direct {p0, v1, v2, v0}, Lcom/motorola/camera/custom/TelemetryCollector$Session;->registerImu(Lcom/motorola/camera/custom/TelemetryCollector$Stream;ILandroid/os/Handler;)V
 
-    .line 296
+    .line 317
     invoke-direct {p0, v0}, Lcom/motorola/camera/custom/TelemetryCollector$Session;->registerRotation(Landroid/os/Handler;)V
 
-    .line 298
+    .line 319
     :try_start_0
     iget-object v1, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->manager:Landroid/hardware/SensorManager;
 
@@ -1056,7 +1056,7 @@
 
     move-result-object v1
 
-    .line 299
+    .line 320
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
@@ -1074,12 +1074,12 @@
 
     check-cast v3, Landroid/hardware/Sensor;
 
-    .line 300
+    .line 321
     invoke-static {v3}, Lcom/motorola/camera/custom/TelemetryCollector;->-$$Nest$smvendorStream(Landroid/hardware/Sensor;)Lcom/motorola/camera/custom/TelemetryCollector$Stream;
 
     move-result-object v4
 
-    .line 301
+    .line 322
     if-eqz v4, :cond_1
 
     iget-object v5, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->sensors:Ljava/util/EnumMap;
@@ -1094,19 +1094,19 @@
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 302
+    .line 323
     :cond_1
     goto :goto_0
 
-    .line 307
+    .line 328
     :cond_2
     goto :goto_2
 
-    .line 303
+    .line 324
     :catch_0
     move-exception v0
 
-    .line 304
+    .line 325
     const/4 v0, 0x3
 
     new-array v1, v0, [Lcom/motorola/camera/custom/TelemetryCollector$Stream;
@@ -1132,7 +1132,7 @@
 
     aget-object v2, v1, v4
 
-    .line 305
+    .line 326
     iget-object v3, p0, Lcom/motorola/camera/custom/TelemetryCollector$Session;->sensors:Ljava/util/EnumMap;
 
     invoke-virtual {v3, v2}, Ljava/util/EnumMap;->containsKey(Ljava/lang/Object;)Z
@@ -1147,13 +1147,13 @@
 
     invoke-virtual {v3, v2, v5}, Ljava/util/EnumMap;->put(Ljava/lang/Enum;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 304
+    .line 325
     :cond_3
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_1
 
-    .line 308
+    .line 329
     :cond_4
     :goto_2
     return-void
