@@ -1,12 +1,8 @@
 # Deep Quality & Speed Tuning Guide — Edge 50 Ultra (`ctwo`, SM8635)
 
-This document catalogs verified, evidence-backed quality and latency optimizations discovered across `MotCamera5` (`10.0.44.42` / `10.0.47.31`), `MotCamera4` (`9.1.22.52`), and `ctwo`'s live Qualcomm CamX HAL (`SM8635`).
+This document catalogs verified, evidence-backed quality and latency optimizations discovered across `MotCamera5` (`10.0.44.42` / `10.0.56.80`), `MotCamera4` (`9.1.22.52`), and `ctwo`'s live Qualcomm CamX HAL (`SM8635`).
 
-See the [Moto Camera 5 investigation](MOTO_CAMERA_5_INVESTIGATION.md) for the v1.0.0 baseline, measured comparisons and current validation status.
-
-- **`v1.7.0` Daylight Detail Parity & Backlit Tele Subject Rescue:**
-  - **Daylight `1x` & `0.5x`/`3x` Texture Crispness (`EDGE_FAST` + Hybrid 3×3-Clamped Acutance):** `ScenePostProcSelector.resolveAuto` enables `EDGE_FAST (1)` at `lux <= 145` on `1x`–`2x` (preserving `EDGE_OFF` at `> 145 lux` dusk/indoors), while `AppleStyleToneEngine` extends 3×3 `[localMin, localMax]`-clamped micro-acutance (`zsharp=1`, ISO `< 800`, 50% damped at `ISO 201..799`) across bright daylight `0.5x` (`thresh 11/255`, `0.24`), `1x` (`9/255`, `0.38`), `2x` (`10/255`, `0.28`), and `3x` (`10/255`, `0.22`), combining isotropic 2D foliage/stone micro-contrast with directional structure-tensor edges while skipping flat skies (`range < 10/255` wide / `8/255` tele).
-  - **Backlit Tele Shadow Rescue (`evaluateAutoBacklitSubjectGate`, `backlit=1`):** When `p=0` tele (`zoom >= 2.95x`, `lux < 180`, ISO `< 800`, SDR) shoots high-key backlit scenes (`P50 >= 165`, `meanY >= 150`, `15 <= P5 <= 60`, `P50 - P5 >= 100`, `P95 <= 228`, `3%..22%` dark subjects in `[20..108]`) that miss full-DR LTM, applies linear-light shadow lift (`+1.85` peak factor) with chroma preservation on dark subjects while keeping neutral gray clouds (`>= 170`, `spread <= 14`) achromatic and leaving bright skies untouched.
+See the [Moto Camera 5 investigation](MOTO_CAMERA_5_INVESTIGATION.md) for the v1.0.0 baseline, measured comparisons and current validation status, and the [Apps Comparison vs. Stock A17](APPS_COMPARISON.md) matrix for what each port delivers.
 
 ---
 
@@ -71,16 +67,13 @@ See the [Moto Camera 5 investigation](MOTO_CAMERA_5_INVESTIGATION.md) for the v1
 - **Eliminate watercolor artifacts:** Setting `ai-scene-detect.enable = false`, `tetras-raw-sr.enable = false`, `beauty-shot-fotonation.enable = false` (`default-beauty-level = 0`), and stripping `MCF_TETRAS_SENSEPR_CAPTURE_ALG` / `MCF_FOTONATION_BEAUTY_CAPTURE_ALG` / `MCF_ARCSOFT_LL_AI_PORTRAIT_CAPTURE_ALG` from `MCF_HAL_FRAME_STACK_STATE_MACHINE` removes synthetic smoothing and oversharpening.
 
 ### C. Enable `MotCamera5` Video & Color Features
-- Available in `MotCamera5_roadstr` `app_feature_roadstr` and compatible with `ctwo`'s `P010` / `LEVEL_3` HAL:
-  - `VIDEO_HDR10`, `VIDEO_HDR10_WITH_STABILIZATION`, `VIDEO_AUTO_FPS: "6"`, `VIDEO_FILTERS: "1920"`, `VIDEO_RECORDING_KNIFE_SWITCH`, `ZOOM_MAIN_2X`, `PANTONE`, `AI_PERSONAL_COLOR_TONE`, `AI_GROUP_PHOTO`.
+- Available in `MotCamera5` donors and compatible with `ctwo`'s `P010` / `LEVEL_3` HAL:
+  - `VIDEO_HDR10`, `VIDEO_HDR10_WITH_STABILIZATION`, `VIDEO_AUTO_FPS: "6"`, `VIDEO_FILTERS: "1920"`, `VIDEO_RECORDING_KNIFE_SWITCH`, `ZOOM_MAIN_2X`, `PANTONE`, `AI_GROUP_PHOTO`.
+  - **Non-portable OEM feature (`AI_PERSONAL_COLOR_TONE` / `AI_PCT_UX_VERSION` — *Toque personal*):** Requires Motorola's proprietary `com.motorola.camera.ai.colortone` companion package and its `signature`-protected `ModelContentProvider` (`COLOR_TONE_TRAINING_STATE`), which is absent on Edge 50 Ultra (`ctwo`) stock Android 17 firmware. Opening its permission prompt cannot grant `"Allow all"` gallery access or run training, so **SignaPort `v0.2.0`** removes `AI_PCT_UX_VERSION` cleanly.
 
 ### D. Remaining Native Boundaries (Verified)
-1. **Meishe V2 License (`I/meicam: Failed to check lic`):** `libNvBeautySdkCoreV2.so` validates the signing certificate against its embedded/asset `.lic` (`22276-1634-518bb786-e8f3-4e4c-8665-d4798ad936ef.lic`). User-signed non-root builds fail this check natively; converting the 15 `.mslut` Signature LUTs to `.cube` for **PhotonCamera** bypasses this completely.
+1. **Meishe V2 License (`I/meicam: Failed to check lic` in `MotCamera5 10.0.44.42`):** `libNvBeautySdkCoreV2.so` validates the signing certificate against its embedded/asset `.lic` (`22276-1634-518bb786-e8f3-4e4c-8665-d4798ad936ef.lic`). User-signed non-root builds of `MotCamera5-Port` (`10.0.44.42`) bypass this cleanly via the custom OpenGL 3D `.clut` Effects drawer, whereas **SignaPort (`10.0.56.80`)** renders Signature LUTs (`Tokyo Warm/Editorial/Cool/Natural` & `Bavaria Natural`) natively through **`libNvLutEffect.so`**.
 2. **Mcf `logical_multicam` warning:** Camera 4 reports sensor name `logical_multicam` (`dumpsys media.camera`), which is absent from `ctwo.imagers` (`mot_zoom` is used instead). Camera 4 still configures 9 streams cleanly via `customized-hal-zsl-on-modes`.
-
-- **`v1.7.0` Daylight Detail Parity & Backlit Tele Subject Rescue:**
-  - **Daylight `1x` & `0.5x`/`3x` Texture Crispness (`EDGE_FAST` + Hybrid 3×3-Clamped Acutance):** `ScenePostProcSelector.resolveAuto` enables `EDGE_FAST (1)` at `lux <= 145` on `1x`–`2x` (preserving `EDGE_OFF` at `> 145 lux` dusk/indoors), while `AppleStyleToneEngine` extends 3×3 `[localMin, localMax]`-clamped micro-acutance (`zsharp=1`, ISO `< 800`, 50% damped at `ISO 201..799`) across bright daylight `0.5x` (`thresh 11/255`, `0.24`), `1x` (`9/255`, `0.38`), `2x` (`10/255`, `0.28`), and `3x` (`10/255`, `0.22`), combining isotropic 2D foliage/stone micro-contrast with directional structure-tensor edges while skipping flat skies (`range < 10/255` wide / `8/255` tele).
-  - **Backlit Tele Shadow Rescue (`evaluateAutoBacklitSubjectGate`, `backlit=1`):** When `p=0` tele (`zoom >= 2.95x`, `lux < 180`, ISO `< 800`, SDR) shoots high-key backlit scenes (`P50 >= 165`, `meanY >= 150`, `15 <= P5 <= 60`, `P50 - P5 >= 100`, `P95 <= 228`, `3%..22%` dark subjects in `[20..108]`) that miss full-DR LTM, applies linear-light shadow lift (`+1.85` peak factor) with chroma preservation on dark subjects while keeping neutral gray clouds (`>= 170`, `spread <= 14`) achromatic and leaving bright skies untouched.
 
 ---
 

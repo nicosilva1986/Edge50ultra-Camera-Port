@@ -12,6 +12,7 @@
     "gen:configs": "node scripts/generate_mod_configs.mjs",
     "build:cam4": "node scripts/build_clone.mjs",
     "build:cam5": "node scripts/build_motcam5_port.mjs",
+    "build:signaport": "node scripts/build_signaport.mjs",
     "verify": "node scripts/verify_apk.mjs"
   }
 }

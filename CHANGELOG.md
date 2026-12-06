@@ -1,4 +1,15 @@
-# Changelog — Edge50ultra-Camera-Port (`MotCamera5-Port-ctwo` & `MotCamera4-Mod`)
+# Changelog — Edge50ultra-Camera-Port (`MotCamera5-Port-ctwo`, `SignaPort-ctwo` & `MotCamera4-Mod`)
+
+## SignaPort v0.2.0 (2026-12-06) — Experimental Motorola Signature (`10.0.56.80`) Parallel Port
+- **Parallel Signature Package (`com.motorola.camera5.signaport`) — [`scripts/build_signaport.mjs`](scripts/build_signaport.mjs):**
+  - **Ported & Working on Stock Edge 50 Ultra (`ctwo`, Android 17 `SDK 37`, non-root):**
+    - Native Signature 3D LUTs (*Tokyo Warm*, *Tokyo Editorial*, *Tokyo Cool*, *Tokyo Natural*, *Bavaria Natural*) rendered via **`libNvLutEffect.so`** (`VIDEO_FILTERS` + `setup_meishe_video_require_non_original_lut`, replacing `ctwo`'s crashing `libNvBeautyEffect.so`).
+    - Signature AI Adaptive Color Watermarks (`WATERMARK_AI_COLOR` + `WATERMARK_DEVICE_NAME_CONFIG`: Adaptive Color bar, Basic & Frame styles).
+    - Long Exposure (`ARC_LONG_EXPOSURE`, `ARC_LONG_EXPOSURE_STAR_TRAILS` Traffic/Star Trails), Single-Camera Optical Bokeh Portrait (`SINGLE_REAR_BOKEH`, `24/35/50 mm` mapped to `BACK_MAIN`), AI Group Shot (`AI_GROUP_PHOTO`), Pro mode (`0.5x / 1x / 3x / Macro`), Pantone badge, Zoom pills (`0.5x–6x`, `ZOOM_MAIN_2X`, `SUPER_ZOOM`, `SMOOTH_ZOOM_JUMP`), Preview EIS, FHD 60 fps / 4K, HDR10+, Horizon Lock, AI Audio, and Autofocus Tracking.
+    - Non-root `ctwo` stability & capture pipeline: `HAL_FRAME_STACK` night rescue (`RAW_SUPER_NIGHT` / `RAW_SUPER_NIGHT_DEDICATED` rerouted off SELinux-blocked Hexagon CDSP `AsTFRawNV`), `ctwo` SM8635 ArcSoft V1 API pinning (`motion-detection = false`), `uhdr_settings_advanced` + `MCF_UHDR_ALG`, Early-Ack Touch AF (`af_early_ack_*`), Google Lens routed via `com.google.ar.lens`, `feature_adobe_scan` `0x81` ARSC merge, and isolated `About SignaPort` (`signaport-v*` release check channel).
+  - **Excluded / Non-Portable on `ctwo` Android 17:**
+    - Removed broken **Personal Touch** (*Toque personal* / `AI_PCT_UX_VERSION`) entry: Motorola's `signature`-protected OEM companion `com.motorola.camera.ai.colortone` does not exist on Edge 50 Ultra firmware.
+    - Stripped Hexagon CDSP/HTP & Signature-only offline algorithms (`AsTFRawNV`, `AILS`, `AIIST`, `ArcOffPP`, `Tetras`, `Jiigan`, `Morpho`, `Beauty Shot`) and dual hardware depth (`LOGICAL_DEPTH` / `DEPTH_ENABLED`).
 
 ## v2.1.1 (2026-12-03)
 - **Telemetry Lifecycle Resume Recovery:**
